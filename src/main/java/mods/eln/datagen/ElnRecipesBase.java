@@ -15,7 +15,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -134,7 +134,7 @@ public abstract class ElnRecipesBase {
         if (it == null) {
             // plain items (copper tools/armour, E-Coal armour): their 1.12 names are the lang names
             for (Map.Entry<String, String> e : ElnLang.PLAIN.entrySet())
-                if (e.getValue().equals(name)) it = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(Eln.MODID, e.getKey()));
+                if (e.getValue().equals(name)) it = BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(Eln.MODID, e.getKey()));
         }
         if (it == null || it == Items.AIR) {
             it = null;
@@ -158,7 +158,7 @@ public abstract class ElnRecipesBase {
     static final String[] WOODS = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
 
     static RStack vanilla(String path) {
-        Item i = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(path));
+        Item i = BuiltInRegistries.ITEM.getValue(ResourceLocation.withDefaultNamespace(path));
         if (i == Items.AIR) throw new IllegalStateException("no minecraft:" + path);
         return stack(i);
     }
@@ -198,7 +198,7 @@ public abstract class ElnRecipesBase {
     }
 
     static ResourceKey<Recipe<?>> key(String name) {
-        return ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Eln.MODID, name));
+        return ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(Eln.MODID, name));
     }
 
     static Ingredient ingredient(Object o) {

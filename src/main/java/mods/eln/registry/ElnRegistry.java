@@ -133,8 +133,8 @@ public final class ElnRegistry {
 
     static {
         // the FE exporter's own block-entity type, from when it was a simple node: saved chunks name it
-        BLOCK_ENTITIES.addAlias(net.minecraft.resources.Identifier.fromNamespaceAndPath(Eln.MODID, "energy_converter_eln_to_other_entity"),
-            net.minecraft.resources.Identifier.fromNamespaceAndPath(Eln.MODID, "transparent_node"));
+        BLOCK_ENTITIES.addAlias(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Eln.MODID, "energy_converter_eln_to_other_entity"),
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Eln.MODID, "transparent_node"));
     }
 
     public static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITY_TYPES =
@@ -145,7 +145,7 @@ public final class ElnRegistry {
         ENTITY_TYPES.register("replicator", () -> net.minecraft.world.entity.EntityType.Builder
             .<mods.eln.entity.ReplicatorEntity>of(mods.eln.entity.ReplicatorEntity::new, net.minecraft.world.entity.MobCategory.MONSTER)
             .sized(0.3f, 0.7f).clientTrackingRange(5).updateInterval(3)
-            .build(net.minecraft.resources.ResourceKey.create(Registries.ENTITY_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath(Eln.MODID, "replicator"))));
+            .build(net.minecraft.resources.ResourceKey.create(Registries.ENTITY_TYPE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Eln.MODID, "replicator"))));
 
     /** 1.12 dropped a vanilla spawn egg tagged eln:replicator; 26.x eggs are per entity type. */
     public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> REPLICATOR_SPAWN_EGG =

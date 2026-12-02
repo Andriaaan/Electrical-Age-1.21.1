@@ -21,15 +21,18 @@ repositories {
     }
 }
 
-// Jade and JEI plugins are not ported to 1.21.1 yet
-sourceSets.main.java { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**' }
-sourceSets.main.kotlin { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**' }
+// Jade and JEI plugins and the GameTests are not ported to 1.21.1 yet
+sourceSets.main.java { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**', 'mods/eln/gametest/**' }
+sourceSets.main.kotlin { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**', 'mods/eln/gametest/**' }
 
 // datagen output (P5) is part of the mod's resources
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 neoForge {
     version = project.neo_version
+
+    // 26.x CompoundTag getters on the 1.21.1 CompoundTag (mods.eln.compat.ElnCompoundTagExt + CompoundTagMixin)
+    interfaceInjectionData { from(file('interfaces.json')) }
 
     runs {
         client {

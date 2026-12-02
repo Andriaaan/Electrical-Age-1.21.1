@@ -105,8 +105,8 @@ public final class Wp12Cases {
         public void build(TestContext ctx) {
         }
 
-        static net.neoforged.neoforge.transfer.energy.EnergyHandler fe(ItemStack[] holder) {
-            return net.neoforged.neoforge.transfer.access.ItemAccess.forStack(holder[0]).getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
+        static mods.eln.transfer.EnergyHandler fe(ItemStack[] holder) {
+            return mods.eln.transfer.ItemAccess.forStack(holder[0]).getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
         }
 
         @Override
@@ -114,18 +114,18 @@ public final class Wp12Cases {
             double r = Eln.ElnToTeConversionRatio;
             ItemStack bat = Eln.sharedItemStackOne.getDescriptor(PORTABLE_BATTERY).newItemStack();
             mods.eln.item.electricalinterface.IItemEnergyBattery b = (mods.eln.item.electricalinterface.IItemEnergyBattery) Utils.getItemObject(bat);
-            var fe = net.neoforged.neoforge.transfer.access.ItemAccess.forStack(bat).getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
+            var fe = mods.eln.transfer.ItemAccess.forStack(bat).getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
             ctx.check("wp12 FE capability on Portable Battery", fe != null, "");
             if (fe == null) return;
             ctx.checkValue("wp12 FE battery capacity (FE)", fe.getCapacityAsLong(), Math.floor(40000 * r));
             int sim;
-            try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            try (var tx = mods.eln.transfer.Transaction.openRoot()) {
                 sim = fe.insert(1000000, tx);
             }
             ctx.check("wp12 FE aborted insert leaves energy", b.getEnergy(bat) == 0 && sim == (int) Math.floor(500 * 0.05 * r),
                 "inserted " + sim + " FE (aborted), stored " + b.getEnergy(bat) + " J");
             int in;
-            try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            try (var tx = mods.eln.transfer.Transaction.openRoot()) {
                 in = fe.insert(1000000, tx);
                 tx.commit();
             }
@@ -133,7 +133,7 @@ public final class Wp12Cases {
             ctx.checkValue("wp12 FE battery stored after receive (J)", b.getEnergy(bat), in / r);
             double before = b.getEnergy(bat);
             int out;
-            try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            try (var tx = mods.eln.transfer.Transaction.openRoot()) {
                 out = fe.extract(1000000, tx);
                 tx.commit();
             }
@@ -141,11 +141,11 @@ public final class Wp12Cases {
             ctx.checkValue("wp12 FE battery stored after extract (J)", b.getEnergy(bat), before - out / r);
 
             ItemStack drill = Eln.sharedItemStackOne.getDescriptor(MINING_DRILL).newItemStack();
-            var dfe = net.neoforged.neoforge.transfer.access.ItemAccess.forStack(drill).getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
+            var dfe = mods.eln.transfer.ItemAccess.forStack(drill).getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
             ctx.check("wp12 FE capability on mining drill", dfe != null, "");
             if (dfe == null) return;
             int din, dout;
-            try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            try (var tx = mods.eln.transfer.Transaction.openRoot()) {
                 din = dfe.insert(1000000, tx);
                 dout = dfe.extract(1000, tx);
                 tx.commit();
@@ -153,7 +153,7 @@ public final class Wp12Cases {
             ctx.checkValue("wp12 FE drill receive per call (FE)", din, Math.floor(2400 * 0.05 * r));
             ctx.check("wp12 FE drill is receive-only", dout == 0, dout + " FE extracted");
             ItemStack ingot = Eln.findItemStack("Lead Ingot", 1);
-            ctx.check("wp12 no FE on plain items", net.neoforged.neoforge.transfer.access.ItemAccess.forStack(ingot)
+            ctx.check("wp12 no FE on plain items", mods.eln.transfer.ItemAccess.forStack(ingot)
                 .getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM) == null, "Lead Ingot");
         }
     }
@@ -241,12 +241,12 @@ public final class Wp12Cases {
             ServerLevel w = ctx.world();
             var placed = w.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.PLACED_FEATURE);
             var tungsten = placed.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE,
-                net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "tungsten_ore")));
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "tungsten_ore")));
             ctx.check("worldgen: placed feature eln:tungsten_ore", tungsten.isPresent(), "");
             boolean others = placed.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE,
-                net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "cinnabar_ore"))).isPresent();
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "cinnabar_ore"))).isPresent();
             ctx.check("worldgen: placed feature eln:lead_ore (26.x)", placed.get(net.minecraft.resources.ResourceKey.create(
-                net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "lead_ore"))).isPresent(), "");
+                net.minecraft.core.registries.Registries.PLACED_FEATURE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "lead_ore"))).isPresent(), "");
             ctx.check("worldgen: no cinnabar feature (1.12 defaults)", !others, "");
             if (tungsten.isPresent()) {
                 var plains = w.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)

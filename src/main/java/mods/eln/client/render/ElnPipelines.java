@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,7 +40,7 @@ public final class ElnPipelines {
                 for (int b = 0; b < 4; b++) {
                     boolean cull = c == 1, lit = l == 1;
                     RenderPipeline.Builder p = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
-                        .withLocation(Identifier.fromNamespaceAndPath("eln", "pipeline/node_" + (cull ? "cull" : "nocull")
+                        .withLocation(ResourceLocation.fromNamespaceAndPath("eln", "pipeline/node_" + (cull ? "cull" : "nocull")
                             + (lit ? "_lit" : "_unlit") + "_" + new String[]{"opaque", "alpha", "additive", "multiply"}[b]))
                         .withShaderDefine("ALPHA_CUTOUT", 0.1F)
                         .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
@@ -61,10 +61,10 @@ public final class ElnPipelines {
                 }
     }
 
-    private static final Map<Long, Map<Identifier, RenderType>> TYPES = new HashMap<>();
+    private static final Map<Long, Map<ResourceLocation, RenderType>> TYPES = new HashMap<>();
 
     /** The RenderType for a batch key (memoised per pipeline and texture). */
-    public static RenderType type(GlFrame.Key key, Identifier texture) {
+    public static RenderType type(GlFrame.Key key, ResourceLocation texture) {
         int blend = switch (key.blend()) {
             case NONE -> 0;
             case ALPHA -> 1;

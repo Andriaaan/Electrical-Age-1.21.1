@@ -179,7 +179,7 @@ public class Utils {
     public static net.minecraft.world.item.ItemStack unserialiseItemStack(java.io.DataInputStream stream) throws java.io.IOException {
         String id = stream.readUTF();
         if (id.isEmpty()) return net.minecraft.world.item.ItemStack.EMPTY;
-        net.minecraft.resources.Identifier key = net.minecraft.resources.Identifier.tryParse(id);
+        net.minecraft.resources.ResourceLocation key = net.minecraft.resources.ResourceLocation.tryParse(id);
         if (key == null) return net.minecraft.world.item.ItemStack.EMPTY;
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(key)
             .map(net.minecraft.world.item.ItemStack::new).orElse(net.minecraft.world.item.ItemStack.EMPTY);

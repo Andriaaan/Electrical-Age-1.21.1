@@ -6,7 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -40,10 +40,10 @@ public class ElnItemTags extends ItemTagsProvider {
                 Item item = itemOf(d);
                 appender.add(ResourceKey.create(Registries.ITEM, BuiltInRegistries.ITEM.getKey(item)));
             }
-            Identifier id = tag.location();
+            ResourceLocation id = tag.location();
             int slash = id.getPath().indexOf('/');
             if (id.getNamespace().equals("c") && slash > 0) {
-                TagKey<Item> parent = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", id.getPath().substring(0, slash)));
+                TagKey<Item> parent = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", id.getPath().substring(0, slash)));
                 tag(parent).addTag(tag);
             }
         }

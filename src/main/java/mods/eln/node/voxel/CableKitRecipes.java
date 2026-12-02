@@ -290,6 +290,6 @@ public final class CableKitRecipes {
 
     private static net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> key(String path) {
         return net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
-            net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "jei/" + path));
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "jei/" + path));
     }
 }

@@ -21,10 +21,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mods.eln.transfer.EnergyHandler;
+import mods.eln.transfer.SnapshotJournal;
+import mods.eln.transfer.Transaction;
+import mods.eln.transfer.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 import java.io.DataInputStream;
@@ -261,7 +261,7 @@ public class EnergyConverterElnToOtherElement extends TransparentNodeElement {
         if (pMax <= 0) return 0;
         BlockPos target = node.coordonate.pos().relative(front.back().toEnumFacing());
         if (level.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4) == null) return 0;
-        EnergyHandler storage = level.getCapability(Capabilities.Energy.BLOCK, target, front.toEnumFacing());
+        EnergyHandler storage = mods.eln.transfer.Caps.energy(level, target, front.toEnumFacing());
         if (storage == null) return 0;
         try (Transaction tx = Transaction.openRoot()) {
             int accepted = storage.insert(pMax, tx);

@@ -5,7 +5,7 @@ import mods.eln.gametest.TestContext;
 import mods.eln.registry.ElnRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -39,7 +39,7 @@ public final class OreDropCases {
             var silk = new ItemStack(Items.IRON_PICKAXE);
             silk.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH), 1);
             for (String m : new String[]{"lead", "tungsten"}) {
-                Block ore = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("eln", m + "_ore"));
+                Block ore = BuiltInRegistries.BLOCK.getValue(ResourceLocation.fromNamespaceAndPath("eln", m + "_ore"));
                 var pos = c.at(1, 1, 1);
                 level.setBlock(pos, ore.defaultBlockState(), 3);
                 List<ItemStack> plain = Block.getDrops(ore.defaultBlockState(), level, pos, null, null, new ItemStack(Items.IRON_PICKAXE));
@@ -58,7 +58,7 @@ public final class OreDropCases {
                 c.check("raw " + m + " macerates to dust", mac != null, String.valueOf(mac));
             }
             // tungsten needs an iron pickaxe (Baughn: it claimed a wooden one would do)
-            var tung = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("eln", "tungsten_ore")).defaultBlockState();
+            var tung = BuiltInRegistries.BLOCK.getValue(ResourceLocation.fromNamespaceAndPath("eln", "tungsten_ore")).defaultBlockState();
             c.check("tungsten ore: a stone pickaxe can't mine it, an iron one can",
                 !new ItemStack(Items.STONE_PICKAXE).isCorrectToolForDrops(tung) && !new ItemStack(Items.WOODEN_PICKAXE).isCorrectToolForDrops(tung)
                     && new ItemStack(Items.IRON_PICKAXE).isCorrectToolForDrops(tung), "");

@@ -29,14 +29,14 @@ public final class ElnClient {
         // oil: crude (still/flowing) and lake oil, opaque (AdventurAgent: tinted water textures let the lake bed show through)
         modBus.addListener(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent.class, e -> {
             var tint = net.neoforged.neoforge.client.fluid.FluidTintSources.constant(0xFFFFFFFF);
-            var still = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "block/oil_still"));
-            var flow = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "block/oil_flow"));
+            var still = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "block/oil_still"));
+            var flow = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "block/oil_flow"));
             e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(still, flow, null, tint),
                 mods.eln.oil.Oil.CRUDE, mods.eln.oil.Oil.CRUDE_FLOWING);
             e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(still, flow, null, tint), mods.eln.oil.Oil.RESERVOIR_OIL);
             // the column's cuts: water's (greyscale) textures tinted, so each bucket differs from crude and the others
-            var wStill = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.Identifier.withDefaultNamespace("block/water_still"));
-            var wFlow = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.Identifier.withDefaultNamespace("block/water_flow"));
+            var wStill = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.ResourceLocation.withDefaultNamespace("block/water_still"));
+            var wFlow = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.ResourceLocation.withDefaultNamespace("block/water_flow"));
             for (var c : mods.eln.oil.Oil.Cut.values()) {
                 var t = net.neoforged.neoforge.client.fluid.FluidTintSources.constant(c.color);
                 e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(wStill, wFlow, null, t), c.source, c.flowing);
@@ -53,14 +53,14 @@ public final class ElnClient {
             e.registerEntityRenderer(ElnRegistry.REPLICATOR.get(), mods.eln.client.entity.ReplicatorRenderer::new);
         });
         modBus.addListener(net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent.class,
-            e -> e.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "device"),
+            e -> e.register(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "device"),
                 mods.eln.client.render.ElnItemRenderer.Unbaked.MAP_CODEC));
         modBus.addListener(net.neoforged.neoforge.client.event.RegisterBlockStateModels.class,
             e -> e.registerModel(mods.eln.client.render.VoxelModel.ID, mods.eln.client.render.VoxelModel.Unbaked.CODEC));
         modBus.addListener(net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent.class,
-            e -> e.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "lit"), mods.eln.client.render.LitProperty.MAP_CODEC));
+            e -> e.register(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "lit"), mods.eln.client.render.LitProperty.MAP_CODEC));
         modBus.addListener(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent.class,
-            e -> e.registerAboveAll(net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "tutorial_sign"),
+            e -> e.registerAboveAll(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "tutorial_sign"),
                 mods.eln.sixnode.tutorialsign.TutorialSignHud::render));
         modBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class,
             e -> e.registerLayerDefinition(mods.eln.client.entity.ReplicatorModel.LAYER, mods.eln.client.entity.ReplicatorModel::createLayer));
@@ -83,7 +83,7 @@ public final class ElnClient {
             e -> mods.eln.client.render.ElnPipelines.ALL.forEach(e::registerPipeline));
         // the optional schematic icon set (Options -> Resource Packs): overrides textures/item/<id>.png
         modBus.addListener(net.neoforged.neoforge.event.AddPackFindersEvent.class,
-            e -> e.addPackFinders(net.minecraft.resources.Identifier.fromNamespaceAndPath(Eln.MODID, "resourcepacks/schematic_icons"),
+            e -> e.addPackFinders(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Eln.MODID, "resourcepacks/schematic_icons"),
                 net.minecraft.server.packs.PackType.CLIENT_RESOURCES,
                 net.minecraft.network.chat.Component.literal("Electrical Age: schematic icons"),
                 net.minecraft.server.packs.repository.PackSource.BUILT_IN, false,

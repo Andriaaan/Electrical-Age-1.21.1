@@ -1,9 +1,9 @@
 package mods.eln.oil;
 
 import net.minecraft.nbt.CompoundTag;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mods.eln.transfer.FluidResource;
+import mods.eln.transfer.FluidStacksResourceHandler;
+import mods.eln.transfer.TransactionContext;
 
 /** The column base's two tanks as one fluid capability: crude goes in (tank 0), residue comes out (tank 1). */
 public class ColumnBaseTanks extends FluidStacksResourceHandler {

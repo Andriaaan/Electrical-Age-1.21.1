@@ -728,7 +728,7 @@ public final class CableCases {
                 var cm = new net.minecraft.world.inventory.CraftingMenu(7, fp.getInventory(),
                     net.minecraft.world.inventory.ContainerLevelAccess.create(c.level(), net.minecraft.core.BlockPos.ZERO));
                 cm.getSlot(1).set(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
-                    net.minecraft.resources.Identifier.parse(t[0] == 0 ? "eln:iron_plate" : "eln:alloy_plate")), t[1]));
+                    net.minecraft.resources.ResourceLocation.parse(t[0] == 0 ? "eln:iron_plate" : "eln:alloy_plate")), t[1]));
                 cm.slotsChanged(cm.getSlot(1).container);
                 results[q] = cm.getSlot(0).getItem().copy();
                 cm.clicked(0, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, fp);
@@ -750,9 +750,9 @@ public final class CableCases {
             for (var h : rm.getLearnableRecipes())
                 if (h.value() instanceof mods.eln.node.voxel.CableKitRecipes.FromCoils || h.value() instanceof mods.eln.node.voxel.CableKitRecipes.ToCoil) learnable++;
             var mvKey = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
-                net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "cable_kit_from_coils_mv"));
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "cable_kit_from_coils_mv"));
             var mv = rm.byKey(mvKey).map(h -> h.value()).orElse(null);
-            var adv = c.level().getServer().getAdvancements().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "recipes/misc/cable_kit_from_coils"));
+            var adv = c.level().getServer().getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "recipes/misc/cable_kit_from_coils"));
             c.check("cable kit: in the recipe book, one recipe per tier each way, unlocked by cable",
                 learnable == 12 && adv != null, learnable + " learnable, advancement " + (adv != null));
             var mvIngs = mv == null ? List.<net.minecraft.world.item.crafting.Ingredient>of() : mv.placementInfo().ingredients();
@@ -790,7 +790,7 @@ public final class CableCases {
             c.check("cable kit: two kits merge", mods.eln.node.voxel.KitItem.length(m) == 128 && m.getItem() instanceof mods.eln.node.voxel.CableKitItem, m.toString());
             // pipe kits as cable kits (Baughn: they didn't stack up or craft many at a time): whole stacks of plates
             var plate = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
-                net.minecraft.resources.Identifier.parse("eln:iron_plate")));
+                net.minecraft.resources.ResourceLocation.parse("eln:iron_plate")));
             var plates = new java.util.ArrayList<net.minecraft.world.item.ItemStack>();
             for (int q = 0; q < 4; q++) plates.add(plate.copyWithCount(10));
             var pk = mods.eln.node.voxel.PipeKitRecipes.FromPlates.INSTANCE.assemble(net.minecraft.world.item.crafting.CraftingInput.of(2, 2, plates));
@@ -801,7 +801,7 @@ public final class CableCases {
             c.check("pipe kit: a single plate makes nothing (two to a block)", one.isEmpty(), one.toString());
             // EA's casing (8 iron plates in a ring) still crafts: the kit recipe steps aside for another recipe
             var ring = new java.util.ArrayList<net.minecraft.world.item.ItemStack>();
-            var ip = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse("eln:iron_plate")));
+            var ip = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.ResourceLocation.parse("eln:iron_plate")));
             for (int q = 0; q < 9; q++) ring.add(q == 4 ? net.minecraft.world.item.ItemStack.EMPTY : ip.copy());
             var ringIn = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, ring);
             var got = c.level().recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, ringIn, c.level());

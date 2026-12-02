@@ -293,8 +293,8 @@ public final class OilCases {
         return t -> {
             int n = boiler.tanks.steam();
             if (n <= 0) return;
-            try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
-                taken[0] += boiler.tanks.extract(1, net.neoforged.neoforge.transfer.fluid.FluidResource.of(mods.eln.oil.Oil.STEAM.get()), n, tx);
+            try (var tx = mods.eln.transfer.Transaction.openRoot()) {
+                taken[0] += boiler.tanks.extract(1, mods.eln.transfer.FluidResource.of(mods.eln.oil.Oil.STEAM.get()), n, tx);
                 tx.commit();
             }
         };
@@ -941,7 +941,7 @@ public final class OilCases {
             ReservoirData.get(ctx.level()).remove(deep);
             ctx.check("oil: the lake structure is registered",
                 ctx.level().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
-                    .get(net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "oil_lake")).isPresent(), "");
+                    .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "oil_lake")).isPresent(), "");
         }
     }
 

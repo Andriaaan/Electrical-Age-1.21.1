@@ -7,10 +7,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mods.eln.transfer.ItemAccess;
+import mods.eln.transfer.EnergyHandler;
+import mods.eln.transfer.ItemResource;
+import mods.eln.transfer.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -55,7 +55,7 @@ public final class ItemEnergyCapability {
                 || item instanceof mods.eln.generic.IDescriptorItem d && d.getEaDescriptor() instanceof IItemEnergyBattery) items.add(item);
         }
         if (!items.isEmpty())
-            e.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new Handler(access), items.toArray(new Item[0]));
+            e.registerItem(Capabilities.EnergyStorage.ITEM, (stack, v) -> mods.eln.transfer.Caps.toEnergy(new Handler(ItemAccess.forStack(stack))), items.toArray(new Item[0]));
     }
 
     private static int toInt(double fe) {

@@ -100,9 +100,9 @@ public final class PipeCases {
                 "fuse", "lamp"};
             java.util.List<String> missing = new java.util.ArrayList<>();
             for (String k : keys)
-                if (adv.get(net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "guide/" + k)) == null) missing.add(k);
+                if (adv.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "guide/" + k)) == null) missing.add(k);
             ctx.check("guide advancements: all " + keys.length + " load", missing.isEmpty(), missing.toString());
-            var root = adv.get(net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "guide/copper_cable"));
+            var root = adv.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "guide/copper_cable"));
             ctx.check("guide advancements: under the rubber root", root != null && root.value().parent().map(Object::toString).orElse("").equals("eln:guide/root"),
                 root == null ? "-" : String.valueOf(root.value().parent()));
         }
@@ -383,8 +383,8 @@ public final class PipeCases {
             item.useOn(new net.minecraft.world.item.context.UseOnContext(ctx.level(), null, net.minecraft.world.InteractionHand.MAIN_HAND, item, hit));
             var cap = ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, at, net.minecraft.core.Direction.WEST);
             if (cap == null) return;
-            try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
-                put = cap.insert(net.neoforged.neoforge.transfer.fluid.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER), 500, tx);
+            try (var tx = mods.eln.transfer.Transaction.openRoot()) {
+                put = cap.insert(mods.eln.transfer.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER), 500, tx);
                 tx.commit();
             }
         }
@@ -399,8 +399,8 @@ public final class PipeCases {
             ctx.check("pipe: 500 mB of water went in through the capability (the stub holds ~950)", put == 500, put + " mB");
             ctx.check("pipe: it is in the run (some evaporates into its air)", run > 495 && run < 505, run + " mB");
             var cap = ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, at, net.minecraft.core.Direction.WEST);
-            try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
-                took = cap.extract(net.neoforged.neoforge.transfer.fluid.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER), 200, tx);
+            try (var tx = mods.eln.transfer.Transaction.openRoot()) {
+                took = cap.extract(mods.eln.transfer.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER), 200, tx);
                 tx.commit();
             }
             ctx.check("pipe: water comes back out through it", took == 200, took + " mB");

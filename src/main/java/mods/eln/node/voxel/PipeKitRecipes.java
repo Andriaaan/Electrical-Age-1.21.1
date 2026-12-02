@@ -26,7 +26,7 @@ public final class PipeKitRecipes {
     static final int[] PER_BLOCK = {2, 3};
 
     static net.minecraft.world.item.Item plate(int tier) {
-        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(PLATE[tier]));
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.ResourceLocation.parse(PLATE[tier]));
     }
 
     /** The pipe tier a stack of plates makes, or -1. */
@@ -222,7 +222,7 @@ public final class PipeKitRecipes {
                 List<net.minecraft.world.item.crafting.Ingredient> ings = new java.util.ArrayList<>();
                 for (int i = 0; i < n; i++) ings.add(ing);
                 out.add(new net.minecraft.world.item.crafting.RecipeHolder<>(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
-                    net.minecraft.resources.Identifier.fromNamespaceAndPath("eln", "jei/pipe_kit_from_plates_" + t + "_" + n)),
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "jei/pipe_kit_from_plates_" + t + "_" + n)),
                     new net.minecraft.world.item.crafting.ShapelessRecipe(info, book,
                         net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(PipeKitItem.kit(t, 16 * (n / PER_BLOCK[t]))), ings)));
             }

@@ -10,7 +10,7 @@ import mods.eln.Eln;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * JEI (loaded only when JEI is installed): the cable-kit recipes, which are custom recipes JEI can't list itself, as
@@ -20,8 +20,8 @@ import net.minecraft.resources.Identifier;
 @JeiPlugin
 public class ElnJeiPlugin implements IModPlugin {
     @Override
-    public Identifier getPluginUid() {
-        return Identifier.fromNamespaceAndPath("eln", "jei");
+    public ResourceLocation getPluginUid() {
+        return ResourceLocation.fromNamespaceAndPath("eln", "jei");
     }
 
     /** The machines' recipe lists, by key (MachineCategory). */

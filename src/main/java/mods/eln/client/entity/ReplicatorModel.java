@@ -9,7 +9,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * The replicator (1.12 ReplicatorModel, Techne): a low spider, legs spread nearly flat, 64x64 texture. 1.12 drew it
@@ -17,7 +17,7 @@ import net.minecraft.resources.Identifier;
  */
 public class ReplicatorModel extends EntityModel<LivingEntityRenderState> {
     public static final ModelLayerLocation LAYER =
-        new ModelLayerLocation(Identifier.fromNamespaceAndPath("eln", "replicator"), "main");
+        new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("eln", "replicator"), "main");
 
     private final ModelPart head;
 

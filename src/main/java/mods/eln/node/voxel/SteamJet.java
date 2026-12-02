@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -26,7 +26,7 @@ public final class SteamJet {
     private SteamJet() {
     }
 
-    public static final ResourceKey<DamageType> SCALD = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("eln", "scald"));
+    public static final ResourceKey<DamageType> SCALD = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("eln", "scald"));
     static final double SCALD_K = 328.15, MAX_LENGTH = 4, DAMAGE_PER_10KW = 3.5, MAX_DAMAGE = 8;
     static final int DAMAGE_EVERY = 5;
 

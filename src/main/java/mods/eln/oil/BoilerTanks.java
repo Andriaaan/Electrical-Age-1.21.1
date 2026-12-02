@@ -3,9 +3,9 @@ package mods.eln.oil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mods.eln.transfer.FluidResource;
+import mods.eln.transfer.FluidStacksResourceHandler;
+import mods.eln.transfer.TransactionContext;
 
 /**
  * The boiler's two tanks as one fluid capability: water goes in (tank 0), steam comes out (tank 1). Since the pipes

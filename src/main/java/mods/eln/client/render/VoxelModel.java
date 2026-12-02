@@ -14,7 +14,7 @@ import net.minecraft.client.resources.model.geometry.QuadCollection;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
@@ -30,7 +30,7 @@ import java.util.Map;
  * into the chunk mesh by VoxelGeometry, instead of drawn every frame. Blockstate: {"type": "eln:voxel_node"}.
  */
 public final class VoxelModel implements DynamicBlockStateModel {
-    public static final Identifier ID = Identifier.fromNamespaceAndPath("eln", "voxel_node");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("eln", "voxel_node");
 
     public record Unbaked() implements CustomUnbakedBlockStateModel {
         public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new Unbaked());
@@ -47,20 +47,20 @@ public final class VoxelModel implements DynamicBlockStateModel {
         @Override
         public BlockStateModel bake(ModelBaker baker) {
             // every sprite the geometry uses, resolved now (the mesher runs on worker threads)
-            Map<Identifier, Material.Baked> sprites = new HashMap<>();
-            for (Identifier id : VoxelGeometry.PIPE) sprites.put(id, baker.materials().get(new Material(id), () -> "eln:voxel_node"));
+            Map<ResourceLocation, Material.Baked> sprites = new HashMap<>();
+            for (ResourceLocation id : VoxelGeometry.PIPE) sprites.put(id, baker.materials().get(new Material(id), () -> "eln:voxel_node"));
             for (int t = 0; t < mods.eln.node.voxel.CablePart.TIERS.length; t++) {
-                Identifier id = VoxelGeometry.cableSprite(t);
+                ResourceLocation id = VoxelGeometry.cableSprite(t);
                 sprites.computeIfAbsent(id, k -> baker.materials().get(new Material(k), () -> "eln:voxel_node"));
             }
             return new VoxelModel(sprites, sprites.get(VoxelGeometry.PIPE[0]));
         }
     }
 
-    private final Map<Identifier, Material.Baked> sprites;
+    private final Map<ResourceLocation, Material.Baked> sprites;
     private final Material.Baked particle;
 
-    VoxelModel(Map<Identifier, Material.Baked> sprites, Material.Baked particle) {
+    VoxelModel(Map<ResourceLocation, Material.Baked> sprites, Material.Baked particle) {
         this.sprites = sprites;
         this.particle = particle;
     }

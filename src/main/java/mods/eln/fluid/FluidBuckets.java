@@ -9,9 +9,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mods.eln.transfer.ResourceHandler;
+import mods.eln.transfer.FluidResource;
+import mods.eln.transfer.Transaction;
 
 /**
  * 26.x (Baughn): buckets work on every EA fluid device, so players can bootstrap by hand before they have pumps and

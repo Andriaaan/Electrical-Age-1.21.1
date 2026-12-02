@@ -298,7 +298,6 @@ public class Eln {
         mods.eln.oil.Oil.register(modBus);
         mods.eln.sound.ElnSounds.register(modBus);
         mods.eln.datagen.ElnDataGen.register(modBus);
-        mods.eln.gametest.LabCommands.register(); // /elnlab: render-port scenes (op only)
         mods.eln.node.voxel.CableConverter.register(); // six-node cables to voxel cables as chunks load (config)
         mods.eln.network.ServerPacketHandler.register();
         mods.eln.node.NodeServer nodeServer = new mods.eln.node.NodeServer();
@@ -306,33 +305,33 @@ public class Eln {
         // TransparentNodeEntityWithFluid); server side only, elements live there
         // pipe adapters (voxel nodes): the fluid capability on the adapter's face, a view of the pipe run behind it
         modBus.addListener(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent.class, e ->
-            e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK,
+            e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
                 mods.eln.registry.ElnRegistry.VOXEL_NODE_ENTITY.get(), (be, side) -> {
                     if (side == null || be.getLevel() == null || be.getLevel().isClientSide()) return null;
                     if (!(be.getNode() instanceof mods.eln.node.voxel.VoxelNode n)) return null;
                     var a = n.adapterOn(side.get3DDataValue());
-                    return a == null ? null : a.tanks;
+                    return a == null ? null : mods.eln.transfer.Caps.toFluid(a.tanks);
                 }));
         modBus.addListener(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent.class, e ->
-            e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK,
+            e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
                 mods.eln.registry.ElnRegistry.TRANSPARENT_NODE_ENTITY.get(), (be, side) -> {
                     if (be.getLevel() == null || be.getLevel().isClientSide()) return null;
                     mods.eln.node.NodeBase node = be.getNode();
                     if (!(node instanceof mods.eln.node.transparent.TransparentNode tn)) return null;
-                    if (tn.getFluidHandler() instanceof mods.eln.fluid.ElementFluidHandler h) return h;
+                    if (tn.getFluidHandler() instanceof mods.eln.fluid.ElementFluidHandler h) return mods.eln.transfer.Caps.toFluid(h);
                     // 26.x oil: devices with more than one tank (the boiler's water in, steam out)
                     @SuppressWarnings("unchecked")
-                    var multi = tn.getFluidHandler() instanceof net.neoforged.neoforge.transfer.ResourceHandler<?> r
-                        ? (net.neoforged.neoforge.transfer.ResourceHandler<net.neoforged.neoforge.transfer.fluid.FluidResource>) r : null;
-                    return multi;
+                    var multi = tn.getFluidHandler() instanceof mods.eln.transfer.ResourceHandler<?> r
+                        ? (mods.eln.transfer.ResourceHandler<mods.eln.transfer.FluidResource>) r : null;
+                    return mods.eln.transfer.Caps.toFluid(multi);
                 }));
         // machines' items to hoppers and pipes (never worked in any EA version): the element's own sided-inventory
         // rules; null on faces without slots, for the null side and while burnt (TransparentNodeElement.getItemHandler)
         modBus.addListener(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent.class, e ->
-            e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,
+            e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
                 mods.eln.registry.ElnRegistry.TRANSPARENT_NODE_ENTITY.get(), (be, side) -> {
                     if (side == null || be.getLevel() == null || be.getLevel().isClientSide()) return null;
-                    return be.getNode() instanceof mods.eln.node.transparent.TransparentNode tn ? tn.getItemHandler(side) : null;
+                    return be.getNode() instanceof mods.eln.node.transparent.TransparentNode tn ? mods.eln.transfer.Caps.toItem(tn.getItemHandler(side)) : null;
                 }));
         modBus.addListener(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent.class, e ->
             e.put(mods.eln.registry.ElnRegistry.REPLICATOR.get(), mods.eln.entity.ReplicatorEntity.createAttributes().build()));
@@ -341,10 +340,10 @@ public class Eln {
         // FE out of a device's face (the exporters' back face; 1.12: CapabilityEnergy.ENERGY on the entity): the
         // element's handler, null on the client, for the null side and while burnt (TransparentNode.getEnergyHandler)
         modBus.addListener(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent.class, e ->
-            e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK,
+            e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
                 mods.eln.registry.ElnRegistry.TRANSPARENT_NODE_ENTITY.get(), (be, side) -> {
                     if (side == null || be.getLevel() == null || be.getLevel().isClientSide()) return null;
-                    return be.getNode() instanceof mods.eln.node.transparent.TransparentNode tn ? tn.getEnergyHandler(side) : null;
+                    return be.getNode() instanceof mods.eln.node.transparent.TransparentNode tn ? mods.eln.transfer.Caps.toEnergy(tn.getEnergyHandler(side)) : null;
                 }));
         modBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class, e -> {
             sixNodeBlock = mods.eln.registry.ElnRegistry.SIX_NODE_BLOCK.get();
@@ -352,7 +351,6 @@ public class Eln {
             mods.eln.registry.ElnDeviceRegistry.lightBlock = mods.eln.registry.ElnRegistry.LIGHT_BLOCK.get();
         });
         mods.eln.network.ElnNet.register(modBus);
-        mods.eln.gametest.ElnGameTests.register(modBus);
-        LOG.info("Electrical Age (26.x port, P0) loaded");
+        LOG.info("Electrical Age (1.21.1 port) loaded");
     }
 }

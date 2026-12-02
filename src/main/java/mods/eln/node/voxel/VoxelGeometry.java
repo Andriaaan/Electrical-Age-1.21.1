@@ -1,6 +1,6 @@
 package mods.eln.node.voxel;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,17 +19,17 @@ public final class VoxelGeometry {
      * wound counter-clockwise seen from outside), UVs (0..1 of the sprite, u v each), and the block face it lies on
      * (3D value; -1 if inside the block), for culling.
      */
-    public record Quad(Identifier sprite, int argb, float[] xyz, float[] uv, int face) {
+    public record Quad(ResourceLocation sprite, int argb, float[] xyz, float[] uv, int face) {
     }
 
-    public static final Identifier[] PIPE = {Identifier.fromNamespaceAndPath("eln", "block/pipe_iron"),
-        Identifier.fromNamespaceAndPath("eln", "block/pipe_alloy")};
+    public static final ResourceLocation[] PIPE = {ResourceLocation.fromNamespaceAndPath("eln", "block/pipe_iron"),
+        ResourceLocation.fromNamespaceAndPath("eln", "block/pipe_alloy")};
     static final int SIDES = 12;
 
     /** The cable texture of a tier (the six-node cable's, copied onto the block atlas: textures/block/cable/). */
-    public static Identifier cableSprite(int tier) {
-        if (CablePart.TIERS[tier].thermal()) return Identifier.fromNamespaceAndPath("eln", "block/cable/thermal");
-        return Identifier.fromNamespaceAndPath("eln", CablePart.TIERS[tier].height() > 1 && CablePart.TIERS[tier].name().startsWith("Very")
+    public static ResourceLocation cableSprite(int tier) {
+        if (CablePart.TIERS[tier].thermal()) return ResourceLocation.fromNamespaceAndPath("eln", "block/cable/thermal");
+        return ResourceLocation.fromNamespaceAndPath("eln", CablePart.TIERS[tier].height() > 1 && CablePart.TIERS[tier].name().startsWith("Very")
             ? "block/cable/cablevhv" : "block/cable/cable");
     }
 
@@ -220,7 +220,7 @@ public final class VoxelGeometry {
 
     static final class Builder {
         final List<Quad> out = new ArrayList<>();
-        Identifier sprite;
+        ResourceLocation sprite;
         int argb = 0xFFFFFFFF;
         /** UVs for box faces (corners, the face's normal axis), or null for planar. */
         java.util.function.BiFunction<double[][], Integer, float[]> uvs;

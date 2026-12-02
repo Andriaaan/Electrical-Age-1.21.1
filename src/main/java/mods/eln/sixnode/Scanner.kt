@@ -95,8 +95,8 @@ class ScannerElement(sixNode: SixNode, side: Direction, descriptor: SixNodeDescr
         val state = world.getBlockState(pos)
         // 1.12: comparator input has no side parameter any more (1.7.10 passed targetSide)
         if (state.hasAnalogOutputSignal()) {
-            return state.getAnalogOutputSignal(world, pos, targetSide) / 15.0
-        } else if (state.isSolidRender) {
+            return state.getAnalogOutputSignal(world, pos) / 15.0
+        } else if (state.isSolidRender(world, pos)) {
             return 1.0
         } else if (state.isAir) {
             return 0.0
@@ -109,7 +109,7 @@ class ScannerElement(sixNode: SixNode, side: Direction, descriptor: SixNodeDescr
         val world = scannedCoord.world()
         val pos = scannedCoord.pos()
         // 1.12: the side's fluid handler capability; 26.x: the NeoForge transfer API
-        val fluids = world.getCapability(Capabilities.Fluid.BLOCK, pos, targetSide)
+        val fluids = mods.eln.transfer.Caps.fluid(world, pos, targetSide)
         if (fluids != null && fluids.size() > 0) {
             return (0 until fluids.size()).sumOf {
                 val cap = fluids.getCapacityAsLong(it, fluids.getResource(it))

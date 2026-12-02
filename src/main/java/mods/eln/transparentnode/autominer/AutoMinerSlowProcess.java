@@ -3,11 +3,11 @@ package mods.eln.transparentnode.autominer;
 
 
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mods.eln.transfer.ResourceHandler;
+import mods.eln.transfer.ResourceHandlerUtil;
+import mods.eln.transfer.ItemResource;
+import mods.eln.transfer.VanillaContainerWrapper;
+import mods.eln.transfer.Transaction;
 import mods.eln.registry.ElnDeviceRegistry;
 import mods.eln.compat.WorldCompat;
 import mods.eln.Eln;
@@ -227,7 +227,7 @@ public class AutoMinerSlowProcess implements IProcess, INBTTReady {
         for (int x = 2; x >= 1; x--) {
             Coordonate c = new Coordonate(x, -1, 0, miner.world());
             c.applyTransformation(miner.front, miner.coordonate());
-            ResourceHandler<ItemResource> h = miner.world().getCapability(Capabilities.Item.BLOCK, c.pos(), net.minecraft.core.Direction.UP);
+            ResourceHandler<ItemResource> h = mods.eln.transfer.Caps.item(miner.world(), c.pos(), net.minecraft.core.Direction.UP);
             if (h == null && c.getTileEntity() instanceof Container chest) h = VanillaContainerWrapper.of(chest);
             if (h != null) handler = h;
         }

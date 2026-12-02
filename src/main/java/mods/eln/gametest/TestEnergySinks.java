@@ -5,8 +5,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import mods.eln.transfer.EnergyHandler;
+import mods.eln.transfer.SimpleEnergyHandler;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

@@ -340,11 +340,11 @@ public final class Wp11Cases {
 
             net.minecraft.core.Direction back = net.minecraft.core.Direction.WEST, frontFace = net.minecraft.core.Direction.EAST;
             var cap = net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK;
-            net.neoforged.neoforge.transfer.energy.EnergyHandler fe = ctx.world().getCapability(cap, pos, back);
+            mods.eln.transfer.EnergyHandler fe = ctx.world().getCapability(cap, pos, back);
             ctx.check("wp11 converter FE capability on the back face only", fe != null && ctx.world().getCapability(cap, pos, frontFace) == null
                 && ctx.world().getCapability(cap, pos, net.minecraft.core.Direction.UP) == null, "");
             if (fe == null) return;
-            try (net.neoforged.neoforge.transfer.transaction.Transaction tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            try (mods.eln.transfer.Transaction tx = mods.eln.transfer.Transaction.openRoot()) {
                 ctx.check("wp11 converter FE insert refused", fe.insert(1000, tx) == 0, "");
             }
             buffer = node.energyBuffer;
@@ -352,19 +352,19 @@ public final class Wp11Cases {
             ctx.check("wp11 converter FE stored = (long)(buffer J * " + ratio + ")", stored == (long) (buffer * ratio), stored + " FE, buffer " + buffer + " J");
             int n = (int) (stored / 2);
             int sim;
-            try (net.neoforged.neoforge.transfer.transaction.Transaction tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            try (mods.eln.transfer.Transaction tx = mods.eln.transfer.Transaction.openRoot()) {
                 sim = fe.extract(n, tx); // not committed: rolled back
             }
             ctx.check("wp11 converter FE aborted extract leaves the buffer", sim == n && node.energyBuffer == buffer, sim + " FE, buffer " + node.energyBuffer);
             int got;
-            try (net.neoforged.neoforge.transfer.transaction.Transaction tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            try (mods.eln.transfer.Transaction tx = mods.eln.transfer.Transaction.openRoot()) {
                 got = fe.extract(n, tx);
                 tx.commit();
             }
             ctx.check("wp11 converter FE extract returns the request (below stored)", got == n, got + " of " + n + " FE");
             ctx.checkValue("wp11 converter buffer after FE extract [J] (- N/ratio)", node.energyBuffer, buffer - n / ratio);
             int all;
-            try (net.neoforged.neoforge.transfer.transaction.Transaction tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            try (mods.eln.transfer.Transaction tx = mods.eln.transfer.Transaction.openRoot()) {
                 all = fe.extract(Integer.MAX_VALUE, tx);
             }
             ctx.check("wp11 converter FE extract capped by the buffer", all == (int) (node.energyBuffer * ratio), all + " FE");
@@ -390,7 +390,7 @@ public final class Wp11Cases {
     static final class LegacyExporterCase implements TestCase {
         static final double BUFFER = 300.0, FACTOR = 0.37;
         BlockPos pos, sinkPos;
-        net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler sink;
+        mods.eln.transfer.SimpleEnergyHandler sink;
         EnergyConverterElnToOtherElement element;
         double bufferAtLoad;
 

@@ -8,7 +8,7 @@ import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -105,10 +105,10 @@ public final class ElnGameTests {
 
     static void registerTests(RegisterGameTestsEvent event) {
         Holder<TestEnvironmentDefinition<?>> env = event.registerEnvironment(
-            Identifier.fromNamespaceAndPath(Eln.MODID, "default"), new TestEnvironmentDefinition.AllOf(List.of()));
+            ResourceLocation.fromNamespaceAndPath(Eln.MODID, "default"), new TestEnvironmentDefinition.AllOf(List.of()));
         for (TestCase c : cases()) {
-            Identifier id = Identifier.fromNamespaceAndPath(Eln.MODID, c.id());
-            Identifier structure = Identifier.fromNamespaceAndPath(Eln.MODID,
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Eln.MODID, c.id());
+            ResourceLocation structure = ResourceLocation.fromNamespaceAndPath(Eln.MODID,
                 "floor_" + c.width() + "x" + c.height() + "x" + c.depth());
             ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, id);
             event.registerTest(id, new FunctionGameTestInstance(fn,

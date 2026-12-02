@@ -6,7 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
@@ -26,7 +26,7 @@ import java.util.Map;
  */
 @WailaPlugin
 public class ElnJadePlugin implements IWailaPlugin {
-    static final Identifier UID = Identifier.fromNamespaceAndPath("eln", "node");
+    static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath("eln", "node");
     /** Lines shown without details. */
     static final int HEADLINE = 3;
 
@@ -99,7 +99,7 @@ public class ElnJadePlugin implements IWailaPlugin {
         }
 
         @Override
-        public Identifier getUid() {
+        public ResourceLocation getUid() {
             return UID;
         }
     }
@@ -122,7 +122,7 @@ public class ElnJadePlugin implements IWailaPlugin {
         }
 
         @Override
-        public Identifier getUid() {
+        public ResourceLocation getUid() {
             return UID;
         }
     }

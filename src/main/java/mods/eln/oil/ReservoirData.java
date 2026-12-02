@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import mods.eln.Eln;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -30,7 +30,7 @@ public final class ReservoirData extends SavedData {
     ).apply(i, ReservoirData::new));
 
     public static final SavedDataType<ReservoirData> TYPE = new SavedDataType<>(
-        Identifier.fromNamespaceAndPath(Eln.MODID, "oil_reservoirs"), ReservoirData::new, CODEC);
+        ResourceLocation.fromNamespaceAndPath(Eln.MODID, "oil_reservoirs"), ReservoirData::new, CODEC);
 
     private int nextId;
     private final Map<Integer, Reservoir> byId = new LinkedHashMap<>();

@@ -4,7 +4,7 @@ import mods.eln.ElnContent;
 import mods.eln.item.electricalitem.ElectricalArmor;
 import mods.eln.registry.ElnRegistry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
@@ -29,7 +29,7 @@ public class Wp12dContent implements ElnContent {
     public static DeferredItem<ElectricalArmor> helmetECoal, plateECoal, legsECoal, bootsECoal;
 
     static ResourceKey<EquipmentAsset> asset(String name) {
-        return ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath("eln", name));
+        return ResourceKey.create(EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath("eln", name));
     }
 
     static Map<ArmorType, Integer> defense(int boots, int legs, int chest, int helmet) {
@@ -46,7 +46,7 @@ public class Wp12dContent implements ElnContent {
      * points (1.12 ISpecialArmor ignored them: protection is the energy ratio).
      */
     static final ArmorMaterial ECOAL = new ArmorMaterial(10, defense(0, 0, 0, 0), 1, SoundEvents.ARMOR_EQUIP_GENERIC, 0.0F, 0.0F,
-        TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("eln", "repairs_e_coal_armor")), asset("ecoal"));
+        TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("eln", "repairs_e_coal_armor")), asset("ecoal"));
 
     @Override
     public void preInit() {

@@ -7,7 +7,7 @@ import com.google.gson.JsonParser;
 import mods.eln.registry.ElnRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -113,7 +113,7 @@ final class GoldenRecipesCase implements TestCase {
         } else {
             return null; // another mod
         }
-        Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(path));
+        Item item = BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(path));
         if (item == Items.AIR) {
             unknown.add(id + "@" + damage + " -> " + path);
             return null;
@@ -204,7 +204,7 @@ final class GoldenRecipesCase implements TestCase {
             if (h.id().identifier().getNamespace().equals("eln")) mine.add(h);
         List<String> unknown = new ArrayList<>();
         List<String> failed = new ArrayList<>();
-        Set<Identifier> used = new HashSet<>();
+        Set<ResourceLocation> used = new HashSet<>();
         int matched = 0, conditional = 0;
         List<String> conditionalNames = new ArrayList<>(), deferred = new ArrayList<>();
         for (JsonElement e : golden.getAsJsonArray("crafting")) {
