@@ -1,6 +1,6 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.149'
     id 'org.jetbrains.kotlin.jvm' version '2.4.21'
 }
 
@@ -8,9 +8,9 @@ version = mod_version
 group = mod_group_id
 base { archivesName = mod_id }
 
-// Mojang ships Java 25 with 26.3
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-kotlin { jvmToolchain(25) }
+// Minecraft 1.21.1 runs on Java 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+kotlin { jvmToolchain(21) }
 
 repositories {
     mavenCentral()
@@ -20,6 +20,10 @@ repositories {
         filter { includeGroup "maven.modrinth" }
     }
 }
+
+// Jade and JEI plugins are not ported to 1.21.1 yet
+sourceSets.main.java { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**' }
+sourceSets.main.kotlin { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**' }
 
 // datagen output (P5) is part of the mod's resources
 sourceSets.main.resources { srcDir 'src/generated/resources' }
@@ -84,9 +88,6 @@ dependencies {
     implementation "org.apache.commons:commons-math3:${commons_math_version}"
     jarJar("org.apache.commons:commons-math3:[${commons_math_version},)") { version { prefer commons_math_version } }
 
-    compileOnly "maven.modrinth:jade:26.3.5+neoforge"
-    // JEI (the pack's version), compile-only: EA's plugin shows the cable-kit recipes, which JEI can't list itself
-    compileOnly "maven.modrinth:jei:31.12.0.65"
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation platform('org.junit:junit-bom:5.13.4')
@@ -130,3 +131,5 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.compilerArgs += ['-Xmaxerrs', '10000']
 }
+
+tasks.register('printCp') { doLast { println "CP=" + sourceSets.main.compileClasspath.asPath } }
