@@ -26,23 +26,22 @@ public final class ElnClient {
         mods.eln.sound.SoundCommand.clientPlayer = mods.eln.sound.SoundClient::play;
         UtilsClient.hooks = new ClientHooks();
         ClientRenders.registerAll();
-        // oil: crude (still/flowing) and lake oil, opaque (AdventurAgent: tinted water textures let the lake bed show through)
-        modBus.addListener(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent.class, e -> {
-            var tint = net.neoforged.neoforge.client.fluid.FluidTintSources.constant(0xFFFFFFFF);
-            var still = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "block/oil_still"));
-            var flow = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "block/oil_flow"));
-            e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(still, flow, null, tint),
-                mods.eln.oil.Oil.CRUDE, mods.eln.oil.Oil.CRUDE_FLOWING);
-            e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(still, flow, null, tint), mods.eln.oil.Oil.RESERVOIR_OIL);
-            // the column's cuts: water's (greyscale) textures tinted, so each bucket differs from crude and the others
-            var wStill = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.ResourceLocation.withDefaultNamespace("block/water_still"));
-            var wFlow = new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.ResourceLocation.withDefaultNamespace("block/water_flow"));
-            for (var c : mods.eln.oil.Oil.Cut.values()) {
-                var t = net.neoforged.neoforge.client.fluid.FluidTintSources.constant(c.color);
-                e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(wStill, wFlow, null, t), c.source, c.flowing);
-            }
-            e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(wStill, wFlow, null,
-                net.neoforged.neoforge.client.fluid.FluidTintSources.constant(0xFFE8ECF0)), mods.eln.oil.Oil.STEAM, mods.eln.oil.Oil.STEAM_FLOWING);
+        // oil: crude and lake oil in the oil textures, opaque (AdventurAgent: tinted water textures let the lake bed show
+        // through); the column's cuts and steam in water's (greyscale) textures, tinted
+        modBus.addListener(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent.class, e -> {
+            e.registerFluidType(fluid("eln", "block/oil_still", "eln", "block/oil_flow", 0xFFFFFFFF), mods.eln.oil.Oil.CRUDE_TYPE.get());
+            for (var c : mods.eln.oil.Oil.Cut.values())
+                e.registerFluidType(fluid("minecraft", "block/water_still", "minecraft", "block/water_flow", c.color), c.type.get());
+            e.registerFluidType(fluid("minecraft", "block/water_still", "minecraft", "block/water_flow", 0xFFE8ECF0), mods.eln.oil.Oil.STEAM_TYPE.get());
+            // the 3D device items (item models with a builtin/entity base: assets/eln/models/item/device_*.json)
+            java.util.List<net.minecraft.world.item.Item> devices = new java.util.ArrayList<>();
+            for (var h : ElnRegistry.ALL_ITEMS) if (h.get() instanceof mods.eln.generic.IDescriptorItem) devices.add(h.get());
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+                @Override
+                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    return mods.eln.client.render.ElnItemRenderer.get();
+                }
+            }, devices.toArray(new net.minecraft.world.item.Item[0]));
         });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
             e.registerBlockEntityRenderer(ElnRegistry.SIX_NODE_ENTITY.get(), ctx -> new SixNodeRender<>());
@@ -52,21 +51,18 @@ public final class ElnClient {
             // every entity type needs a renderer: the client crashes on one without (thunderstorm replicators)
             e.registerEntityRenderer(ElnRegistry.REPLICATOR.get(), mods.eln.client.entity.ReplicatorRenderer::new);
         });
-        modBus.addListener(net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent.class,
-            e -> e.register(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "device"),
-                mods.eln.client.render.ElnItemRenderer.Unbaked.MAP_CODEC));
-        modBus.addListener(net.neoforged.neoforge.client.event.RegisterBlockStateModels.class,
-            e -> e.registerModel(mods.eln.client.render.VoxelModel.ID, mods.eln.client.render.VoxelModel.Unbaked.CODEC));
-        modBus.addListener(net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent.class,
-            e -> e.register(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "lit"), mods.eln.client.render.LitProperty.MAP_CODEC));
+        modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterGeometryLoaders.class,
+            e -> e.register(mods.eln.client.render.VoxelModel.ID, mods.eln.client.render.VoxelModel.LOADER));
+        // flashlights: the "on" icon (item model override on eln:lit)
+        modBus.addListener(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent.class, e -> e.enqueueWork(mods.eln.client.render.LitProperty::register));
         modBus.addListener(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent.class,
             e -> e.registerAboveAll(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "tutorial_sign"),
                 mods.eln.sixnode.tutorialsign.TutorialSignHud::render));
         modBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class,
             e -> e.registerLayerDefinition(mods.eln.client.entity.ReplicatorModel.LAYER, mods.eln.client.entity.ReplicatorModel::createLayer));
         NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, FrameTime::onFrame);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent.class, mods.eln.client.render.ChiselOutline::onExtract);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent.class, mods.eln.client.render.KitOutline::onExtract);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderHighlightEvent.Block.class, mods.eln.client.render.ChiselOutline::onHighlight);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderHighlightEvent.Block.class, mods.eln.client.render.KitOutline::onHighlight);
         ClientScreens.registerAll();
         mods.eln.gui.ElnNodeMenu.clientLayout = mods.eln.client.gui.ElnLayouts::apply;
         modBus.addListener(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent.class, ClientKeys::register);
@@ -79,8 +75,6 @@ public final class ElnClient {
         XRayScan.install();
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent.class, ItemTooltips::onTooltip);
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientTickEvent.Post.class, e -> XRayScan.tick());
-        modBus.addListener(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent.class,
-            e -> mods.eln.client.render.ElnPipelines.ALL.forEach(e::registerPipeline));
         // the optional schematic icon set (Options -> Resource Packs): overrides textures/item/<id>.png
         modBus.addListener(net.neoforged.neoforge.event.AddPackFindersEvent.class,
             e -> e.addPackFinders(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Eln.MODID, "resourcepacks/schematic_icons"),
@@ -88,6 +82,28 @@ public final class ElnClient {
                 net.minecraft.network.chat.Component.literal("Electrical Age: schematic icons"),
                 net.minecraft.server.packs.repository.PackSource.BUILT_IN, false,
                 net.minecraft.server.packs.repository.Pack.Position.TOP));
+    }
+
+    /** A fluid's still and flowing textures, tinted. */
+    static net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions fluid(String stillNs, String still, String flowNs, String flow, int tint) {
+        var stillId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(stillNs, still);
+        var flowId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(flowNs, flow);
+        return new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
+            @Override
+            public net.minecraft.resources.ResourceLocation getStillTexture() {
+                return stillId;
+            }
+
+            @Override
+            public net.minecraft.resources.ResourceLocation getFlowingTexture() {
+                return flowId;
+            }
+
+            @Override
+            public int getTintColor() {
+                return tint;
+            }
+        };
     }
 
     static final class ClientHooks implements UtilsClient.Hooks {

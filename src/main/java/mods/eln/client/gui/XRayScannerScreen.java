@@ -12,7 +12,9 @@ import static mods.eln.i18n.I18N.tr;
 /** The X-ray scanner's filters: 4 slots framed in their picture colours (red, green, blue, yellow). */
 public class XRayScannerScreen extends AbstractContainerScreen<XRayScannerMenu> {
     public XRayScannerScreen(XRayScannerMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 176, 166);
+        super(menu, inventory, title);
+        this.imageWidth = 176;
+        this.imageHeight = 166;
         this.inventoryLabelY = XRayScannerMenu.INV_Y - 11;
     }
 

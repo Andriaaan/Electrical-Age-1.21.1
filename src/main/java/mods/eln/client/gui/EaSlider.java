@@ -40,7 +40,7 @@ public class EaSlider extends AbstractSliderButton {
 
     /** Follow the device's value unless the player is moving the slider. */
     public void setFromDevice(double v) {
-        if (held || isFocused() && dragging) return;
+        if (held) return;
         value = toUnit(v);
         updateMessage();
     }

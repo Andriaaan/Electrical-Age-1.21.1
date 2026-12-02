@@ -1,69 +1,46 @@
 package mods.eln.client.render;
 
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import mods.eln.gl.GlFrame;
-import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
- * EA's own entity pipelines (P3): the vanilla entity shader with 1.12's fixed-function choices. Shading from vertex
- * normals (vanilla's no-cull entity pipelines shade per face), GL_LIGHTING off = no directional lighting
- * (NO_CARDINAL_LIGHTING), blending off / alpha / additive (halos: SRC_ALPHA, ONE, no depth write), culling on or off.
- * Alpha-test cutoff 0.1 as 1.12's glAlphaFunc(GREATER, 0.1). Multiply (DST_COLOR, ZERO): the burnt overlay.
+ * EA's render types (P3; 1.21.1 port): the vanilla entity shaders with 1.12's fixed-function choices. Blending off /
+ * alpha / additive (halos: SRC_ALPHA, ONE, no depth write) / multiply (DST_COLOR, ZERO, the burnt overlay), culling on
+ * or off; alpha-test cutoff 0.1 as 1.12's glAlphaFunc(GREATER, 0.1) (the entity shaders' own). GL_LIGHTING off has no
+ * shader of its own here: {@link GlSubmit} gives unlit vertices an upward normal, which the level lights light fully.
+ * A subclass of RenderType only to reach the render-state shards; never instantiated.
  */
-public final class ElnPipelines {
+public abstract class ElnPipelines extends RenderType {
     private ElnPipelines() {
+        super("eln_unused", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, false, () -> {
+        }, () -> {
+        });
     }
 
-    static final RenderPipeline[] PIPES = new RenderPipeline[16];
-    public static final List<RenderPipeline> ALL = new ArrayList<>();
+    /** DST_COLOR * src: darkens what is behind (soot). */
+    static final TransparencyStateShard MULTIPLY = new TransparencyStateShard("eln_multiply", () -> {
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.ZERO);
+    }, () -> {
+        RenderSystem.disableBlend();
+        RenderSystem.defaultBlendFunc();
+    });
 
     static int index(boolean cull, boolean lit, int blend) {
         return (cull ? 8 : 0) + (lit ? 4 : 0) + blend;
     }
 
-    static {
-        for (int c = 0; c < 2; c++)
-            for (int l = 0; l < 2; l++)
-                for (int b = 0; b < 4; b++) {
-                    boolean cull = c == 1, lit = l == 1;
-                    RenderPipeline.Builder p = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
-                        .withLocation(ResourceLocation.fromNamespaceAndPath("eln", "pipeline/node_" + (cull ? "cull" : "nocull")
-                            + (lit ? "_lit" : "_unlit") + "_" + new String[]{"opaque", "alpha", "additive", "multiply"}[b]))
-                        .withShaderDefine("ALPHA_CUTOUT", 0.1F)
-                        .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
-                        .withCull(cull);
-                    if (!lit) p.withShaderDefine("NO_CARDINAL_LIGHTING");
-                    switch (b) {
-                        case 0 -> p.withColorTargetState(ColorTargetState.DEFAULT);
-                        case 1 -> p.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT));
-                        case 2 -> p.withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-                            .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false));
-                        default -> p.withColorTargetState(new ColorTargetState(new BlendFunction(
-                                com.mojang.renderpearl.api.pipeline.BlendFactor.DST_COLOR, com.mojang.renderpearl.api.pipeline.BlendFactor.ZERO)))
-                            .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false));
-                    }
-                    RenderPipeline built = p.build();
-                    PIPES[index(cull, lit, b)] = built;
-                    ALL.add(built);
-                }
-    }
+    private static final Map<Integer, Map<ResourceLocation, RenderType>> TYPES = new HashMap<>();
 
-    private static final Map<Long, Map<ResourceLocation, RenderType>> TYPES = new HashMap<>();
-
-    /** The RenderType for a batch key (memoised per pipeline and texture). */
+    /** The RenderType for a batch key (memoised per kind and texture). */
     public static RenderType type(GlFrame.Key key, ResourceLocation texture) {
         int blend = switch (key.blend()) {
             case NONE -> 0;
@@ -71,18 +48,24 @@ public final class ElnPipelines {
             case MULTIPLY -> 3;
             default -> 2;
         };
-        int i = index(key.cull(), key.lit(), blend);
-        return TYPES.computeIfAbsent((long) i, k -> new HashMap<>()).computeIfAbsent(texture, t -> {
-            RenderSetup.RenderSetupBuilder s = RenderSetup.builder(PIPES[i]).withTexture("Sampler0", t).useLightmap().useOverlay();
-            if (blend == 0) s.affectsCrumbling();
-            else {
-                // "Improved Transparency" draws blended types through order-independent transparency: they need OIT
-                // pipelines (vanilla's entity sets; unlit and additive parts use the emissive one)
-                s.sortOnUpload();
-                if (blend == 1 && key.lit()) s.setOitPipelines(key.cull() ? RenderPipelines.OIT_ENTITY_CULL : RenderPipelines.OIT_ENTITY);
-                else s.setOitPipelines(RenderPipelines.OIT_ENTITY_EMISSIVE);
-            }
-            return RenderType.create("eln_node_" + i, s.createRenderSetup());
+        boolean cull = key.cull();
+        int i = index(cull, true, blend);
+        return TYPES.computeIfAbsent(i, k -> new HashMap<>()).computeIfAbsent(texture, t -> {
+            CompositeState.CompositeStateBuilder s = CompositeState.builder()
+                .setShaderState(blend == 0 ? RENDERTYPE_ENTITY_CUTOUT_NO_CULL_SHADER : RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
+                .setTextureState(new TextureStateShard(t, false, false))
+                .setTransparencyState(switch (blend) {
+                    case 0 -> NO_TRANSPARENCY;
+                    case 1 -> TRANSLUCENT_TRANSPARENCY;
+                    case 2 -> LIGHTNING_TRANSPARENCY;
+                    default -> MULTIPLY;
+                })
+                .setCullState(cull ? CULL : NO_CULL)
+                .setLightmapState(LIGHTMAP)
+                .setOverlayState(OVERLAY);
+            if (blend >= 2) s.setWriteMaskState(COLOR_WRITE);
+            return create("eln_node_" + i + "_" + t, DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536,
+                blend == 0, blend != 0, s.createCompositeState(blend == 0));
         });
     }
 }

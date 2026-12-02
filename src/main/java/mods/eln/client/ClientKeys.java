@@ -21,12 +21,11 @@ final class ClientKeys {
     private ClientKeys() {
     }
 
-    static final KeyMapping.Category CATEGORY = new KeyMapping.Category(ResourceLocation.fromNamespaceAndPath(Eln.MODID, "keys"));
+    static final String CATEGORY = "key.categories.eln";
     static final KeyMapping WRENCH = new KeyMapping("key.eln.wrench", InputConstants.KEY_C, CATEGORY);
     static boolean wrenchDown;
 
     static void register(RegisterKeyMappingsEvent e) {
-        e.registerCategory(CATEGORY);
         e.register(WRENCH);
     }
 
@@ -36,10 +35,10 @@ final class ClientKeys {
         boolean clicked = false;
         while (WRENCH.consumeClick()) clicked = true;
         boolean down = WRENCH.isDown();
-        if ((down || clicked) && !wrenchDown && mc.gui.screen() == null && mc.player != null
+        if ((down || clicked) && !wrenchDown && mc.screen == null && mc.player != null
             && mc.player.getMainHandItem().getItem() instanceof mods.eln.node.voxel.ChiselItem) {
             // (a tap shorter than a tick leaves only the click: the menu then stays open until a choice or Esc)
-            mc.gui.setScreen(ChiselRadial.create(mc.player.getMainHandItem(), WRENCH, down));
+            mc.setScreen(ChiselRadial.create(mc.player.getMainHandItem(), WRENCH, down));
             return;
         }
         if (down == wrenchDown) return;

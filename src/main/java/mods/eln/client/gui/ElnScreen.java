@@ -39,7 +39,9 @@ public class ElnScreen extends net.minecraft.client.gui.screens.inventory.Abstra
     }
 
     public ElnScreen(ElnNodeMenu menu, Inventory inventory, Component title, int width, int height) {
-        super(menu, inventory, title, width, height);
+        super(menu, inventory, title);
+        this.imageWidth = width;
+        this.imageHeight = height;
         this.layout = ElnLayouts.layout(ElnScreens.descriptor(menu));
         this.inventoryLabelY = menu.spec.inventoryY() - 11;
         this.inventoryLabelX = menu.spec.inventoryX();
