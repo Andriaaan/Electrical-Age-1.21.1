@@ -20,6 +20,15 @@ import sys
 
 ROOTS = ["src/main/resources", "src/generated/resources"]
 
+# minecraft:item/generated's poses (1.21.1)
+GENERATED_DISPLAY = {
+    "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+    "head": {"rotation": [0, 180, 0], "translation": [0, 13, 7], "scale": [1, 1, 1]},
+    "thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 3, 1], "scale": [0.55, 0.55, 0.55]},
+    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
+    "fixed": {"rotation": [0, 180, 0], "scale": [1, 1, 1]},
+}
+
 
 def load(p):
     with open(p, encoding="utf-8") as f:
@@ -81,6 +90,11 @@ def convert_item(root, name, j):
     elif t == "minecraft:select":
         gui = next(c["model"]["model"] for c in m["cases"] if c["when"] == "gui")
         base = m["fallback"]["base"]
+        if base == gui:
+            # the flat model is also the 3D view's base (the data logger print): a builtin/entity base of its own,
+            # with the flat item's poses (minecraft:item/generated)
+            base = "eln:item/" + name + "_3d"
+            save(model_path(root, base), {"parent": "minecraft:builtin/entity", "display": GENERATED_DISPLAY})
         if gui == "eln:item/" + name:
             src_root, src = find_model_in(gui)
             if src and load(src).get("loader") != "neoforge:separate_transforms":

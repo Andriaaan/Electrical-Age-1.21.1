@@ -1,0 +1,122 @@
+package mods.eln.client;
+
+import mods.eln.Eln;
+import mods.eln.smoke.Gallery;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Development check of the renders, run with -Deln.visualCheck (./gradlew runVisualCheck): from the title screen it
+ * creates a flat creative world, builds the device gallery, takes screenshots of each row and of devices held in hand
+ * (screenshots/eln-*.png in the run directory), then quits. Not active in normal play.
+ */
+final class VisualCheck {
+    private VisualCheck() {
+    }
+
+    static void install() {
+        if (System.getProperty("eln.visualCheck") == null) return;
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> tick());
+    }
+
+    /** A camera: position, look (yaw, pitch), screenshot name; or an item to hold instead (slot >= 0). */
+    record Shot(double x, double y, double z, float yaw, float pitch, String name, int slot) {
+    }
+
+    private static int step, wait;
+    private static final List<Shot> shots = new ArrayList<>();
+
+    static void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        if (wait > 0) {
+            wait--;
+            return;
+        }
+        switch (step) {
+            case 0 -> {
+                // the title screen, or the first-launch onboarding screen before it; resources loaded
+                if (mc.level != null || mc.getOverlay() != null || mc.screen == null) return;
+                var settings = new LevelSettings("eln_visual_check", GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
+                    new GameRules(), WorldDataConfiguration.DEFAULT);
+                mc.createWorldOpenFlows().createFreshLevel("eln_visual_check", settings, new WorldOptions(1L, false, false),
+                    ra -> ra.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
+                    mc.screen);
+                step = 1;
+            }
+            case 1 -> {
+                if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) return;
+                var server = mc.getSingleplayerServer();
+                BlockPos origin = new BlockPos(8, -60, 8);
+                step = 100;   // until the server thread has built the gallery
+                server.execute(() -> {
+                    var level = server.overworld();
+                    level.setDayTime(6000);
+                    level.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, server);
+                    level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false, server);
+                    for (Gallery.Row r : Gallery.build(level, origin)) {
+                        double cx = (r.x0() + r.x1()) / 2.0 + 0.5;
+                        double back = r.big() ? 14 : 5, up = r.big() ? 7 : 3.5;
+                        shots.add(new Shot(cx, origin.getY() + up, r.z() - back, 0f, r.big() ? 25f : 35f,
+                            "eln-row-" + shots.size(), -1));
+                    }
+                    shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
+                    shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-six", 1));
+                    ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+                    sp.getAbilities().flying = true;
+                    sp.onUpdateAbilities();
+                    var six = Eln.sixNodeItem.all().values().iterator().next();
+                    var big = Eln.transparentNodeItem.all().values().stream().skip(10).findFirst().orElseThrow();
+                    sp.getInventory().setItem(0, big.newItemStack());
+                    sp.getInventory().setItem(1, six.newItemStack());
+                    step = 2;
+                });
+            }
+            case 2 -> next(mc);
+            case 3 -> {
+                Shot s = shots.remove(0);
+                Screenshot.grab(mc.gameDirectory, s.name() + ".png", mc.getMainRenderTarget(),
+                    c -> Eln.LOG.info("visual check: {}", c.getString()));
+                step = 2;
+                wait = 2;
+            }
+            default -> {
+            }
+        }
+    }
+
+    private static void next(Minecraft mc) {
+        if (shots.isEmpty()) {
+            Eln.LOG.info("visual check: done");
+            mc.stop();
+            return;
+        }
+        Shot s = shots.get(0);
+        var server = mc.getSingleplayerServer();
+        server.execute(() -> {
+            ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+            if (s.slot() >= 0) {
+                sp.getInventory().selected = s.slot();
+                sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(s.slot()));
+                sp.teleportTo(server.overworld(), 0.5, -60, -2.5, 0f, 10f);
+            } else sp.teleportTo(server.overworld(), s.x(), s.y(), s.z(), s.yaw(), s.pitch());
+        });
+        mc.options.hideGui = s.slot() < 0;
+        step = 3;
+        wait = 60;   // chunks, meshes and renders settle
+    }
+}

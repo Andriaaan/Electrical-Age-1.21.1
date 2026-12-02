@@ -41,6 +41,11 @@ neoForge {
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
+        // Development check of the renders: builds the device gallery in a flat world, screenshots it, quits
+        visualCheck {
+            client()
+            systemProperty 'eln.visualCheck', 'true'
+        }
         // Runs every registered game test headless, then exits (exit code = failed required tests).
         gameTestServer {
             type = "gameTestServer"

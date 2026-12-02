@@ -73,6 +73,7 @@ public final class ElnClient {
                 e.register(ElnRegistry.XRAY_MENU.get(), mods.eln.client.gui.XRayScannerScreen::new);
             });
         XRayScan.install();
+        VisualCheck.install();   // dev only: -Deln.visualCheck
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent.class, ItemTooltips::onTooltip);
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientTickEvent.Post.class, e -> XRayScan.tick());
         // the optional schematic icon set (Options -> Resource Packs): overrides textures/item/<id>.png

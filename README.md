@@ -4,6 +4,12 @@
 [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2FElectrical-Age%2FElectricalAge.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2FElectrical-Age%2FElectricalAge?ref=badge_shield)
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/0dd12c97357f4542903a667fa82a852c)](https://www.codacy.com/app/Baughn/ElectricalAge?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=Electrical-Age/ElectricalAge&amp;utm_campaign=Badge_Grade)
 
+> ## Minecraft 1.21.1 port (NeoForge 21.1) — alpha
+>
+> This branch takes the 26.3 port described below back to **Minecraft 1.21.1 / NeoForge 21.1.x** (Java 21).
+> Build with `./gradlew build`; the jar is `build/libs/eln-1.21.1-0.1.0-port.jar`. Details, test commands and what is not
+> ported yet: [docs/port-1.21.1.md](docs/port-1.21.1.md).
+>
 > ## Minecraft 26.3 port — alpha
 >
 > This branch ports Electrical Age 1.17.0 (1.7.10) to **Minecraft 26.3 / NeoForge**.

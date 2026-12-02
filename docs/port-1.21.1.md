@@ -1,0 +1,47 @@
+# Minecraft 1.21.1 port (NeoForge 21.1)
+
+This branch (`port-1.21.1`) takes the 26.3 port (upstream branch `ports/26.3`, see the rest of `docs/`) back to
+Minecraft 1.21.1 on NeoForge 21.1 with Java 21. The simulator, devices, GUIs and content are the 26.3 port's; what
+changed is the layer between them and the game.
+
+## Build, test, run
+
+| Task | Command |
+|---|---|
+| Build the jar (`build/libs/eln-1.21.1-0.1.0-port.jar`) | `./gradlew build` |
+| Unit and property tests (146) | `./gradlew test` |
+| Smoke GameTests on a headless server (registries, recipes, data, a placed device) | `./gradlew runGameTestServer` |
+| Render check: device gallery screenshots in a flat world (`runs/visualCheck/screenshots`) | `./gradlew runVisualCheck` |
+| Dev client / server | `./gradlew runClient` / `./gradlew runServer` |
+
+Only JDK 21 is needed. Kotlin and commons-math are bundled in the jar (jarJar); dev runs get them through
+`additionalRuntimeClasspath`.
+
+## What differs from the 26.3 port
+
+| Area | 1.21.1 | Where |
+|---|---|---|
+| NBT getters | 26.x `CompoundTag.getIntOr(key, fallback)`... are static helpers in Java and extension functions in Kotlin (same names and semantics) | `compat/Nbt.java`, `compat/NbtExt.kt` |
+| Transfer API | The subset of the later NeoForge transfer API the devices use (transactions, `ResourceHandler`, `EnergyHandler`, fluid/item resources) is reimplemented in `mods.eln.transfer`; `Caps` bridges it to the 1.21.1 `IFluidHandler`, `IItemHandler` and `IEnergyStorage` capabilities both ways. Other mods' handlers can't roll back: a transfer into one is simulated when made and executed at the outermost commit | `transfer/` |
+| Rendering | The GL11 recorder (`gl/`) is unchanged. Its batches go to RenderTypes built from render-state shards (vanilla entity shaders; blend modes as before) and are written to the frame's `MultiBufferSource`. Unlit batches get an upward normal instead of a shader define | `client/render/ElnPipelines.java`, `GlSubmit.java` |
+| Block entity renderers | `render(...)` instead of extract/submit | `node/six/SixNodeRender.java`, `node/transparent/TransparentNodeRender.java` |
+| Device items | `neoforge:separate_transforms` item models: the flat icon in the GUI, a `builtin/entity` base elsewhere, drawn by a `BlockEntityWithoutLevelRenderer` (context "entity" for ground/fixed/head, else "hand") | `client/render/ElnItemRenderer.java`, `models/item/device_*.json` |
+| Voxel cables | A geometry loader (`eln:voxel_node`) baking to a dynamic model, quads cached per block while the mesher asks face by face | `client/render/VoxelModel.java` |
+| Flashlight icon | Item property `eln:lit` with a model override | `client/render/LitProperty.java` |
+| Outlines | `RenderHighlightEvent.Block` | `client/render/KitOutline.java`, `ChiselOutline.java` |
+| Fluids | `IClientFluidTypeExtensions` | `client/ElnClient.java` |
+| Registration | `ElnBlocks` / `ElnItems` accept the later `registerBlock(name, factory, properties -> ...)` form | `registry/ElnBlocks.java`, `ElnItems.java` |
+| E-Coal armour | An `ArmorMaterial` registry entry, `ElectricalArmor extends ArmorItem`; texture `textures/models/armor/ecoal_layer_*.png` | `registry/batch/Wp12dContent.java` |
+| Config | `ModConfig.Type.SERVER` (synced to clients), file `eln-synced.toml` | `Eln.java` |
+| Kit recipes | 1.21.1 `CustomRecipe` (recipe book: `getIngredients`/`getResultItem`) | `node/voxel/CableKitRecipes.java`, `PipeKitRecipes.java` |
+| Data | Converted by `script/convert_resources_1_21_1.py` (recipe ingredients as objects, item models, recipe advancements, voxel blockstates); ore features (`worldgen/configured_feature`), ore loot tables, the block atlas (item textures included) and the schematic icon pack's `pack.mcmeta` by hand | |
+
+## Not ported yet
+
+- The 26.x GameTest suite (`mods.eln.gametest`, about 12 700 lines on the 26.x GameTest API) and its `/elnlab` command.
+  `mods.eln.smoke` holds 1.21.1 smoke tests meanwhile.
+- Datagen (`mods.eln.datagen`): the committed output in `src/generated/resources` is the 26.3 output converted by the
+  script. After changing items, recipes or lang, update the JSON by hand (or port datagen).
+- Jade and JEI plugins (`compat/jade`, `compat/jei`).
+
+These directories stay in the tree, excluded from the build in `build.gradle`.
