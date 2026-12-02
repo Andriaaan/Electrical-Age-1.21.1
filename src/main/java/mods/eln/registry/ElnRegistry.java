@@ -37,8 +37,8 @@ public final class ElnRegistry {
     private ElnRegistry() {
     }
 
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Eln.MODID);
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Eln.MODID);
+    public static final ElnBlocks BLOCKS = new ElnBlocks(Eln.MODID);
+    public static final ElnItems ITEMS = new ElnItems(Eln.MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
         DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Eln.MODID);
     public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Eln.MODID);
@@ -60,14 +60,14 @@ public final class ElnRegistry {
     /** Lamp/turret/teleporter light (1.12 LightBlock): level in META, no shape, no drops, replaceable. */
     public static final DeferredBlock<mods.eln.sixnode.lampsocket.LightBlock> LIGHT_BLOCK = BLOCKS.registerBlock("light_block",
         mods.eln.sixnode.lampsocket.LightBlock::new,
-        p -> p.noCollision().replaceable().noLootTable().noOcclusion()
+        p -> p.noCollission().replaceable().noLootTable().noOcclusion()
             .lightLevel(s -> s.getValue(mods.eln.compat.BlockMeta.META)));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<mods.eln.sixnode.lampsocket.LightBlockEntity>> LIGHT_ENTITY =
-        BLOCK_ENTITIES.register("light_block", () -> new BlockEntityType<>(mods.eln.sixnode.lampsocket.LightBlockEntity::new, LIGHT_BLOCK.get()));
+        BLOCK_ENTITIES.register("light_block", () -> BlockEntityType.Builder.of(mods.eln.sixnode.lampsocket.LightBlockEntity::new, LIGHT_BLOCK.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SixNodeEntity>> SIX_NODE_ENTITY =
-        BLOCK_ENTITIES.register("six_node", () -> new BlockEntityType<>(SixNodeEntity::new, SIX_NODE_BLOCK.get()));
+        BLOCK_ENTITIES.register("six_node", () -> BlockEntityType.Builder.of(SixNodeEntity::new, SIX_NODE_BLOCK.get()).build(null));
 
     /** Voxel nodes (pipes phase 3, notes/pipes/DESIGN.md section 2): parts in a block's voxels; the pipe kits. */
     public static final DeferredBlock<mods.eln.node.voxel.VoxelNodeBlock> VOXEL_NODE_BLOCK = BLOCKS.registerBlock("voxel_node",
@@ -84,8 +84,8 @@ public final class ElnRegistry {
         mods.eln.node.voxel.VoxelNodeBlock::new,
         p -> p.mapColor(MapColor.STONE).strength(1.0f, 1.0f).sound(SoundType.STONE).noOcclusion().dynamicShape());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<mods.eln.node.voxel.VoxelNodeEntity>> VOXEL_NODE_ENTITY =
-        BLOCK_ENTITIES.register("voxel_node", () -> new BlockEntityType<>(mods.eln.node.voxel.VoxelNodeEntity::new, VOXEL_NODE_BLOCK.get(),
-            VOXEL_NODE_WOODEN_FENCE.get(), VOXEL_NODE_FENCE.get(), VOXEL_NODE_WALL.get()));
+        BLOCK_ENTITIES.register("voxel_node", () -> BlockEntityType.Builder.of(mods.eln.node.voxel.VoxelNodeEntity::new, VOXEL_NODE_BLOCK.get(),
+            VOXEL_NODE_WOODEN_FENCE.get(), VOXEL_NODE_FENCE.get(), VOXEL_NODE_WALL.get()).build(null));
     public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<?>> RECIPE_SERIALIZERS =
         DeferredRegister.create(Registries.RECIPE_SERIALIZER, Eln.MODID);
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.RecipeSerializer<mods.eln.node.voxel.PipeKitRecipes.FromPlates>> PIPE_KIT_FROM_PLATES =
@@ -128,8 +128,8 @@ public final class ElnRegistry {
     public static final List<DeferredBlock<mods.eln.node.transparent.TransparentNodeBlock>> TRANSPARENT_BLOCKS = new ArrayList<>();
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<mods.eln.node.transparent.TransparentNodeEntity>> TRANSPARENT_NODE_ENTITY =
-        BLOCK_ENTITIES.register("transparent_node", () -> new BlockEntityType<>(mods.eln.node.transparent.TransparentNodeEntity::new,
-            TRANSPARENT_BLOCKS.stream().map(DeferredBlock::get).collect(java.util.stream.Collectors.toSet())));
+        BLOCK_ENTITIES.register("transparent_node", () -> BlockEntityType.Builder.of(mods.eln.node.transparent.TransparentNodeEntity::new,
+            TRANSPARENT_BLOCKS.stream().map(DeferredBlock::get).toArray(net.minecraft.world.level.block.Block[]::new)).build(null));
 
     static {
         // the FE exporter's own block-entity type, from when it was a simple node: saved chunks name it
@@ -145,11 +145,11 @@ public final class ElnRegistry {
         ENTITY_TYPES.register("replicator", () -> net.minecraft.world.entity.EntityType.Builder
             .<mods.eln.entity.ReplicatorEntity>of(mods.eln.entity.ReplicatorEntity::new, net.minecraft.world.entity.MobCategory.MONSTER)
             .sized(0.3f, 0.7f).clientTrackingRange(5).updateInterval(3)
-            .build(net.minecraft.resources.ResourceKey.create(Registries.ENTITY_TYPE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Eln.MODID, "replicator"))));
+            .build(Eln.MODID + ":replicator"));
 
     /** 1.12 dropped a vanilla spawn egg tagged eln:replicator; 26.x eggs are per entity type. */
-    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> REPLICATOR_SPAWN_EGG =
-        registerListed("replicator_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, p -> p.spawnEgg(REPLICATOR.get()));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> REPLICATOR_SPAWN_EGG =
+        registerListed("replicator_spawn_egg", p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(REPLICATOR, 0x5A5A5A, 0xC07020, p), p -> p);
 
     private static <I extends Item> DeferredItem<I> registerListed(String name, java.util.function.Function<Item.Properties, I> f,
                                                                    java.util.function.UnaryOperator<Item.Properties> props) {
@@ -281,5 +281,6 @@ public final class ElnRegistry {
         ENTITY_TYPES.register(modBus);
         MENUS.register(modBus);
         TABS.register(modBus);
+        mods.eln.registry.batch.Wp12dContent.ARMOR_MATERIALS.register(modBus);
     }
 }

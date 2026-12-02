@@ -44,8 +44,8 @@ public final class FluidBuckets {
             }
             return true;   // nothing to take: don't open a GUI with a bucket in hand
         }
-        if (held.getItem() instanceof BucketItem bucket && bucket.getContent() != Fluids.EMPTY) {
-            FluidResource r = FluidResource.of(bucket.getContent());
+        if (held.getItem() instanceof BucketItem bucket && bucket.content != Fluids.EMPTY) {
+            FluidResource r = FluidResource.of(bucket.content);
             try (Transaction tx = Transaction.openRoot()) {
                 if (h.insert(r, FluidType.BUCKET_VOLUME, tx) != FluidType.BUCKET_VOLUME) return true;
                 tx.commit();

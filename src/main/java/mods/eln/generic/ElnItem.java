@@ -46,11 +46,11 @@ public class ElnItem extends Item implements IDescriptorItem {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack s = player.getItemInHand(hand);
         ItemStack r = descriptor.onItemRightClick(s, level, player);
         if (r != s) player.setItemInHand(hand, r);
-        return InteractionResult.PASS;
+        return net.minecraft.world.InteractionResultHolder.pass(player.getItemInHand(hand));
     }
 
     @Override
@@ -63,8 +63,9 @@ public class ElnItem extends Item implements IDescriptorItem {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
-        descriptor.onUpdate(stack, level, entity, slot == null ? -1 : slot.getIndex(), slot == EquipmentSlot.MAINHAND);
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (!(level instanceof ServerLevel)) return; // server only, as the later versions call it
+        descriptor.onUpdate(stack, level, entity, slot, selected);
     }
 
     // ---- mining (1.12 GenericItemUsingDamage). 1.12 gave every EA item dig speed 0.2 and harvest rights on every

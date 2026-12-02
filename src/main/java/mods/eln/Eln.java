@@ -218,7 +218,7 @@ public class Eln {
         new mods.eln.node.DescriptorRegistry<>(mods.eln.node.transparent.TransparentNodeDescriptor.class);
 
     public Eln(IEventBus modBus, net.neoforged.fml.ModContainer container) {
-        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SYNCED, ElnConfig.SPEC);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, ElnConfig.SPEC, "eln-synced.toml"); // SERVER configs are synced to clients on 1.21.1
         // another mod's wind (Watershed's wind map) for the wind turbine and sensor: IMC "wind", a supplier of
         // ToDoubleBiFunction<Level, BlockPos> (m/s; NaN = none there), see Utils.windSource
         modBus.addListener(net.neoforged.fml.event.lifecycle.InterModProcessEvent.class, e -> e.getIMCStream("wind"::equals).forEach(m -> {
@@ -297,7 +297,6 @@ public class Eln {
         mods.eln.registry.ElnRegistry.register(modBus);
         mods.eln.oil.Oil.register(modBus);
         mods.eln.sound.ElnSounds.register(modBus);
-        mods.eln.datagen.ElnDataGen.register(modBus);
         mods.eln.node.voxel.CableConverter.register(); // six-node cables to voxel cables as chunks load (config)
         mods.eln.network.ServerPacketHandler.register();
         mods.eln.node.NodeServer nodeServer = new mods.eln.node.NodeServer();

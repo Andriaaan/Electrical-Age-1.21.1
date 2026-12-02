@@ -98,12 +98,12 @@ public interface IInventoryCompat extends Container {
     }
 
     @Override
-    default void startOpen(net.minecraft.world.entity.ContainerUser user) {
+    default void startOpen(net.minecraft.world.entity.player.Player user) {
         openInventory();
     }
 
     @Override
-    default void stopOpen(net.minecraft.world.entity.ContainerUser user) {
+    default void stopOpen(net.minecraft.world.entity.player.Player user) {
         closeInventory();
     }
 

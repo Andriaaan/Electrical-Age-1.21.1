@@ -55,7 +55,7 @@ public class DataLogs implements INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        byte[] cpy = nbt.getByteArray(str + "log").orElse(new byte[0]);
+        byte[] cpy = nbt.getByteArrayOr(str + "log", new byte[0]);
         Utils.println("Datalog readnbt " + cpy.length);
         for (int idx = 0; idx < cpy.length; idx++) {
             write(cpy[cpy.length - 1 - idx]);
@@ -211,7 +211,7 @@ public class DataLogs implements INBTTReady {
     }
     public static void draw(CompoundTag nbt, float margeX, float margeY, String textHeader) {
         if (nbt == null) return;
-        byte[] data = nbt.getByteArray("log").orElse(new byte[0]);
+        byte[] data = nbt.getByteArrayOr("log", new byte[0]);
         if (data == null) return;
         draw(data, data.length, nbt.getFloatOr("samplingPeriod", 0f), nbt.getFloatOr("maxValue", 0f), nbt.getFloatOr("minValue", 0f), nbt.getByteOr("unitType", (byte) 0), margeX, margeY, textHeader);
     }

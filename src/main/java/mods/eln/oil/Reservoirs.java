@@ -114,15 +114,15 @@ public final class Reservoirs {
         for (var ref : e.getChunk().getAllReferences().entrySet()) {
             if (!(ref.getKey() instanceof OilLakeStructure)) continue;
             for (long start : ref.getValue()) {
-                ChunkPos sp = ChunkPos.unpack(start);
-                long key = ((long) sp.x() << 32) ^ (sp.z() & 0xffffffffL);
+                ChunkPos sp = new ChunkPos(start);
+                long key = ((long) sp.x << 32) ^ (sp.z & 0xffffffffL);
                 if (ReservoirData.get(level).byKey(key) != null) continue;
-                var sc = level.getChunkSource().getChunkNow(sp.x(), sp.z());
+                var sc = level.getChunkSource().getChunkNow(sp.x, sp.z);
                 var st = sc == null ? null : sc.getStartForStructure(ref.getKey());
                 if (st != null) for (var piece : st.getPieces()) if (piece instanceof OilLakePiece lp) make(level, lp.shape);
             }
         }
-        for (Reservoir r : ReservoirData.get(level).inChunk(cp.x(), cp.z())) enqueue(level, new Job(r.id, cp.x(), cp.z()));
+        for (Reservoir r : ReservoirData.get(level).inChunk(cp.x, cp.z)) enqueue(level, new Job(r.id, cp.x, cp.z));
     }
 
     static void tick(ServerTickEvent.Post e) {
@@ -142,7 +142,7 @@ public final class Reservoirs {
         for (ServerLevel level : e.getServer().getAllLevels()) {
             // every 10 s re-check loaded lakes: crude poured in, blocks placed into them (dams)
             if (level.getGameTime() % 200 == 0) {
-                var data = level.getDataStorage().get(ReservoirData.TYPE);
+                var data = level.getDataStorage().get(ReservoirData.TYPE, ReservoirData.NAME);
                 if (data != null) for (Reservoir r : data.all()) refresh(level, r);
             }
             ArrayDeque<Job> q;

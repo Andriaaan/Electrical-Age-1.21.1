@@ -89,8 +89,8 @@ public final class ElnMachineRecipes {
     /** 1.12 recipeMaceratorModOre: every item of the input ore name -> (count x) the first item of the output name. */
     public static void recipeMaceratorModOre(float f, String inputName, String outputName, int outputCount) {
         TagKey<Item> in = OreDictTags.tag(inputName), out = OreDictTags.tag(outputName);
-        var outItems = BuiltInRegistries.ITEM.get(out).map(h -> h.stream().toList()).orElse(List.of());
-        var inItems = BuiltInRegistries.ITEM.get(in).map(h -> h.stream().toList()).orElse(List.of());
+        var outItems = BuiltInRegistries.ITEM.getTag(out).map(h -> h.stream().toList()).orElse(List.of());
+        var inItems = BuiltInRegistries.ITEM.getTag(in).map(h -> h.stream().toList()).orElse(List.of());
         if (inItems.isEmpty() || outItems.isEmpty()) return;
         ItemStack output = new ItemStack(outItems.get(0), outputCount);
         maceratorRecipes.addRecipe(new Recipe(new ItemStack(inItems.get(0)), output, f).withTags(List.of(in)));

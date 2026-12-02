@@ -56,11 +56,11 @@ public class ElectricalDataLoggerScreen extends ElnScreen {
             var f = font;
             String hi = DataLogs.getYstring(1f, log.maxValue, log.minValue, log.unitType).trim();
             String lo = DataLogs.getYstring(0f, log.maxValue, log.minValue, log.unitType).trim();
-            g.text(f, hi, gx + gw - f.width(hi), gy, 0xFFA0A0A0, false);
-            g.text(f, lo, gx + gw - f.width(lo), gy + gh - 8, 0xFFA0A0A0, false);
+            g.drawString(f, hi, gx + gw - f.width(hi), gy, 0xFFA0A0A0, false);
+            g.drawString(f, lo, gx + gw - f.width(lo), gy + gh - 8, 0xFFA0A0A0, false);
             String span = "-" + Utils.plotTime(n * log.samplingPeriod).trim(), now = Utils.plotTime(0).trim();
-            g.text(f, span, gx, gy + gh + 2, 0xFFA0A0A0, false);
-            g.text(f, now, gx + gw - f.width(now), gy + gh + 2, 0xFFA0A0A0, false);
+            g.drawString(f, span, gx, gy + gh + 2, 0xFFA0A0A0, false);
+            g.drawString(f, now, gx + gw - f.width(now), gy + gh + 2, 0xFFA0A0A0, false);
         });
         button("reset", () -> tr("Reset"), () -> render.clientSend(ElectricalDataLoggerElement.resetId));
         button("pause", () -> render.pause ? "§6" + tr("Paused") : "§a" + tr("Running"),

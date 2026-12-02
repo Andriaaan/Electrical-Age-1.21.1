@@ -26,7 +26,7 @@ public final class PipeKitRecipes {
     static final int[] PER_BLOCK = {2, 3};
 
     static net.minecraft.world.item.Item plate(int tier) {
-        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.ResourceLocation.parse(PLATE[tier]));
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(PLATE[tier]));
     }
 
     /** The pipe tier a stack of plates makes, or -1. */
@@ -43,14 +43,20 @@ public final class PipeKitRecipes {
      * the crafted event, {@link #crafted}). As CableKitRecipes.FromCoils.
      */
     public static final class FromPlates extends CustomRecipe {
+        @Override
+        public boolean canCraftInDimensions(int w, int h) {
+            return w * h >= 1;
+        }
+
         public static final FromPlates INSTANCE = new FromPlates(-1);
         public static final MapCodec<FromPlates> MAP_CODEC = CableKitRecipes.tierCodec(FromPlates::new, r -> r.tier);
         public static final StreamCodec<RegistryFriendlyByteBuf, FromPlates> STREAM_CODEC = CableKitRecipes.tierStream(FromPlates::new, r -> r.tier);
-        public static final RecipeSerializer<FromPlates> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
+        public static final RecipeSerializer<FromPlates> SERIALIZER = new mods.eln.compat.SimpleRecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
         public final int tier;
 
         public FromPlates(int tier) {
+            super(net.minecraft.world.item.crafting.CraftingBookCategory.MISC);
             this.tier = tier;
         }
 
@@ -132,7 +138,7 @@ public final class PipeKitRecipes {
         }
 
         @Override
-        public ItemStack assemble(CraftingInput input) {
+        public ItemStack assemble(CraftingInput input, net.minecraft.core.HolderLookup.Provider registries) {
             int[] t = total(input);
             return t == null || tier >= 0 && t[0] != tier ? ItemStack.EMPTY : PipeKitItem.kit(t[0], t[1]);
         }
@@ -156,20 +162,16 @@ public final class PipeKitRecipes {
         }
 
         @Override
-        public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
-            if (tier < 0) return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
-            List<net.minecraft.world.item.crafting.Ingredient> ings = new java.util.ArrayList<>();
+        public NonNullList<net.minecraft.world.item.crafting.Ingredient> getIngredients() {
+            NonNullList<net.minecraft.world.item.crafting.Ingredient> ings = NonNullList.create();
+            if (tier < 0) return ings;
             for (int i = 0; i < PER_BLOCK[tier]; i++) ings.add(net.minecraft.world.item.crafting.Ingredient.of(plate(tier)));
-            return net.minecraft.world.item.crafting.PlacementInfo.create(ings);
+            return ings;
         }
 
         @Override
-        public List<net.minecraft.world.item.crafting.display.RecipeDisplay> display() {
-            if (tier < 0) return List.of();
-            List<net.minecraft.world.item.crafting.display.SlotDisplay> in = new java.util.ArrayList<>();
-            for (int i = 0; i < PER_BLOCK[tier]; i++) in.add(CableKitRecipes.slot(new ItemStack(plate(tier))));
-            return List.of(new net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay(in,
-                CableKitRecipes.slot(PipeKitItem.kit(tier, 16)), CableKitRecipes.table()));
+        public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registries) {
+            return tier < 0 ? ItemStack.EMPTY : PipeKitItem.kit(tier, 16);
         }
     }
 
@@ -179,7 +181,7 @@ public final class PipeKitRecipes {
      */
     static boolean otherRecipe(CraftingInput input, Level level) {
         if (!(level instanceof net.minecraft.server.level.ServerLevel sl)) return false;
-        for (var h : sl.recipeAccess().recipeMap().byType(net.minecraft.world.item.crafting.RecipeType.CRAFTING)) {
+        for (var h : sl.getRecipeManager().getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING)) {
             var r = h.value();
             if (r instanceof FromPlates || r instanceof CableKitRecipes.FromCoils || r instanceof Merge || r instanceof Split) continue;
             if (r.matches(input, level)) return true;
@@ -196,7 +198,7 @@ public final class PipeKitRecipes {
         if (!(e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel sl) || !(e.getInventory() instanceof net.minecraft.world.inventory.CraftingContainer cc))
             return false;
         var in = cc.asCraftInput();
-        return sl.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, in, sl).map(h -> cls.isInstance(h.value())).orElse(false);
+        return sl.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, in, sl).map(h -> cls.isInstance(h.value())).orElse(false);
     }
 
     /** A kit crafted from plates takes the plates it counted (the grid takes one from each slot after this). */
@@ -211,30 +213,21 @@ public final class PipeKitRecipes {
             if (use[i] > 1) grid.getItem(i).shrink(use[i] - 1);
     }
 
-    /** JEI examples: per tier, 9 slots of plates to a kit. */
-    public static List<net.minecraft.world.item.crafting.RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe>> examples() {
-        List<net.minecraft.world.item.crafting.RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe>> out = new java.util.ArrayList<>();
-        var info = new net.minecraft.world.item.crafting.Recipe.CommonInfo(false);
-        var book = new net.minecraft.world.item.crafting.CraftingRecipe.CraftingBookInfo(net.minecraft.world.item.crafting.CraftingBookCategory.MISC, "eln_pipe_kit");
-        for (int t = 0; t < PLATE.length; t++) {
-            var ing = net.minecraft.world.item.crafting.Ingredient.of(plate(t));
-            for (int n : new int[]{9}) {   // (the one-block recipe JEI lists itself, from display(): AdventurAgent saw it twice)
-                List<net.minecraft.world.item.crafting.Ingredient> ings = new java.util.ArrayList<>();
-                for (int i = 0; i < n; i++) ings.add(ing);
-                out.add(new net.minecraft.world.item.crafting.RecipeHolder<>(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
-                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "jei/pipe_kit_from_plates_" + t + "_" + n)),
-                    new net.minecraft.world.item.crafting.ShapelessRecipe(info, book,
-                        net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(PipeKitItem.kit(t, 16 * (n / PER_BLOCK[t]))), ings)));
-            }
-        }
-        return out;
-    }
 
     public static final class Merge extends CustomRecipe {
+        @Override
+        public boolean canCraftInDimensions(int w, int h) {
+            return w * h >= 1;
+        }
+
         public static final Merge INSTANCE = new Merge();
+
+        Merge() {
+            super(net.minecraft.world.item.crafting.CraftingBookCategory.MISC);
+        }
         public static final MapCodec<Merge> MAP_CODEC = MapCodec.unit(INSTANCE);
         public static final StreamCodec<RegistryFriendlyByteBuf, Merge> STREAM_CODEC = StreamCodec.unit(INSTANCE);
-        public static final RecipeSerializer<Merge> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
+        public static final RecipeSerializer<Merge> SERIALIZER = new mods.eln.compat.SimpleRecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
         /** One of 2+ kits of one item (each a single item) and their total length, or null. */
         static Object[] total(CraftingInput in) {
@@ -257,7 +250,7 @@ public final class PipeKitRecipes {
         }
 
         @Override
-        public ItemStack assemble(CraftingInput input) {
+        public ItemStack assemble(CraftingInput input, net.minecraft.core.HolderLookup.Provider registries) {
             Object[] t = total(input);
             return t == null ? ItemStack.EMPTY : ((KitItem) ((ItemStack) t[0]).getItem()).make((Integer) t[1]);
         }
@@ -269,10 +262,19 @@ public final class PipeKitRecipes {
     }
 
     public static final class Split extends CustomRecipe {
+        @Override
+        public boolean canCraftInDimensions(int w, int h) {
+            return w * h >= 1;
+        }
+
         public static final Split INSTANCE = new Split();
+
+        Split() {
+            super(net.minecraft.world.item.crafting.CraftingBookCategory.MISC);
+        }
         public static final MapCodec<Split> MAP_CODEC = MapCodec.unit(INSTANCE);
         public static final StreamCodec<RegistryFriendlyByteBuf, Split> STREAM_CODEC = StreamCodec.unit(INSTANCE);
-        public static final RecipeSerializer<Split> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
+        public static final RecipeSerializer<Split> SERIALIZER = new mods.eln.compat.SimpleRecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
         /** The one kit (2+ voxels long) in the grid, or null. */
         static ItemStack lone(CraftingInput in) {
@@ -292,7 +294,7 @@ public final class PipeKitRecipes {
         }
 
         @Override
-        public ItemStack assemble(CraftingInput input) {
+        public ItemStack assemble(CraftingInput input, net.minecraft.core.HolderLookup.Provider registries) {
             ItemStack s = lone(input);
             return s == null ? ItemStack.EMPTY : PipeKitItem.kit(((PipeKitItem) s.getItem()).tier, PipeKitItem.length(s) / 2);
         }

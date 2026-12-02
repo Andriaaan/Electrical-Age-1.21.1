@@ -55,7 +55,7 @@ public class Utils {
     public static boolean areSame(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.ItemStack output) {
         if (isEmpty(stack) || isEmpty(output)) return false;
         if (stack.getItem() == output.getItem()) return true;
-        return stack.typeHolder().tags().anyMatch(t -> t.location().getNamespace().equals("c") && t.location().getPath().contains("/") && output.is(t));
+        return stack.getTags().anyMatch(t -> t.location().getNamespace().equals("c") && t.location().getPath().contains("/") && output.is(t));
     }
 
     public static void sendPacketToClient(java.io.ByteArrayOutputStream bos, net.minecraft.server.level.ServerPlayer player) {
@@ -113,7 +113,7 @@ public class Utils {
     public static void readFromNBT(net.minecraft.nbt.CompoundTag nbt, String str, net.minecraft.world.Container inventory) {
         net.minecraft.nbt.ListTag list = nbt.getListOrEmpty(str);
         for (int i = 0; i < list.size(); i++) {
-            net.minecraft.nbt.CompoundTag t = list.getCompoundOrEmpty(i);
+            net.minecraft.nbt.CompoundTag t = list.getCompound(i);
             int slot = t.getByteOr("Slot", (byte) 0) & 255;
             if (slot < inventory.getContainerSize())
                 inventory.setItem(slot, loadItem(t.get("item")));
@@ -386,8 +386,7 @@ public class Utils {
      * environment attribute in degrees (same convention: the daylight detector takes its cosine).
      */
     public static double sunAngleRadians(net.minecraft.world.level.Level world) {
-        return world.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, net.minecraft.core.BlockPos.ZERO)
-            * Math.PI / 180.0;
+        return world.getSunAngle(1f);
     }
 
     /** The EA descriptor behind a stack (1.12: of a damage sub-item), else the Item itself; null for empty stacks. */
@@ -555,8 +554,8 @@ public class Utils {
     public static net.minecraft.world.item.ItemStack smeltResult(net.minecraft.world.level.Level level, net.minecraft.world.item.ItemStack input) {
         if (isEmpty(input) || !(level instanceof net.minecraft.server.level.ServerLevel sl)) return net.minecraft.world.item.ItemStack.EMPTY;
         net.minecraft.world.item.crafting.SingleRecipeInput in = new net.minecraft.world.item.crafting.SingleRecipeInput(input);
-        return sl.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING, in, sl)
-            .map(r -> r.value().assemble(in))
+        return sl.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING, in, sl)
+            .map(r -> r.value().assemble(in, sl.registryAccess()))
             .orElse(net.minecraft.world.item.ItemStack.EMPTY);
     }
 
@@ -653,24 +652,12 @@ public class Utils {
     /** Furnace burn time in ticks (0 if not a fuel). */
     public static int burnTime(net.minecraft.world.item.ItemStack stack) {
         if (isEmpty(stack)) return 0;
-        net.minecraft.world.item.component.CookingFuel fuel = stack.get(net.minecraft.core.component.DataComponents.COOKING_FUEL);
-        if (fuel == null) return 0;
-        net.minecraft.server.MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
-        if (server == null) return 0;
-        try {
-            net.minecraft.world.level.storage.loot.LootContext ctx = new net.minecraft.world.level.storage.loot.LootContext.Builder(
-                new net.minecraft.world.level.storage.loot.LootParams.Builder(server.overworld())
-                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.EMPTY))
-                .create(java.util.Optional.empty());
-            return fuel.burnTime().get(ctx, 0);
-        } catch (RuntimeException e) {
-            return 0;
-        }
+        return Math.max(0, stack.getBurnTime(net.minecraft.world.item.crafting.RecipeType.SMELTING));
     }
 
     /** Day fraction 0..1 (1.12: world time / 23999). */
     public static double getWorldTime(net.minecraft.world.level.Level world) {
-        return world.getOverworldClockTime() / (23999.0);
+        return world.getDayTime() / (23999.0);
     }
 
     public static double getWeatherNoLoad(int dim) {

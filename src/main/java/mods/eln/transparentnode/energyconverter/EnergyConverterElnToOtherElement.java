@@ -25,7 +25,7 @@ import mods.eln.transfer.EnergyHandler;
 import mods.eln.transfer.SnapshotJournal;
 import mods.eln.transfer.Transaction;
 import mods.eln.transfer.TransactionContext;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;

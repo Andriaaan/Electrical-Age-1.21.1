@@ -115,7 +115,7 @@ public class ElementFluidHandler extends FluidStacksResourceHandler implements I
         CompoundTag t = nbt.getCompoundOrEmpty(str + "tank");
         ResourceLocation id = ResourceLocation.tryParse(t.getStringOr("FluidName", ""));
         int amount = t.getIntOr("Amount", 0);
-        Fluid fluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.getValue(id);
+        Fluid fluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(id);
         stacks.set(0, fluid == Fluids.EMPTY || amount <= 0 ? FluidStack.EMPTY : new FluidStack(fluid, amount));
         fluid_heat_mb = nbt.getFloatOr(str + "fhm", 0f);
     }

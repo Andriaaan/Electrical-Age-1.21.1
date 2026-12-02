@@ -134,7 +134,7 @@ public abstract class ElnRecipesBase {
         if (it == null) {
             // plain items (copper tools/armour, E-Coal armour): their 1.12 names are the lang names
             for (Map.Entry<String, String> e : ElnLang.PLAIN.entrySet())
-                if (e.getValue().equals(name)) it = BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(Eln.MODID, e.getKey()));
+                if (e.getValue().equals(name)) it = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Eln.MODID, e.getKey()));
         }
         if (it == null || it == Items.AIR) {
             it = null;
@@ -158,7 +158,7 @@ public abstract class ElnRecipesBase {
     static final String[] WOODS = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
 
     static RStack vanilla(String path) {
-        Item i = BuiltInRegistries.ITEM.getValue(ResourceLocation.withDefaultNamespace(path));
+        Item i = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(path));
         if (i == Items.AIR) throw new IllegalStateException("no minecraft:" + path);
         return stack(i);
     }

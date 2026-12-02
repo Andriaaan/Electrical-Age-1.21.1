@@ -87,7 +87,7 @@ public class TransparentNodeDescriptor extends GenericItemBlockUsingDamageDescri
 
     /** What this device can stand on (mustHaveFloor): a solid block or a hopper. */
     public boolean isFloor(Block below) {
-        return below.defaultBlockState().isSolidRender() || below instanceof HopperBlock;
+        return below.defaultBlockState().isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO) || below instanceof HopperBlock;
     }
 
     public String checkCanPlace(Coordonate coord, Direction front) {
@@ -104,13 +104,13 @@ public class TransparentNodeDescriptor extends GenericItemBlockUsingDamageDescri
             Coordonate temp = new Coordonate(coord);
             temp.move(Direction.YP);
             block = temp.getBlock();
-            if (block == null || !block.defaultBlockState().isSolidRender()) return tr("You can't place this block at this side");
+            if (block == null || !block.defaultBlockState().isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO)) return tr("You can't place this block at this side");
         }
         if (mustHaveWallFrontInverse()) {
             Coordonate temp = new Coordonate(coord);
             temp.move(front.getInverse());
             block = temp.getBlock();
-            if (block == null || !block.defaultBlockState().isSolidRender()) return tr("You can't place this block at this side");
+            if (block == null || !block.defaultBlockState().isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO)) return tr("You can't place this block at this side");
         }
         if (mustHaveWall()) {
             Coordonate temp;
@@ -118,19 +118,19 @@ public class TransparentNodeDescriptor extends GenericItemBlockUsingDamageDescri
             temp = new Coordonate(coord);
             temp.move(Direction.XN);
             block = temp.getBlock();
-            if (block != null && block.defaultBlockState().isSolidRender()) wall = true;
+            if (block != null && block.defaultBlockState().isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO)) wall = true;
             temp = new Coordonate(coord);
             temp.move(Direction.XP);
             block = temp.getBlock();
-            if (block != null && block.defaultBlockState().isSolidRender()) wall = true;
+            if (block != null && block.defaultBlockState().isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO)) wall = true;
             temp = new Coordonate(coord);
             temp.move(Direction.ZN);
             block = temp.getBlock();
-            if (block != null && block.defaultBlockState().isSolidRender()) wall = true;
+            if (block != null && block.defaultBlockState().isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO)) wall = true;
             temp = new Coordonate(coord);
             temp.move(Direction.ZP);
             block = temp.getBlock();
-            if (block != null && block.defaultBlockState().isSolidRender()) wall = true;
+            if (block != null && block.defaultBlockState().isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO)) wall = true;
 
             if (!wall) return tr("You can't place this block at this side");
         }

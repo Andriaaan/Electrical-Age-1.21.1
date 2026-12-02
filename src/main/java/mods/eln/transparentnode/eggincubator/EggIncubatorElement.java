@@ -18,9 +18,8 @@ import mods.eln.sim.mna.component.Resistor;
 import mods.eln.sim.nbt.NbtElectricalLoad;
 import mods.eln.sim.process.destruct.VoltageStateWatchDog;
 import mods.eln.sim.process.destruct.Failure;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.Container;
@@ -76,10 +75,10 @@ public class EggIncubatorElement extends TransparentNodeElement {
                 descriptor.setState(powerResistor, true);
                 if (energy <= 0) {
                     inventory.removeItem(EggIncubatorContainer.EggSlotId, 1);
-                    Chicken chicken = net.minecraft.world.entity.EntityTypes.CHICKEN.create(node.coordonate.world(), EntitySpawnReason.TRIGGERED);
+                    Chicken chicken = net.minecraft.world.entity.EntityType.CHICKEN.create(node.coordonate.world());
                     if (chicken != null) {
                         chicken.setAge(-24000);
-                        chicken.snapTo(node.coordonate.x + 0.5, node.coordonate.y + 0.5, node.coordonate.z + 0.5, Mth.wrapDegrees(node.coordonate.world().getRandom().nextFloat() * 360.0F), 0.0F);
+                        chicken.moveTo(node.coordonate.x + 0.5, node.coordonate.y + 0.5, node.coordonate.z + 0.5, Mth.wrapDegrees(node.coordonate.world().getRandom().nextFloat() * 360.0F), 0.0F);
                         chicken.yHeadRot = chicken.getYRot();
                         chicken.yBodyRot = chicken.getYRot();
                         node.coordonate.world().addFreshEntity(chicken);

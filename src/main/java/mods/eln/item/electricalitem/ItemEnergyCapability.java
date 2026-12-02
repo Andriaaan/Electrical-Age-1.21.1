@@ -11,7 +11,7 @@ import mods.eln.transfer.ItemAccess;
 import mods.eln.transfer.EnergyHandler;
 import mods.eln.transfer.ItemResource;
 import mods.eln.transfer.TransactionContext;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;

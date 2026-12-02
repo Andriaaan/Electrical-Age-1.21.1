@@ -406,13 +406,13 @@ public class VoxelNode extends mods.eln.node.six.SixNode implements FluidDevice 
                 double next = SafetyValvePart.PRESETS[0] * 1e5;
                 for (double b : SafetyValvePart.PRESETS) if (b * 1e5 > sv.setPa + 1) { next = b * 1e5; break; }
                 sv.setPa = next;
-                player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(String.format("Safety valve set to %.0f bar", next / 1e5)));
+                player.displayClientMessage(net.minecraft.network.chat.Component.literal(String.format("Safety valve set to %.0f bar", next / 1e5)), true);
                 setNeedPublish(true);
                 return true;
             }
             if (i >= 0 && parts.get(i) instanceof ValvePart v) {
                 v.open = !v.open;
-                player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(v.open ? "Valve open" : "Valve shut"));
+                player.displayClientMessage(net.minecraft.network.chat.Component.literal(v.open ? "Valve open" : "Valve shut"), true);
                 changed();
                 return true;
             }
@@ -895,9 +895,11 @@ public class VoxelNode extends mods.eln.node.six.SixNode implements FluidDevice 
         boolean six = nbt.contains("node");
         coordonate.readFromNBT(six ? nbt.getCompoundOrEmpty("node") : nbt, "c");
         parts.clear();
-        legacy = nbt.getCompound("legacy").orElse(null);
-        host = nbt.getCompound("host").map(t -> net.minecraft.nbt.NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK, t)).orElse(null);
-        carved = nbt.getLongArray("carved").map(BitSet::valueOf).orElse(null);
+        legacy = nbt.getCompoundOrNull("legacy");
+        CompoundTag hostTag = nbt.getCompoundOrNull("host");
+        host = hostTag == null ? null : net.minecraft.nbt.NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(), hostTag);
+        long[] carvedBits = nbt.getLongArrayOr("carved", null);
+        carved = carvedBits == null ? null : BitSet.valueOf(carvedBits);
         int n = nbt.getIntOr("parts", 0);
         for (int i = 0; i < n; i++) {
             VoxelPart p = VoxelPart.read(nbt.getCompoundOrEmpty("p" + i), coordonate.y);

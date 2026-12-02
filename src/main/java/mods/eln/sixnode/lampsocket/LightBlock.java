@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Invisible air-like block that carries a lamp's light level in its META (0..15) state (1.12 LightBlock). No shape,
@@ -26,6 +26,11 @@ public class LightBlock extends BaseEntityBlock {
     public LightBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(BlockMeta.META, 0));
+    }
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+        return simpleCodec(LightBlock::new);
     }
 
     @Override

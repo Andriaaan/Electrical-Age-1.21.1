@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.item.properties.conditional.ConditionalItem
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** R5: item model condition `eln:lit`: a flashlight that is on (1.12 ElectricalLampItem drew its "on" icon). */
 public record LitProperty() implements ConditionalItemModelProperty {

@@ -84,7 +84,7 @@ public final class SteamJet {
                 double d = e.position().add(0, e.getBbHeight() / 2, 0).subtract(origin).dot(step);
                 double fall = 1 - 0.7 * Math.max(0, Math.min(1, d / Math.max(0.5, len)));
                 float dmg = (float) Math.min(MAX_DAMAGE, DAMAGE_PER_10KW * 2 * q / 10000 * fall);   // (hearts -> HP: x2)
-                if (dmg >= 0.5f) e.hurtServer(level, src, dmg);
+                if (dmg >= 0.5f) e.hurt(src, dmg);
             }
         }
         return q;

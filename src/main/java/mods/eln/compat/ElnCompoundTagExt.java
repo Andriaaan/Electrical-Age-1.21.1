@@ -69,6 +69,23 @@ public interface ElnCompoundTagExt {
         return eln$self().get(key) instanceof ListTag l ? l : new ListTag();
     }
 
+    default int[] getIntArrayOr(String key, int[] fallback) {
+        return eln$self().get(key) instanceof net.minecraft.nbt.IntArrayTag a ? a.getAsIntArray() : fallback;
+    }
+
+    default long[] getLongArrayOr(String key, long[] fallback) {
+        return eln$self().get(key) instanceof net.minecraft.nbt.LongArrayTag a ? a.getAsLongArray() : fallback;
+    }
+
+    default byte[] getByteArrayOr(String key, byte[] fallback) {
+        return eln$self().get(key) instanceof net.minecraft.nbt.ByteArrayTag a ? a.getAsByteArray() : fallback;
+    }
+
+    /** The compound under the key, or null. */
+    default CompoundTag getCompoundOrNull(String key) {
+        return eln$self().get(key) instanceof CompoundTag c ? c : null;
+    }
+
     default Set<String> keySet() {
         return eln$self().getAllKeys();
     }

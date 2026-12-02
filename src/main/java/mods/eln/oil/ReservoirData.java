@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -29,8 +28,18 @@ public final class ReservoirData extends SavedData {
         })
     ).apply(i, ReservoirData::new));
 
-    public static final SavedDataType<ReservoirData> TYPE = new SavedDataType<>(
-        ResourceLocation.fromNamespaceAndPath(Eln.MODID, "oil_reservoirs"), ReservoirData::new, CODEC);
+    /** The file name under data/ (the later versions' eln:oil_reservoirs, as a 1.21.1 data name). */
+    public static final String NAME = Eln.MODID + "_oil_reservoirs";
+
+    public static final SavedData.Factory<ReservoirData> TYPE = new SavedData.Factory<>(ReservoirData::new,
+        (tag, registries) -> CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get("data")).resultOrPartial(Eln.LOG::error)
+            .orElseGet(ReservoirData::new), null);
+
+    @Override
+    public net.minecraft.nbt.CompoundTag save(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, this).resultOrPartial(Eln.LOG::error).ifPresent(t -> tag.put("data", t));
+        return tag;
+    }
 
     private int nextId;
     private final Map<Integer, Reservoir> byId = new LinkedHashMap<>();
@@ -60,14 +69,14 @@ public final class ReservoirData extends SavedData {
     }
 
     public static ReservoirData get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(TYPE);
+        return level.getDataStorage().computeIfAbsent(TYPE, NAME);
     }
 
     private void add(Reservoir r) {
         byId.put(r.id, r);
         for (int cx = r.minX >> 4; cx <= (r.minX + r.sizeX - 1) >> 4; cx++)
             for (int cz = r.minZ >> 4; cz <= (r.minZ + r.sizeZ - 1) >> 4; cz++)
-                byChunk.computeIfAbsent(ChunkPos.pack(cx, cz), k -> new ArrayList<>(1)).add(r);
+                byChunk.computeIfAbsent(ChunkPos.asLong(cx, cz), k -> new ArrayList<>(1)).add(r);
     }
 
     /** A new lake (worldgen, tests): columns' bottom cells and masks over a box; amount in mB. */
@@ -94,7 +103,7 @@ public final class ReservoirData extends SavedData {
     }
 
     public List<Reservoir> inChunk(int cx, int cz) {
-        List<Reservoir> l = byChunk.get(ChunkPos.pack(cx, cz));
+        List<Reservoir> l = byChunk.get(ChunkPos.asLong(cx, cz));
         return l == null ? List.of() : l;
     }
 

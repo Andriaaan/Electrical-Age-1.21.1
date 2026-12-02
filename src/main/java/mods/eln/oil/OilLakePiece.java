@@ -114,7 +114,7 @@ public class OilLakePiece extends StructurePiece {
             }
         // AdventurAgent: over outcrops the chunk's heightmaps (rain, spawning, sky light, the client's) kept the old
         // top; recompute them for this chunk's columns
-        net.minecraft.world.level.levelgen.Heightmap.primeHeightmaps(level.getChunk(chunkPos.x(), chunkPos.z()), java.util.EnumSet.of(
+        net.minecraft.world.level.levelgen.Heightmap.primeHeightmaps(level.getChunk(chunkPos.x, chunkPos.z), java.util.EnumSet.of(
             Heightmap.Types.MOTION_BLOCKING, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Heightmap.Types.WORLD_SURFACE,
             Heightmap.Types.OCEAN_FLOOR, Heightmap.Types.WORLD_SURFACE_WG, Heightmap.Types.OCEAN_FLOOR_WG));
     }

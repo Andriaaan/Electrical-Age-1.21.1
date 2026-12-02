@@ -19,7 +19,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
 
 import javax.annotation.Nullable;
 import java.io.ByteArrayOutputStream;
@@ -229,13 +228,11 @@ public abstract class NodeBlockEntity extends BlockEntity implements INodeEntity
     }
 
     @Override
-    public void handleUpdateTag(ValueInput input) {
-        input.read(DESCRIPTION_KEY, com.mojang.serialization.Codec.BYTE_BUFFER).ifPresent(b -> {
-            byte[] a = new byte[b.remaining()];
-            b.get(a);
-            if (level == null) pendingDescription = a; // applied in onLoad
-            else applyDescription(a);
-        });
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        if (!(tag.get(DESCRIPTION_KEY) instanceof net.minecraft.nbt.ByteArrayTag b)) return;
+        byte[] a = b.getAsByteArray();
+        if (level == null) pendingDescription = a; // applied in onLoad
+        else applyDescription(a);
     }
 
     /** The publish packet in the update tag: packet id, x, y, z, dimension, node uuid, then the node's data. */
@@ -256,8 +253,8 @@ public abstract class NodeBlockEntity extends BlockEntity implements INodeEntity
     }
 
     @Override
-    public void onDataPacket(Connection net, ValueInput input) {
-        handleUpdateTag(input);
+    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider registries) {
+        handleUpdateTag(pkt.getTag(), registries);
     }
 
     public void preparePacketForServer(DataOutputStream stream) {

@@ -81,7 +81,7 @@ public final class ElnSounds {
 
     /** The registered event for a track, or null (unknown name). */
     public static SoundEvent event(String track) {
-        return BuiltInRegistries.SOUND_EVENT.getValue(location(track));
+        return BuiltInRegistries.SOUND_EVENT.get(location(track));
     }
 
     public static SoundSource category(String track) {

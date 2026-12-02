@@ -48,8 +48,9 @@ public final class ElnNet {
 
     public static void register(IEventBus modBus) {
         modBus.addListener(RegisterPayloadHandlersEvent.class, e -> e.registrar("1").playBidirectional(Data.TYPE, Data.CODEC,
-            (Data d, IPayloadContext ctx) -> serverHandler.accept(d.bytes(), (ServerPlayer) ctx.player()),
-            (Data d, IPayloadContext ctx) -> clientHandler.accept(d.bytes())));
+            new net.neoforged.neoforge.network.handling.DirectionalPayloadHandler<>(
+                (Data d, IPayloadContext ctx) -> clientHandler.accept(d.bytes()),
+                (Data d, IPayloadContext ctx) -> serverHandler.accept(d.bytes(), (ServerPlayer) ctx.player()))));
     }
 
     public static void sendToPlayer(ServerPlayer player, ByteArrayOutputStream bos) {
@@ -67,6 +68,6 @@ public final class ElnNet {
 
     /** Client -> server (GUI packets). Only call on the client. */
     public static void sendToServer(ByteArrayOutputStream bos) {
-        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Data(bos.toByteArray()));
+        PacketDistributor.sendToServer(new Data(bos.toByteArray()));
     }
 }

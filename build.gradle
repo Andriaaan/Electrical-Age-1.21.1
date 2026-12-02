@@ -21,9 +21,9 @@ repositories {
     }
 }
 
-// Jade and JEI plugins and the GameTests are not ported to 1.21.1 yet
-sourceSets.main.java { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**', 'mods/eln/gametest/**' }
-sourceSets.main.kotlin { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**', 'mods/eln/gametest/**' }
+// Jade and JEI plugins, the GameTests and datagen are not ported to 1.21.1 yet (generated resources are converted)
+sourceSets.main.java { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**', 'mods/eln/gametest/**', 'mods/eln/datagen/**' }
+sourceSets.main.kotlin { exclude 'mods/eln/compat/jade/**', 'mods/eln/compat/jei/**', 'mods/eln/gametest/**', 'mods/eln/datagen/**' }
 
 // datagen output (P5) is part of the mod's resources
 sourceSets.main.resources { srcDir 'src/generated/resources' }

@@ -19,7 +19,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -60,7 +60,7 @@ public class ReservoirOilBlock extends Block implements BucketPickup {
     }
 
     @Override
-    public ItemStack pickupBlock(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos, BlockState state) {
+    public ItemStack pickupBlock(@Nullable net.minecraft.world.entity.player.Player user, LevelAccessor level, BlockPos pos, BlockState state) {
         // the client can't see the record: predict a full bucket (the server decides)
         if (!(level instanceof ServerLevel sl)) return new ItemStack(Oil.CRUDE_BUCKET.get());
         Reservoir r = ReservoirData.get(sl).at(pos);

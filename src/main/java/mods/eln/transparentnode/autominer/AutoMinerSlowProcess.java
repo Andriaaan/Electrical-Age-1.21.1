@@ -321,7 +321,7 @@ public class AutoMinerSlowProcess implements IProcess, INBTTReady {
             }
 
             if (!jobFind) {
-                if (jobCoord.y < jobCoord.world().getMinY() + 3) { // 1.12: y < 3 (bedrock at 0..4); 26.x worlds go down to the min build height
+                if (jobCoord.y < jobCoord.world().getMinBuildHeight() + 3) { // 1.12: y < 3 (bedrock at 0..4); 26.x worlds go down to the min build height
                     jobFind = true;
                     setJob(jobType.done);
                 } else {

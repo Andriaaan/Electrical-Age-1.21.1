@@ -14,7 +14,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Opening a node's GUI (P4). 1.12: player.openGui(Eln, GuiHandler.nodeBaseOpen + side, ...) with GuiHandler building

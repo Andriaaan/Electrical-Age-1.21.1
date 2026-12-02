@@ -335,7 +335,7 @@ public final class CablePart extends VoxelPart {
     static CablePart read(CompoundTag tag) {
         int tier = tierOf(tag.getStringOr("tier", ""));
         if (tier < 0) return null;
-        CablePart p = new CablePart(tier, tag.getIntOr("face", 0), tag.getIntArray("pts").orElse(new int[0]));
+        CablePart p = new CablePart(tier, tag.getIntOr("face", 0), tag.getIntArrayOr("pts", new int[0]));
         if (!p.valid()) return null;
         String b = tag.getStringOr("burnt", "");
         if (!b.isEmpty()) {

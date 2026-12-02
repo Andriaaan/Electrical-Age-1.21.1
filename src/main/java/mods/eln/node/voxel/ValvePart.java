@@ -70,7 +70,7 @@ public final class ValvePart extends VoxelPart {
     }
 
     static ValvePart read(CompoundTag t) {
-        int[] a = t.getIntArray("at").orElse(new int[]{8, 8, 8, 0, 4});
+        int[] a = t.getIntArrayOr("at", new int[]{8, 8, 8, 0, 4});
         ValvePart v = new ValvePart(a[0], a[1], a[2], a[3], a[4]);
         v.open = t.getBooleanOr("open", true);
         return v;

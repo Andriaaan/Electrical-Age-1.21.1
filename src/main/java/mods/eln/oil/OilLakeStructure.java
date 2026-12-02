@@ -26,10 +26,10 @@ public class OilLakeStructure extends Structure {
         int cx = ctx.chunkPos().getMiddleBlockX(), cz = ctx.chunkPos().getMiddleBlockZ();
         int surface = ctx.chunkGenerator().getFirstOccupiedHeight(cx, cz, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
         int baseY = Math.min(-20 + rnd.nextInt(51), surface - 24);
-        if (baseY < ctx.heightAccessor().getMinY() + 12) return Optional.empty();
+        if (baseY < ctx.heightAccessor().getMinBuildHeight() + 12) return Optional.empty();
         int r = 28 + rnd.nextInt(29);
         float aspect = 0.7f + 0.6f * rnd.nextFloat();
-        LakeShape shape = new LakeShape(((long) ctx.chunkPos().x() << 32) ^ (ctx.chunkPos().z() & 0xffffffffL), cx, cz, baseY,
+        LakeShape shape = new LakeShape(((long) ctx.chunkPos().x << 32) ^ (ctx.chunkPos().z & 0xffffffffL), cx, cz, baseY,
             Math.round(r * aspect), Math.round(r / aspect), rnd.nextInt());
         return Optional.of(new Structure.GenerationStub(new BlockPos(cx, baseY, cz), b -> b.addPiece(new OilLakePiece(shape, surface))));
     }

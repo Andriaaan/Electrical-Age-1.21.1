@@ -43,7 +43,7 @@ public interface KitItem {
         if (len <= 0) {
             e.getPlayer().take(ent, 1);
             ent.discard();
-            e.setCanPickup(net.minecraft.util.TriState.FALSE);
+            e.setCanPickup(net.neoforged.neoforge.common.util.TriState.FALSE);
         } else setLength(s, len);
     }
 }

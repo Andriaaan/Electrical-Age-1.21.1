@@ -43,7 +43,7 @@ public class SixNodeItem extends Item implements IDescriptorItem {
         // device parts, not placed (Baughn 2026-10-18); a cable kit lays cable
         if (mods.eln.node.voxel.CableConverter.convertOnLoad && (descriptor instanceof mods.eln.sixnode.electricalcable.ElectricalCableDescriptor
             || descriptor instanceof mods.eln.sixnode.thermalcable.ThermalCableDescriptor) && mods.eln.node.voxel.CablePart.tierOf(descriptor.name) >= 0) {
-            if (ctx.getPlayer() != null) ctx.getPlayer().sendOverlayMessage(net.minecraft.network.chat.Component.literal("Cables are laid with a cable kit (craft one from these)"));
+            if (ctx.getPlayer() != null) ctx.getPlayer().displayClientMessage(net.minecraft.network.chat.Component.literal("Cables are laid with a cable kit (craft one from these)"), true);
             return InteractionResult.FAIL;
         }
         BlockPos pos = ctx.getClickedPos().relative(ctx.getClickedFace());
@@ -90,7 +90,7 @@ public class SixNodeItem extends Item implements IDescriptorItem {
                 return false;
             if (v.isSideKept(direction.getInt())) return v.createSubBlock(stack, direction, player);   // (refuses, and says why)
             if (!v.canPlaceElement(direction.getInt())) {
-                if (player != null) player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("No room for it on that face"));
+                if (player != null) player.displayClientMessage(net.minecraft.network.chat.Component.literal("No room for it on that face"), true);
                 return false;
             }
             if (!block.getIfOtherBlockIsSolid(world, pos, direction)) return false;
