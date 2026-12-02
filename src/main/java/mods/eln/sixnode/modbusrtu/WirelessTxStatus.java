@@ -52,10 +52,10 @@ public class WirelessTxStatus implements INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        name = nbt.getStringOr(str + "name", "");
-        id = nbt.getIntOr(str + "id", 0);
-        value = nbt.getDoubleOr(str + "value", 0.0);
-        uuid = nbt.getIntOr(str + "uuid", 0);
+        name = mods.eln.compat.Nbt.getStringOr(nbt, str + "name", "");
+        id = mods.eln.compat.Nbt.getIntOr(nbt, str + "id", 0);
+        value = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "value", 0.0);
+        uuid = mods.eln.compat.Nbt.getIntOr(nbt, str + "uuid", 0);
     }
 
     @Override

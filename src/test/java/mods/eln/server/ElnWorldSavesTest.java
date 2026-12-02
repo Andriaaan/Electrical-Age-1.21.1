@@ -98,7 +98,7 @@ public class ElnWorldSavesTest {
 
     static String loadedMarker() {
         List<CompoundTag> o = NodeManager.instance.getOrphans(0);
-        return o.size() == 1 ? o.get(0).getStringOr("marker", "") : o.size() + " nodes";
+        return o.size() == 1 ? mods.eln.compat.Nbt.getStringOr(o.get(0), "marker", "") : o.size() + " nodes";
     }
 
     /** A save that crashed after moving .dat to .dat.bak but before .tmp to .dat: the complete .tmp is the newest. */

@@ -64,7 +64,7 @@ public final class AdapterPart extends VoxelPart {
     }
 
     static AdapterPart read(CompoundTag t) {
-        return new AdapterPart(Math.max(0, Math.min(5, t.getIntOr("face", 0))));
+        return new AdapterPart(Math.max(0, Math.min(5, mods.eln.compat.Nbt.getIntOr(t, "face", 0))));
     }
 
     @Override

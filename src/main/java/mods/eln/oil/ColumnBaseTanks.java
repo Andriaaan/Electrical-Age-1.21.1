@@ -58,7 +58,7 @@ public class ColumnBaseTanks extends FluidStacksResourceHandler {
     }
 
     public void readFromNBT(CompoundTag nbt, String prefix) {
-        setCrude(nbt.getIntOr(prefix + "crude", 0));
-        setResidue(nbt.getIntOr(prefix + "residue", 0));
+        setCrude(mods.eln.compat.Nbt.getIntOr(nbt, prefix + "crude", 0));
+        setResidue(mods.eln.compat.Nbt.getIntOr(nbt, prefix + "residue", 0));
     }
 }

@@ -63,7 +63,7 @@ public final class Fire {
     }
 
     public void read(CompoundTag t, String key) {
-        level = t.getDoubleOr(key + "fire", 0);
-        lighting = t.getDoubleOr(key + "fireLighting", 0);
+        level = mods.eln.compat.Nbt.getDoubleOr(t, key + "fire", 0);
+        lighting = mods.eln.compat.Nbt.getDoubleOr(t, key + "fireLighting", 0);
     }
 }

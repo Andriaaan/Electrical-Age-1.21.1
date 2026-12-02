@@ -453,7 +453,7 @@ public enum Direction {
     }
 
     static public Direction readFromNBT(CompoundTag nbt, String name) {
-        return Direction.fromInt(nbt.getByteOr(name, (byte) 0));
+        return Direction.fromInt(mods.eln.compat.Nbt.getByteOr(nbt, name, (byte) 0));
     }
 
     public void rotateFromXN(double[] p) {

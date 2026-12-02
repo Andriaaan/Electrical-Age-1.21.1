@@ -73,8 +73,8 @@ public class SixNodeLoadTest {
 
         CompoundTag out = new CompoundTag();
         s.writeToNBT(out);
-        assertEquals(32000, out.getShortOr("EID2", (short) 0));
-        assertEquals(ed, out.getCompoundOrEmpty("ED2"));
+        assertEquals(32000, mods.eln.compat.Nbt.getShortOr(out, "EID2", (short) 0));
+        assertEquals(ed, mods.eln.compat.Nbt.getCompoundOrEmpty(out, "ED2"));
 
         // and again after another load
         SixNode again = new SixNode();

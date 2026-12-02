@@ -243,16 +243,16 @@ public class EnergyMeterElement extends SixNodeElement {
         super.readFromNBT(nbt);
 
         try {
-            mod = Mod.valueOf(nbt.getStringOr("mode", ""));
+            mod = Mod.valueOf(mods.eln.compat.Nbt.getStringOr(nbt, "mode", ""));
         } catch (Exception e) {
             mod = Mod.ModCounter;
         }
-        energyStack = nbt.getDoubleOr("energyStack", 0.0);
-        timeCounter = nbt.getDoubleOr("timeCounter", 0.0);
-        password = nbt.getStringOr("password", "");
+        energyStack = mods.eln.compat.Nbt.getDoubleOr(nbt, "energyStack", 0.0);
+        timeCounter = mods.eln.compat.Nbt.getDoubleOr(nbt, "timeCounter", 0.0);
+        password = mods.eln.compat.Nbt.getStringOr(nbt, "password", "");
         slowProcess.oldEnergyPublish = energyStack;
-        energyUnit = nbt.getByteOr("energyUnit", (byte) 0);
-        timeUnit = nbt.getByteOr("timeUnit", (byte) 0);
+        energyUnit = mods.eln.compat.Nbt.getByteOr(nbt, "energyUnit", (byte) 0);
+        timeUnit = mods.eln.compat.Nbt.getByteOr(nbt, "timeUnit", (byte) 0);
     }
 
     @Override

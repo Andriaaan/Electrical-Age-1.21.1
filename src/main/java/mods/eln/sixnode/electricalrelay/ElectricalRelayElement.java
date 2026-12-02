@@ -79,10 +79,10 @@ public class ElectricalRelayElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte value = nbt.getByteOr("front", (byte) 0);
+        byte value = mods.eln.compat.Nbt.getByteOr(nbt, "front", (byte) 0);
         front = LRDU.fromInt((value >> 0) & 0x3);
-        switchState = nbt.getBooleanOr("switchState", false);
-        defaultOutput = nbt.getBooleanOr("defaultOutput", false);
+        switchState = mods.eln.compat.Nbt.getBooleanOr(nbt, "switchState", false);
+        defaultOutput = mods.eln.compat.Nbt.getBooleanOr(nbt, "defaultOutput", false);
     }
 
     @Override

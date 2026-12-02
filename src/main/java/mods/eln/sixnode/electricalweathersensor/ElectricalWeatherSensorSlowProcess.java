@@ -63,7 +63,7 @@ public class ElectricalWeatherSensorSlowProcess implements IProcess, INBTTReady 
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        rc.setValue(nbt.getFloatOr(str + "rc", 0f));
+        rc.setValue(mods.eln.compat.Nbt.getFloatOr(nbt, str + "rc", 0f));
 
     }
 

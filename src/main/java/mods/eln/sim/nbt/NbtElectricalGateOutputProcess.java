@@ -44,8 +44,8 @@ public class NbtElectricalGateOutputProcess extends Capacitor implements INBTTRe
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        setHighImpedance(nbt.getBooleanOr(str + name + "highImpedance", false));
-        U = nbt.getDoubleOr(str + name + "U", 0.0);
+        setHighImpedance(mods.eln.compat.Nbt.getBooleanOr(nbt, str + name + "highImpedance", false));
+        U = mods.eln.compat.Nbt.getDoubleOr(nbt, str + name + "U", 0.0);
     }
 
     @Override

@@ -228,7 +228,7 @@ public class ElectricalMathElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        expression = nbt.getStringOr("expression", "");
+        expression = mods.eln.compat.Nbt.getStringOr(nbt, "expression", "");
         preProcessEquation(expression);
         equation.readFromNBT(nbt, "equation");
 

@@ -108,7 +108,7 @@ public class TutorialSignElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        setBalise(nbt.getStringOr("baliseName", ""));
+        setBalise(mods.eln.compat.Nbt.getStringOr(nbt, "baliseName", ""));
     }
 	
 /*

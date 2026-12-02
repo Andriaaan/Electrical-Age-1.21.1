@@ -122,9 +122,9 @@ public class WirelessSignalRxElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        channel = nbt.getStringOr("channel", "");
-        connection = nbt.getBooleanOr("connection", false);
-        selectedAggregator = nbt.getIntOr("selectedAggregator", 0);
+        channel = mods.eln.compat.Nbt.getStringOr(nbt, "channel", "");
+        connection = mods.eln.compat.Nbt.getBooleanOr(nbt, "connection", false);
+        selectedAggregator = mods.eln.compat.Nbt.getIntOr(nbt, "selectedAggregator", 0);
         toogleAggregator.readFromNBT(nbt, "toogleAggregator");
     }
 

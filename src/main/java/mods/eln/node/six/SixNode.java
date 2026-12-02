@@ -148,7 +148,7 @@ public class SixNode extends Node {
         protected void dropItem(ItemStack itemStack)
 	    {
 	    	
-	        if (coordonate.world().getGameRules().getBooleanOr("doTileDrops", false))
+	        if (mods.eln.compat.Nbt.getBooleanOr(coordonate.world().getGameRules(), "doTileDrops", false))
 	        {
 	            float var6 = 0.7F;
 	            double var7 = (double)(coordonate.world().rand.nextFloat() * var6) + (double)(1.0F - var6) * 0.5D;
@@ -181,7 +181,7 @@ public class SixNode extends Node {
         for (int i = 0; i < 6; i++) {
             if (keptSides[i] == null) continue;
             Eln.LOG.warn("Electrical Age: the block at {} was broken; discarding the saved six-node device {} on side {} that this version could not load",
-                coordonate, keptSides[i].getShortOr("EID", (short) 0), Direction.fromInt(i));
+                coordonate, mods.eln.compat.Nbt.getShortOr(keptSides[i], "EID", (short) 0), Direction.fromInt(i));
             keptSides[i] = null;
         }
         for (int i = 0; i < 6; i++) {
@@ -237,15 +237,15 @@ public class SixNode extends Node {
     }
 
     public void readFromNBT(CompoundTag nbt) {
-        super.readFromNBT(nbt.getCompoundOrEmpty("node"));
+        super.readFromNBT(mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "node"));
 
         // six-node cover blocks ("cache"): not ported yet (P2); 1.12 saved a numeric block id
         sixNodeCacheBlock = Blocks.AIR;
-        sixNodeCacheBlockMeta = nbt.getByteOr("cacheBlockMeta", (byte) 0);
+        sixNodeCacheBlockMeta = mods.eln.compat.Nbt.getByteOr(nbt, "cacheBlockMeta", (byte) 0);
         int idx;
         for (idx = 0; idx < 6; idx++) {
 
-            short sideElementId = nbt.getShortOr("EID" + idx, (short) 0);
+            short sideElementId = mods.eln.compat.Nbt.getShortOr(nbt, "EID" + idx, (short) 0);
             keptSides[idx] = null;
             if (sideElementId == 0) {
                 sideElementList[idx] = null;
@@ -256,7 +256,7 @@ public class SixNode extends Node {
                     if (descriptor == null) throw new IllegalStateException("no six-node device " + sideElementId + " in this version");
                     sideElementIdList[idx] = sideElementId;
                     sideElementList[idx] = (SixNodeElement) descriptor.ElementClass.getConstructor(SixNode.class, Direction.class, SixNodeDescriptor.class).newInstance(this, Direction.fromInt(idx), descriptor);
-                    sideElementList[idx].readFromNBT(nbt.getCompoundOrEmpty("ED" + idx));
+                    sideElementList[idx].readFromNBT(mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "ED" + idx));
                     sideElementList[idx].initialize();
                 } catch (Exception e) {
                     // (a half-built element must not stay: it would run, save and drop as if it had loaded)
@@ -264,7 +264,7 @@ public class SixNode extends Node {
                     sideElementIdList[idx] = 0;
                     CompoundTag kept = new CompoundTag();
                     kept.putShort("EID", sideElementId);
-                    kept.put("ED", nbt.getCompoundOrEmpty("ED" + idx).copy());
+                    kept.put("ED", mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "ED" + idx).copy());
                     keptSides[idx] = kept;
                     Eln.LOG.warn("Electrical Age: the six-node device {} on side {} at {} cannot be loaded; keeping its saved data, "
                         + "and the side stays taken", sideElementId, Direction.fromInt(idx), coordonate, e);
@@ -289,8 +289,8 @@ public class SixNode extends Node {
         for (SixNodeElement sideElement : sideElementList) {
 
             if (sideElement == null && keptSides[idx] != null) {
-                nbt.putShort("EID" + idx, keptSides[idx].getShortOr("EID", (short) 0));
-                nbt.put("ED" + idx, keptSides[idx].getCompoundOrEmpty("ED").copy());
+                nbt.putShort("EID" + idx, mods.eln.compat.Nbt.getShortOr(keptSides[idx], "EID", (short) 0));
+                nbt.put("ED" + idx, mods.eln.compat.Nbt.getCompoundOrEmpty(keptSides[idx], "ED").copy());
             } else if (sideElement == null) {
                 nbt.putShort("EID" + idx, (short) 0);
             } else {

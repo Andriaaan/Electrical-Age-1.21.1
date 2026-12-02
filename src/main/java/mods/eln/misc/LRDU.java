@@ -239,7 +239,7 @@ public enum LRDU {
     }
 
     static public LRDU readFromNBT(CompoundTag nbt, String name) {
-        return LRDU.fromInt(nbt.getByteOr(name, (byte) 0));
+        return LRDU.fromInt(mods.eln.compat.Nbt.getByteOr(nbt, name, (byte) 0));
     }
 
     public void serialize(DataOutputStream stream) {

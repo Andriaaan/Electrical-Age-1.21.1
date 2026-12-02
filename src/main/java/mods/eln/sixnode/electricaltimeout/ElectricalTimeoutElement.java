@@ -57,10 +57,10 @@ public class ElectricalTimeoutElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte value = nbt.getByteOr("front", (byte) 0);
+        byte value = mods.eln.compat.Nbt.getByteOr(nbt, "front", (byte) 0);
         front = LRDU.fromInt((value >> 0) & 0x3);
-        timeOutValue = nbt.getFloatOr("timeOutValue", 0f);
-        timeOutCounter = nbt.getFloatOr("timeOutCounter", 0f);
+        timeOutValue = mods.eln.compat.Nbt.getFloatOr(nbt, "timeOutValue", 0f);
+        timeOutCounter = mods.eln.compat.Nbt.getFloatOr(nbt, "timeOutCounter", 0f);
     }
 
     @Override

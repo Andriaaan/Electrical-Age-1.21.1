@@ -70,26 +70,26 @@ public class ExporterSaveUpgradeTest {
         CompoundTag t = ExporterSaveUpgrade.upgrade(old);
         assertEquals(before, old, "the input tag is not changed");
 
-        assertEquals("t", t.getStringOr("tag", ""));
-        CompoundTag node = t.getCompoundOrEmpty("node");
+        assertEquals("t", mods.eln.compat.Nbt.getStringOr(t, "tag", ""));
+        CompoundTag node = mods.eln.compat.Nbt.getCompoundOrEmpty(t, "node");
         Coordonate c = new Coordonate();
         c.readFromNBT(node, "c"); // as NodeBase.readFromNBT, given the "node" compound by TransparentNode
         assertEquals(x, c.x);
         assertEquals(y, c.y);
         assertEquals(z, c.z);
         assertEquals(dim, c.dimention);
-        assertEquals(opaque, node.getByteOr("NBOpaque", (byte) 99));
-        assertEquals(wrap, node.getByteOr("NBWrap", (byte) 99));
-        assertEquals((int) IDS.get(key), t.getShortOr("eid", (short) -1));
+        assertEquals(opaque, mods.eln.compat.Nbt.getByteOr(node, "NBOpaque", (byte) 99));
+        assertEquals(wrap, mods.eln.compat.Nbt.getByteOr(node, "NBWrap", (byte) 99));
+        assertEquals((int) IDS.get(key), mods.eln.compat.Nbt.getShortOr(t, "eid", (short) -1));
 
-        CompoundTag e = t.getCompoundOrEmpty("element");
-        byte others = e.getByteOr("others", (byte) -1);
+        CompoundTag e = mods.eln.compat.Nbt.getCompoundOrEmpty(t, "element");
+        byte others = mods.eln.compat.Nbt.getByteOr(e, "others", (byte) -1);
         assertEquals(Direction.fromInt(front), Direction.fromInt(others & 7), "front (TransparentNodeElement.readFromNBT)");
         assertTrue((others & 8) != 0, "grounded, as a placed element");
-        assertEquals(buffer, e.getDoubleOr("energyBuffer", Double.NaN));
-        assertEquals(factor, e.getDoubleOr("inPowerFactor", Double.NaN));
-        assertEquals(uc, e.getFloatOr("loadUc", Float.NaN));
-        assertEquals(r, e.getDoubleOr("powerInResistorR", Double.NaN));
+        assertEquals(buffer, mods.eln.compat.Nbt.getDoubleOr(e, "energyBuffer", Double.NaN));
+        assertEquals(factor, mods.eln.compat.Nbt.getDoubleOr(e, "inPowerFactor", Double.NaN));
+        assertEquals(uc, mods.eln.compat.Nbt.getFloatOr(e, "loadUc", Float.NaN));
+        assertEquals(r, mods.eln.compat.Nbt.getDoubleOr(e, "powerInResistorR", Double.NaN));
         for (String k : List.of("cx", "cy", "cz", "cd", "SNfront", "SNdescriptorKey", "tag"))
             assertFalse(e.contains(k), k + " stays out of the element");
         assertFalse(t.contains("cx"), "no coordinates left at the root");
@@ -101,7 +101,7 @@ public class ExporterSaveUpgradeTest {
     void extraValuesOfTheOldNodeGoToTheElement(@ForAll @IntRange(min = 0, max = 2) int key, @ForAll("value") double v) {
         CompoundTag old = oldTag(1, 2, 3, 0, 1, key, 5, 0.5, 0, 1, (byte) 0, (byte) 0);
         old.putDouble("someLaterField", v);
-        assertEquals(v, ExporterSaveUpgrade.upgrade(old).getCompoundOrEmpty("element").getDoubleOr("someLaterField", Double.NaN));
+        assertEquals(v, mods.eln.compat.Nbt.getDoubleOr(mods.eln.compat.Nbt.getCompoundOrEmpty(ExporterSaveUpgrade.upgrade(old), "element"), "someLaterField", Double.NaN));
     }
 
     @Test
@@ -149,10 +149,10 @@ public class ExporterSaveUpgradeTest {
 
             CompoundTag saved = new CompoundTag();
             nm.saveToNbt(saved, 0);
-            CompoundTag n0 = saved.getCompoundOrEmpty("n0");
-            assertEquals("t", n0.getStringOr("tag", ""));
-            assertEquals(-3, n0.getCompoundOrEmpty("node").getIntOr("cz", 0));
-            assertEquals(120.0, n0.getCompoundOrEmpty("element").getDoubleOr("energyBuffer", 0));
+            CompoundTag n0 = mods.eln.compat.Nbt.getCompoundOrEmpty(saved, "n0");
+            assertEquals("t", mods.eln.compat.Nbt.getStringOr(n0, "tag", ""));
+            assertEquals(-3, mods.eln.compat.Nbt.getIntOr(mods.eln.compat.Nbt.getCompoundOrEmpty(n0, "node"), "cz", 0));
+            assertEquals(120.0, mods.eln.compat.Nbt.getDoubleOr(mods.eln.compat.Nbt.getCompoundOrEmpty(n0, "element"), "energyBuffer", 0));
         } finally {
             NodeManager.TAG_UPGRADES.remove(ExporterSaveUpgrade.OLD_TYPE);
             NodeManager.instance = previous;

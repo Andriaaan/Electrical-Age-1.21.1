@@ -109,9 +109,9 @@ public abstract class RegulatorProcess implements IProcess, INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        errorIntegrated = nbt.getDoubleOr(str + name + "errorIntegrated", 0.0);
+        errorIntegrated = mods.eln.compat.Nbt.getDoubleOr(nbt, str + name + "errorIntegrated", 0.0);
         if (Double.isNaN(errorIntegrated)) errorIntegrated = 0;
-        setTarget(nbt.getDoubleOr(str + name + "target", 0.0));
+        setTarget(mods.eln.compat.Nbt.getDoubleOr(nbt, str + name + "target", 0.0));
     }
 
     @Override

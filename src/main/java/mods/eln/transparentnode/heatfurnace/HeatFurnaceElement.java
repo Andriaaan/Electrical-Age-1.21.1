@@ -238,8 +238,8 @@ public class HeatFurnaceElement extends TransparentNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        takeFuel = nbt.getBooleanOr("takeFuel", false);
-        controlExternal = nbt.getBooleanOr("controlExternal", false);
+        takeFuel = mods.eln.compat.Nbt.getBooleanOr(nbt, "takeFuel", false);
+        controlExternal = mods.eln.compat.Nbt.getBooleanOr(nbt, "controlExternal", false);
     }
 
     @Override

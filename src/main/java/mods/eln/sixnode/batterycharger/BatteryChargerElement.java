@@ -151,8 +151,8 @@ public class BatteryChargerElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        powerOn = nbt.getBooleanOr("powerOn", false);
-        slowProcess.energyCounter = nbt.getDoubleOr("energyCounter", 0.0);
+        powerOn = mods.eln.compat.Nbt.getBooleanOr(nbt, "powerOn", false);
+        slowProcess.energyCounter = mods.eln.compat.Nbt.getDoubleOr(nbt, "energyCounter", 0.0);
     }
 
     @Override

@@ -99,12 +99,12 @@ public class ElectricalSensorElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte value = nbt.getByteOr("front", (byte) 0);
+        byte value = mods.eln.compat.Nbt.getByteOr(nbt, "front", (byte) 0);
         front = LRDU.fromInt((value >> 0) & 0x3);
-        typeOfSensor = nbt.getByteOr("typeOfSensor", (byte) 0);
-        lowValue = nbt.getFloatOr("lowValue", 0f);
-        highValue = nbt.getFloatOr("highValue", 0f);
-        dirType = nbt.getByteOr("dirType", (byte) 0);
+        typeOfSensor = mods.eln.compat.Nbt.getByteOr(nbt, "typeOfSensor", (byte) 0);
+        lowValue = mods.eln.compat.Nbt.getFloatOr(nbt, "lowValue", 0f);
+        highValue = mods.eln.compat.Nbt.getFloatOr(nbt, "highValue", 0f);
+        dirType = mods.eln.compat.Nbt.getByteOr(nbt, "dirType", (byte) 0);
     }
 
     @Override

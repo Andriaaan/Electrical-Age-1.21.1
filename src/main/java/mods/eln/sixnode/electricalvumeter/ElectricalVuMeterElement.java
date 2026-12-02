@@ -41,7 +41,7 @@ public class ElectricalVuMeterElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte value = nbt.getByteOr("front", (byte) 0);
+        byte value = mods.eln.compat.Nbt.getByteOr(nbt, "front", (byte) 0);
         front = LRDU.fromInt((value >> 0) & 0x3);
     }
 

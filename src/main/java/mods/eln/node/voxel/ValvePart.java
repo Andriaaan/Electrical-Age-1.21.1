@@ -70,9 +70,9 @@ public final class ValvePart extends VoxelPart {
     }
 
     static ValvePart read(CompoundTag t) {
-        int[] a = t.getIntArrayOr("at", new int[]{8, 8, 8, 0, 4});
+        int[] a = mods.eln.compat.Nbt.getIntArrayOr(t, "at", new int[]{8, 8, 8, 0, 4});
         ValvePart v = new ValvePart(a[0], a[1], a[2], a[3], a[4]);
-        v.open = t.getBooleanOr("open", true);
+        v.open = mods.eln.compat.Nbt.getBooleanOr(t, "open", true);
         return v;
     }
 

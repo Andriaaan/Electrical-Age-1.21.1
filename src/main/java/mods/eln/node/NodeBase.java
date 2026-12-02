@@ -517,8 +517,8 @@ public abstract class NodeBase {
 
         coordonate.readFromNBT(nbt, "c");
 
-        neighborOpaque = nbt.getByteOr("NBOpaque", (byte) 0);
-        neighborWrapable = nbt.getByteOr("NBWrap", (byte) 0);
+        neighborOpaque = mods.eln.compat.Nbt.getByteOr(nbt, "NBOpaque", (byte) 0);
+        neighborWrapable = mods.eln.compat.Nbt.getByteOr(nbt, "NBWrap", (byte) 0);
 
         initialized = true;
     }

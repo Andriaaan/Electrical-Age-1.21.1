@@ -31,9 +31,6 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 neoForge {
     version = project.neo_version
 
-    // 26.x CompoundTag getters on the 1.21.1 CompoundTag (mods.eln.compat.ElnCompoundTagExt + CompoundTagMixin)
-    interfaceInjectionData { from(file('interfaces.json')) }
-
     runs {
         client {
             client()
@@ -89,6 +86,9 @@ dependencies {
     jarJar("org.jetbrains.kotlin:kotlin-stdlib:[${kotlin_version},)") { version { prefer kotlin_version } }
     // The MNA solver's QR decomposition
     implementation "org.apache.commons:commons-math3:${commons_math_version}"
+    // dev runs (1.21.1 FML): plain libraries must be on the runtime classpath too; the mod jar bundles them (jarJar)
+    additionalRuntimeClasspath "org.jetbrains.kotlin:kotlin-stdlib:${kotlin_version}"
+    additionalRuntimeClasspath "org.apache.commons:commons-math3:${commons_math_version}"
     jarJar("org.apache.commons:commons-math3:[${commons_math_version},)") { version { prefer commons_math_version } }
 
 

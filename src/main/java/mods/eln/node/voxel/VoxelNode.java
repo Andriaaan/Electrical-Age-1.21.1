@@ -875,8 +875,8 @@ public class VoxelNode extends mods.eln.node.six.SixNode implements FluidDevice 
         super.writeToNBT(nbt);
         // (and the node's own data at the top level too, as before voxel nodes hosted elements: a world saved by this
         // version still loads in the previous one, without the hosted elements)
-        CompoundTag node = nbt.getCompoundOrEmpty("node");
-        for (String k : node.keySet()) if (!nbt.contains(k)) nbt.put(k, node.get(k).copy());
+        CompoundTag node = mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "node");
+        for (String k : node.getAllKeys()) if (!nbt.contains(k)) nbt.put(k, node.get(k).copy());
         if (legacy != null) nbt.put("legacy", legacy);
         if (host != null) nbt.put("host", net.minecraft.nbt.NbtUtils.writeBlockState(host));
         if (carved != null && !carved.isEmpty()) nbt.putLongArray("carved", carved.toLongArray());
@@ -893,16 +893,16 @@ public class VoxelNode extends mods.eln.node.six.SixNode implements FluidDevice 
     public void readFromNBT(CompoundTag nbt) {
         // Voxel nodes saved before they hosted elements have the node's own data at the top level, not under "node".
         boolean six = nbt.contains("node");
-        coordonate.readFromNBT(six ? nbt.getCompoundOrEmpty("node") : nbt, "c");
+        coordonate.readFromNBT(six ? mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "node") : nbt, "c");
         parts.clear();
-        legacy = nbt.getCompoundOrNull("legacy");
-        CompoundTag hostTag = nbt.getCompoundOrNull("host");
+        legacy = mods.eln.compat.Nbt.getCompoundOrNull(nbt, "legacy");
+        CompoundTag hostTag = mods.eln.compat.Nbt.getCompoundOrNull(nbt, "host");
         host = hostTag == null ? null : net.minecraft.nbt.NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(), hostTag);
-        long[] carvedBits = nbt.getLongArrayOr("carved", null);
+        long[] carvedBits = mods.eln.compat.Nbt.getLongArrayOr(nbt, "carved", null);
         carved = carvedBits == null ? null : BitSet.valueOf(carvedBits);
-        int n = nbt.getIntOr("parts", 0);
+        int n = mods.eln.compat.Nbt.getIntOr(nbt, "parts", 0);
         for (int i = 0; i < n; i++) {
-            VoxelPart p = VoxelPart.read(nbt.getCompoundOrEmpty("p" + i), coordonate.y);
+            VoxelPart p = VoxelPart.read(mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "p" + i), coordonate.y);
             if (p != null) parts.add(p);
         }
         if (six) super.readFromNBT(nbt);

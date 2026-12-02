@@ -1,5 +1,7 @@
 package mods.eln.sixnode
 
+import mods.eln.compat.getByteOr
+
 
 import mods.eln.registry.ElnDeviceRegistry
 import mods.eln.Eln

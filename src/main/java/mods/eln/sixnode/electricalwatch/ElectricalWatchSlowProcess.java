@@ -52,8 +52,8 @@ public class ElectricalWatchSlowProcess implements IProcess, INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        upToDate = nbt.getBooleanOr(str + "upToDate", false);
-        oldDate = nbt.getLongOr(str + "oldDate", 0L);
+        upToDate = mods.eln.compat.Nbt.getBooleanOr(nbt, str + "upToDate", false);
+        oldDate = mods.eln.compat.Nbt.getLongOr(nbt, str + "oldDate", 0L);
     }
 
     @Override

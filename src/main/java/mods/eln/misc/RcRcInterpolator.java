@@ -41,9 +41,9 @@ public class RcRcInterpolator implements INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        c1 = nbt.getFloatOr(str + "c1", 0f);
-        c2 = nbt.getFloatOr(str + "c2", 0f);
-        target = nbt.getFloatOr(str + "target", 0f);
+        c1 = mods.eln.compat.Nbt.getFloatOr(nbt, str + "c1", 0f);
+        c2 = mods.eln.compat.Nbt.getFloatOr(nbt, str + "c2", 0f);
+        target = mods.eln.compat.Nbt.getFloatOr(nbt, str + "target", 0f);
     }
 
     @Override

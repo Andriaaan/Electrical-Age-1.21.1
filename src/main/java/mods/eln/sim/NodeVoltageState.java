@@ -14,7 +14,7 @@ public class NodeVoltageState extends VoltageState implements INBTTReady {
     }
 
     public void readFromNBT(CompoundTag nbttagcompound, String str) {
-        setU(nbttagcompound.getFloatOr(str + name + "Uc", 0f));
+        setU(mods.eln.compat.Nbt.getFloatOr(nbttagcompound, str + name + "Uc", 0f));
         if (Double.isNaN(getU())) setU(0);
         if (getU() == Float.NEGATIVE_INFINITY) setU(0);
         if (getU() == Float.POSITIVE_INFINITY) setU(0);

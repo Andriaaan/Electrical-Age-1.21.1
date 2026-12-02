@@ -63,8 +63,8 @@ public final class SafetyValvePart extends VoxelPart {
     }
 
     static SafetyValvePart read(CompoundTag t) {
-        int[] a = t.getIntArrayOr("at", new int[]{8, 8, 8, 1, 4});
-        return new SafetyValvePart(a[0], a[1], a[2], a[3], a[4], t.getDoubleOr("set", 10e5));
+        int[] a = mods.eln.compat.Nbt.getIntArrayOr(t, "at", new int[]{8, 8, 8, 1, 4});
+        return new SafetyValvePart(a[0], a[1], a[2], a[3], a[4], mods.eln.compat.Nbt.getDoubleOr(t, "set", 10e5));
     }
 
     @Override

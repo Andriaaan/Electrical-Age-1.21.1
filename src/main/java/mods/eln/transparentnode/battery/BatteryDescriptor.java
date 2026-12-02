@@ -216,13 +216,13 @@ public class BatteryDescriptor extends TransparentNodeDescriptor {
     double getChargeInTag(ItemStack stack) {
         if (!mods.eln.generic.ItemNbt.has(stack))
             mods.eln.generic.ItemNbt.set(stack, getDefaultNBT());
-        return mods.eln.generic.ItemNbt.get(stack).getDoubleOr("charge", 0.0);
+        return mods.eln.compat.Nbt.getDoubleOr(mods.eln.generic.ItemNbt.get(stack), "charge", 0.0);
     }
 
     double getLifeInTag(ItemStack stack) {
         if (!mods.eln.generic.ItemNbt.has(stack))
             mods.eln.generic.ItemNbt.set(stack, getDefaultNBT());
-        return mods.eln.generic.ItemNbt.get(stack).getDoubleOr("life", 0.0);
+        return mods.eln.compat.Nbt.getDoubleOr(mods.eln.generic.ItemNbt.get(stack), "life", 0.0);
     }
 
     public double getEnergy(double charge, double life) {

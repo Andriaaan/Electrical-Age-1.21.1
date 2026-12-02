@@ -98,7 +98,7 @@ public class EggIncubatorElement extends TransparentNodeElement {
 
         @Override
         public void readFromNBT(CompoundTag nbt, String str) {
-            energy = nbt.getDoubleOr(str + "energyCounter", 0.0);
+            energy = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "energyCounter", 0.0);
         }
 
         @Override

@@ -19,7 +19,7 @@ public class NbtThermalLoad extends ThermalLoad implements INBTTReady {
     }
 
     public void readFromNBT(CompoundTag nbttagcompound, String str) {
-        Tc = nbttagcompound.getFloatOr(str + name + "Tc", 0f);
+        Tc = mods.eln.compat.Nbt.getFloatOr(nbttagcompound, str + name + "Tc", 0f);
         if (Double.isNaN(Tc)) Tc = 0;
         if (Tc == Float.NEGATIVE_INFINITY) Tc = 0;
         if (Tc == Float.POSITIVE_INFINITY) Tc = 0;

@@ -169,18 +169,18 @@ public final class ElnWorldSaves {
 
     static void apply(CompoundTag nbt, int dim) {
         try {
-            NodeManager.instance.loadFromNbt(nbt.getCompoundOrEmpty("nodes"), dim);
+            NodeManager.instance.loadFromNbt(mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "nodes"), dim);
         } catch (Exception e) {
             Eln.LOG.error("Electrical Age: loading nodes", e);
         }
         try {
-            if (nbt.contains("config")) SaveConfig.instance.readFromNBT(nbt.getCompoundOrEmpty("config"));
-            if (nbt.contains("wind")) Eln.wind.readFromNBT(nbt.getCompoundOrEmpty("wind"), "");
+            if (nbt.contains("config")) SaveConfig.instance.readFromNBT(mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "config"));
+            if (nbt.contains("wind")) Eln.wind.readFromNBT(mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "wind"), "");
         } catch (Exception e) {
             Eln.LOG.error("Electrical Age: loading the save config and wind", e);
         }
         try {
-            Eln.ghostManager.loadFromNBT(nbt.getCompoundOrEmpty("ghost"));
+            Eln.ghostManager.loadFromNBT(mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "ghost"));
         } catch (Exception e) {
             Eln.LOG.error("Electrical Age: loading ghosts", e);
         }

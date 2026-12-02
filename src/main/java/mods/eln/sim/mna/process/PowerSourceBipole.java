@@ -67,9 +67,9 @@ public class PowerSourceBipole implements IRootSystemPreStepProcess, INBTTReady 
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        setP(nbt.getDoubleOr(str + "P", 0.0));
-        setUmax(nbt.getDoubleOr(str + "Umax", 0.0));
-        setImax(nbt.getDoubleOr(str + "Imax", 0.0));
+        setP(mods.eln.compat.Nbt.getDoubleOr(nbt, str + "P", 0.0));
+        setUmax(mods.eln.compat.Nbt.getDoubleOr(nbt, str + "Umax", 0.0));
+        setImax(mods.eln.compat.Nbt.getDoubleOr(nbt, str + "Imax", 0.0));
     }
 
     @Override

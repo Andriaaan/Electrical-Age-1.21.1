@@ -1,5 +1,7 @@
 package mods.eln.mechanical
 
+import mods.eln.compat.getFloatOr
+
 import mods.eln.misc.Coordonate
 import mods.eln.misc.Direction
 import mods.eln.misc.INBTTReady

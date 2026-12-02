@@ -61,9 +61,9 @@ public class ElectricalRedstoneOutputElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte value = nbt.getByteOr("front", (byte) 0);
+        byte value = mods.eln.compat.Nbt.getByteOr(nbt, "front", (byte) 0);
         front = LRDU.fromInt((value >> 0) & 0x3);
-        redstoneValue = nbt.getIntOr("redstoneValue", 0);
+        redstoneValue = mods.eln.compat.Nbt.getIntOr(nbt, "redstoneValue", 0);
     }
 
     @Override

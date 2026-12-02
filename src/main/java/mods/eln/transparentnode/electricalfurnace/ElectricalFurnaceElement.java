@@ -220,8 +220,8 @@ public class ElectricalFurnaceElement extends TransparentNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        powerOn = nbt.getBooleanOr("powerOn", false);
-        autoShutDown = nbt.getBooleanOr("autoShutDown", false);
+        powerOn = mods.eln.compat.Nbt.getBooleanOr(nbt, "powerOn", false);
+        autoShutDown = mods.eln.compat.Nbt.getBooleanOr(nbt, "autoShutDown", false);
     }
 
     public void setPowerOn(boolean value) {

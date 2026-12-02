@@ -1,5 +1,7 @@
 package mods.eln.item
 
+import mods.eln.compat.getIntOr
+
 import mods.eln.generic.GenericItemUsingDamageDescriptor
 import mods.eln.generic.ItemNbt
 import mods.eln.i18n.I18N.tr

@@ -83,8 +83,8 @@ public class BoilerTanks extends FluidStacksResourceHandler {
     }
 
     public void readFromNBT(CompoundTag nbt, String prefix) {
-        put(0, Fluids.WATER, nbt.getIntOr(prefix + "water", 0));
-        put(1, Oil.STEAM.get(), nbt.getIntOr(prefix + "steam", 0));
+        put(0, Fluids.WATER, mods.eln.compat.Nbt.getIntOr(nbt, prefix + "water", 0));
+        put(1, Oil.STEAM.get(), mods.eln.compat.Nbt.getIntOr(nbt, prefix + "steam", 0));
     }
 
     /** Tests and the 1.12-style API: fill water. */

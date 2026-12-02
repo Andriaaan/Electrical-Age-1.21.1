@@ -156,9 +156,9 @@ abstract public class GridElement extends TransparentNodeElement {
         super.readFromNBT(nbt);
 
         assert gridLinkList.isEmpty();
-        final CompoundTag gridLinks = nbt.getCompoundOrEmpty("gridLinks");
+        final CompoundTag gridLinks = mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "gridLinks");
         for (Integer i = 0; ; i++) {
-            final CompoundTag linkTag = gridLinks.getCompoundOrEmpty(i.toString());
+            final CompoundTag linkTag = mods.eln.compat.Nbt.getCompoundOrEmpty(gridLinks, i.toString());
             if (linkTag.isEmpty())
                 break;
             gridLinksBooting.add(new GridLink(linkTag, ""));

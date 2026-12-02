@@ -54,7 +54,7 @@ public class NodeManager {
                 i.remove();
                 n++;
                 LOG.warn("Electrical Age: {}; discarding the saved node of type '{}' at {} that this version could not load",
-                    why, o.tag().getStringOr("tag", ""), c);
+                    why, mods.eln.compat.Nbt.getStringOr(o.tag(), "tag", ""), c);
             }
         }
         return n;
@@ -87,12 +87,12 @@ public class NodeManager {
 
     /** The tag as this version reads it (TAG_UPGRADES applied). */
     public static CompoundTag upgradeTag(CompoundTag tag) {
-        var u = TAG_UPGRADES.get(tag.getStringOr("tag", ""));
+        var u = TAG_UPGRADES.get(mods.eln.compat.Nbt.getStringOr(tag, "tag", ""));
         if (u == null) return tag;
         try {
             return u.apply(tag);
         } catch (RuntimeException e) {
-            LOG.warn("Electrical Age: upgrading a saved node of type '{}' failed; keeping it as it was", tag.getStringOr("tag", ""), e);
+            LOG.warn("Electrical Age: upgrading a saved node of type '{}' failed; keeping it as it was", mods.eln.compat.Nbt.getStringOr(tag, "tag", ""), e);
             return tag;
         }
     }
@@ -185,7 +185,7 @@ public class NodeManager {
         List<NodeBase> addedNode = new ArrayList<NodeBase>();
         for (Object o : Utils.getTags(nbt)) {
             CompoundTag tag = upgradeTag((CompoundTag) o);
-            String type = tag.getStringOr("tag", "");
+            String type = mods.eln.compat.Nbt.getStringOr(tag, "tag", "");
             Class nodeClass = UUIDToClass.get(type);
             if (nodeClass == null) {
                 keepOrphan(dim, tag, "no node type '" + type + "' in this version", null);
@@ -227,7 +227,7 @@ public class NodeManager {
 
     private void keepOrphan(int dim, CompoundTag tag, String why, Throwable e) {
         Coordonate at = null;
-        CompoundTag pos = tag.getCompoundOrEmpty("node");
+        CompoundTag pos = mods.eln.compat.Nbt.getCompoundOrEmpty(tag, "node");
         if (pos.contains("cx")) {
             at = new Coordonate();
             at.readFromNBT(pos, "c");

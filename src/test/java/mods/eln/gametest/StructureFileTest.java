@@ -18,11 +18,11 @@ public class StructureFileTest {
         try (InputStream in = StructureFileTest.class.getResourceAsStream("/data/eln/structure/floor_3x4x3.nbt")) {
             CompoundTag tag = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
             StructureTemplate t = new StructureTemplate();
-            t.load(BuiltInRegistries.BLOCK, tag);
+            t.load(BuiltInRegistries.BLOCK.asLookup(), tag);
             assertEquals("size x", 3, t.getSize().getX());
-            System.out.println("eln structure test: tag keys " + tag.keySet() + ", blocks list " + tag.getListOrEmpty("blocks").size()
-                + ", palette " + tag.getListOrEmpty("palette"));
-            assertEquals("floor blocks", 9, tag.getListOrEmpty("blocks").size());
+            System.out.println("eln structure test: tag keys " + tag.getAllKeys() + ", blocks list " + mods.eln.compat.Nbt.getListOrEmpty(tag, "blocks").size()
+                + ", palette " + mods.eln.compat.Nbt.getListOrEmpty(tag, "palette"));
+            assertEquals("floor blocks", 9, mods.eln.compat.Nbt.getListOrEmpty(tag, "blocks").size());
         }
     }
 }

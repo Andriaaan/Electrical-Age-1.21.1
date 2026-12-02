@@ -18,12 +18,12 @@ public class SaveConfig {
     public double cableRsFactor_lastUsed = 1.0;
 
     public void readFromNBT(CompoundTag nbt) {
-        heatFurnaceFuel = nbt.getBooleanOr("heatFurnaceFuel", true);
-        electricalLampAging = nbt.getBooleanOr("electricalLampAging", true);
-        batteryAging = nbt.getBooleanOr("batteryAging", true);
-        infinitePortableBattery = nbt.getBooleanOr("infinitPortableBattery", false);
-        reGenOre = nbt.getBooleanOr("reGenOre", false);
-        cableRsFactor_lastUsed = nbt.getDoubleOr("cableRsFactor_lastUsed", 1.0);
+        heatFurnaceFuel = mods.eln.compat.Nbt.getBooleanOr(nbt, "heatFurnaceFuel", true);
+        electricalLampAging = mods.eln.compat.Nbt.getBooleanOr(nbt, "electricalLampAging", true);
+        batteryAging = mods.eln.compat.Nbt.getBooleanOr(nbt, "batteryAging", true);
+        infinitePortableBattery = mods.eln.compat.Nbt.getBooleanOr(nbt, "infinitPortableBattery", false);
+        reGenOre = mods.eln.compat.Nbt.getBooleanOr(nbt, "reGenOre", false);
+        cableRsFactor_lastUsed = mods.eln.compat.Nbt.getDoubleOr(nbt, "cableRsFactor_lastUsed", 1.0);
     }
 
     public CompoundTag writeToNBT(CompoundTag nbt) {

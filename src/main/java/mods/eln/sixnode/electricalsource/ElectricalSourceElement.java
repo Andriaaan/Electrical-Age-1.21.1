@@ -47,11 +47,11 @@ public class ElectricalSourceElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte b = nbt.getByteOr("color", (byte) 0);
+        byte b = mods.eln.compat.Nbt.getByteOr(nbt, "color", (byte) 0);
         color = b & 0xF;
         colorCare = (b >> 4) & 1;
 
-        voltageSource.setU(nbt.getDoubleOr("voltage", 0.0));
+        voltageSource.setU(mods.eln.compat.Nbt.getDoubleOr(nbt, "voltage", 0.0));
     }
 
     public static boolean canBePlacedOnSide(Direction side, int type) {

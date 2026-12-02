@@ -132,8 +132,8 @@ class WindTurbineSlowProcess implements IProcess, INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        localWind = nbt.getDoubleOr(str + name + "localWind", 0.0);
-        environmentWindFactor = nbt.getDoubleOr(str + name + "environementWindFactor", 0.0);
+        localWind = mods.eln.compat.Nbt.getDoubleOr(nbt, str + name + "localWind", 0.0);
+        environmentWindFactor = mods.eln.compat.Nbt.getDoubleOr(nbt, str + name + "environementWindFactor", 0.0);
     }
 
     @Override

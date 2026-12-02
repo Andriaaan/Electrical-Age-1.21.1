@@ -222,7 +222,7 @@ public class BoilerElement extends TransparentNodeElement implements FluidDevice
         super.readFromNBT(nbt);
         tanks.readFromNBT(nbt, "boiler");
         if (nbt.contains("vesselW"))
-            loaded = new double[]{nbt.getDoubleOr("vesselW", 0), nbt.getDoubleOr("vesselA", 0), nbt.getDoubleOr("vesselU", 0)};
+            loaded = new double[]{mods.eln.compat.Nbt.getDoubleOr(nbt, "vesselW", 0), mods.eln.compat.Nbt.getDoubleOr(nbt, "vesselA", 0), mods.eln.compat.Nbt.getDoubleOr(nbt, "vesselU", 0)};
     }
 
     @Override

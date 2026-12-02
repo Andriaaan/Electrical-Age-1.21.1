@@ -74,11 +74,11 @@ public class ElectricalBreakerElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte value = nbt.getByteOr("front", (byte) 0);
+        byte value = mods.eln.compat.Nbt.getByteOr(nbt, "front", (byte) 0);
         front = LRDU.fromInt((value >> 0) & 0x3);
-        switchState = nbt.getBooleanOr("switchState", false);
-        voltageMax = nbt.getFloatOr("voltageMax", 0f);
-        voltageMin = nbt.getFloatOr("voltageMin", 0f);
+        switchState = mods.eln.compat.Nbt.getBooleanOr(nbt, "switchState", false);
+        voltageMax = mods.eln.compat.Nbt.getFloatOr(nbt, "voltageMax", 0f);
+        voltageMin = mods.eln.compat.Nbt.getFloatOr(nbt, "voltageMin", 0f);
         nbtBoot = true;
     }
 

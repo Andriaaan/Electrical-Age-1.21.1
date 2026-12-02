@@ -391,10 +391,10 @@ public class LampSocketProcess implements IProcess, INBTTReady /*,LightBlockObse
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        stableProb = nbt.getDoubleOr(str + "LSP" + "stableProb", 0.0);
+        stableProb = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "LSP" + "stableProb", 0.0);
         lbCoord.readFromNBT(nbt, str + "lbCoordInst");
-        alphaZ = nbt.getFloatOr(str + "alphaZ", 0f);
-        light = nbt.getIntOr(str + "light", 0);
+        alphaZ = mods.eln.compat.Nbt.getFloatOr(nbt, str + "alphaZ", 0f);
+        light = mods.eln.compat.Nbt.getIntOr(nbt, str + "light", 0);
     }
 
     @Override

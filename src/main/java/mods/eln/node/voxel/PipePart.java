@@ -178,10 +178,10 @@ public final class PipePart extends VoxelPart {
     }
 
     static PipePart read(CompoundTag t, int blockY) {
-        PipePart p = new PipePart(Math.max(0, Math.min(BORE.length - 1, t.getIntOr("tier", 0))), t.getIntArrayOr("pts", new int[0]));
-        p.burst = t.getBooleanOr("burst", false);
-        p.burstDir = t.getIntOr("burstDir", -1);
-        double[] saved = t.contains("w") ? new double[]{t.getDoubleOr("w", 0), t.getDoubleOr("a", 0), t.getDoubleOr("u", 0)} : null;
+        PipePart p = new PipePart(Math.max(0, Math.min(BORE.length - 1, mods.eln.compat.Nbt.getIntOr(t, "tier", 0))), mods.eln.compat.Nbt.getIntArrayOr(t, "pts", new int[0]));
+        p.burst = mods.eln.compat.Nbt.getBooleanOr(t, "burst", false);
+        p.burstDir = mods.eln.compat.Nbt.getIntOr(t, "burstDir", -1);
+        double[] saved = t.contains("w") ? new double[]{mods.eln.compat.Nbt.getDoubleOr(t, "w", 0), mods.eln.compat.Nbt.getDoubleOr(t, "a", 0), mods.eln.compat.Nbt.getDoubleOr(t, "u", 0)} : null;
         p.makeNode(blockY, saved);
         return p;
     }

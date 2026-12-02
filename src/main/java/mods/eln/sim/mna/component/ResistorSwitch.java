@@ -54,12 +54,12 @@ public class ResistorSwitch extends Resistor implements INBTTReady {
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
         str += name;
-        setR(nbt.getDoubleOr(str + "R", 0.0));
+        setR(mods.eln.compat.Nbt.getDoubleOr(nbt, str + "R", 0.0));
         if (Double.isNaN(baseR) || baseR == 0) {
             if (ultraImpedance) ultraImpedance();
             else highImpedance();
         }
-        setState(nbt.getBooleanOr(str + "State", false));
+        setState(mods.eln.compat.Nbt.getBooleanOr(nbt, str + "State", false));
     }
 
     @Override

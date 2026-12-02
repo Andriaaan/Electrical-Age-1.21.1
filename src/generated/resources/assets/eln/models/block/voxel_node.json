@@ -1,0 +1,6 @@
+{
+  "loader": "eln:voxel_node",
+  "textures": {
+    "particle": "eln:block/pipe_iron"
+  }
+}

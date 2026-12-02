@@ -585,7 +585,7 @@ public class Equation implements IValue, INBTTReady {
 
         @Override
         public void readFromNBT(CompoundTag nbt, String str) {
-            counter = nbt.getDoubleOr(str + "counter", 0.0);
+            counter = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "counter", 0.0);
         }
 
         @Override
@@ -624,7 +624,7 @@ public class Equation implements IValue, INBTTReady {
 
         @Override
         public void readFromNBT(CompoundTag nbt, String str) {
-            counter = nbt.getDoubleOr(str + "counter", 0.0);
+            counter = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "counter", 0.0);
         }
 
         @Override
@@ -662,7 +662,7 @@ public class Equation implements IValue, INBTTReady {
 
         @Override
         public void readFromNBT(CompoundTag nbt, String str) {
-            counter = nbt.getDoubleOr(str + "counter", 0.0);
+            counter = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "counter", 0.0);
         }
 
         @Override
@@ -701,8 +701,8 @@ public class Equation implements IValue, INBTTReady {
 
         @Override
         public void readFromNBT(CompoundTag nbt, String str) {
-            old = nbt.getDoubleOr(str + "old", 0.0);
-            value = nbt.getDoubleOr(str + "value", 0.0);
+            old = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "old", 0.0);
+            value = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "value", 0.0);
         }
 
         @Override
@@ -742,9 +742,9 @@ public class Equation implements IValue, INBTTReady {
 
         @Override
         public void readFromNBT(CompoundTag nbt, String str) {
-            iStack = nbt.getDoubleOr(str + "iStack", 0.0);
-            oldError = nbt.getDoubleOr(str + "oldError", 0.0);
-            dValue = nbt.getDoubleOr(str + "dValue", 0.0);
+            iStack = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "iStack", 0.0);
+            oldError = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "oldError", 0.0);
+            dValue = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "dValue", 0.0);
         }
 
         @Override
@@ -856,7 +856,7 @@ public class Equation implements IValue, INBTTReady {
 
         @Override
         public void readFromNBT(CompoundTag nbt, String str) {
-            state = nbt.getBooleanOr(str + "state", false);
+            state = mods.eln.compat.Nbt.getBooleanOr(nbt, str + "state", false);
         }
 
         @Override
@@ -894,7 +894,7 @@ public class Equation implements IValue, INBTTReady {
 
         @Override
         public void readFromNBT(CompoundTag nbt, String str) {
-            state = nbt.getDoubleOr(str + "state", 0.0);
+            state = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "state", 0.0);
         }
 
         @Override

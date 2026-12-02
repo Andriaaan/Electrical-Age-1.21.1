@@ -83,7 +83,7 @@ public class XRayScannerDescriptor extends GenericItemUsingDamageDescriptor impl
     }
 
     public State getState(ItemStack s) {
-        int i = getNbt(s).getByteOr("s", (byte) 0);
+        int i = mods.eln.compat.Nbt.getByteOr(getNbt(s), "s", (byte) 0);
         return i >= 0 && i < State.values().length ? State.values()[i] : State.Idle;
     }
 
@@ -97,7 +97,7 @@ public class XRayScannerDescriptor extends GenericItemUsingDamageDescriptor impl
     /** The stack's identity for the client's picture (0: none yet; the server assigns one on the first tick). */
     public static long id(ItemStack s) {
         CompoundTag n = mods.eln.generic.ItemNbt.get(s);
-        return n == null ? 0 : n.getLongOr("id", 0L);
+        return n == null ? 0 : mods.eln.compat.Nbt.getLongOr(n, "id", 0L);
     }
 
     @Override
@@ -114,8 +114,8 @@ public class XRayScannerDescriptor extends GenericItemUsingDamageDescriptor impl
         if (id(stack) == 0) mods.eln.generic.ItemNbt.edit(stack, n -> n.putLong("id", newId()));
         State st = getState(stack);
         if (st != State.Boot && st != State.Stop) return;
-        short c = getNbt(stack).getShortOr("c", (short) 0);
-        if (--c > 0) editNbt(stack, n -> n.putShort("c", (short) (n.getShortOr("c", (short) 1) - 1)));
+        short c = mods.eln.compat.Nbt.getShortOr(getNbt(stack), "c", (short) 0);
+        if (--c > 0) editNbt(stack, n -> n.putShort("c", (short) (mods.eln.compat.Nbt.getShortOr(n, "c", (short) 1) - 1)));
         else setState(stack, st == State.Boot ? State.Run : State.Idle, (short) 0);
     }
 
@@ -145,7 +145,7 @@ public class XRayScannerDescriptor extends GenericItemUsingDamageDescriptor impl
 
     @Override
     public double getEnergy(ItemStack stack) {
-        return getNbt(stack).getDoubleOr("e", 0.0);
+        return mods.eln.compat.Nbt.getDoubleOr(getNbt(stack), "e", 0.0);
     }
 
     @Override

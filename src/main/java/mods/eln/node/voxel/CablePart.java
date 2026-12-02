@@ -333,11 +333,11 @@ public final class CablePart extends VoxelPart {
     }
 
     static CablePart read(CompoundTag tag) {
-        int tier = tierOf(tag.getStringOr("tier", ""));
+        int tier = tierOf(mods.eln.compat.Nbt.getStringOr(tag, "tier", ""));
         if (tier < 0) return null;
-        CablePart p = new CablePart(tier, tag.getIntOr("face", 0), tag.getIntArrayOr("pts", new int[0]));
+        CablePart p = new CablePart(tier, mods.eln.compat.Nbt.getIntOr(tag, "face", 0), mods.eln.compat.Nbt.getIntArrayOr(tag, "pts", new int[0]));
         if (!p.valid()) return null;
-        String b = tag.getStringOr("burnt", "");
+        String b = mods.eln.compat.Nbt.getStringOr(tag, "burnt", "");
         if (!b.isEmpty()) {
             try {
                 p.burnt = mods.eln.sim.process.destruct.FailureCause.valueOf(b);
@@ -345,10 +345,10 @@ public final class CablePart extends VoxelPart {
                 p.burnt = mods.eln.sim.process.destruct.FailureCause.OVERHEAT;
             }
         }
-        p.byConverter = tag.getBooleanOr("conv", false);
-        p.paid = tag.getIntOr("paid", -1);
-        p.u = tag.getDoubleOr("u", 0);
-        p.t = tag.getDoubleOr("t", 0);
+        p.byConverter = mods.eln.compat.Nbt.getBooleanOr(tag, "conv", false);
+        p.paid = mods.eln.compat.Nbt.getIntOr(tag, "paid", -1);
+        p.u = mods.eln.compat.Nbt.getDoubleOr(tag, "u", 0);
+        p.t = mods.eln.compat.Nbt.getDoubleOr(tag, "t", 0);
         return p;
     }
 

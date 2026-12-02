@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "C": "eln:average_ferromagnetic_core",
-    "P": "#c:plates/iron"
+    "C": {
+      "item": "eln:average_ferromagnetic_core"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
   },
   "pattern": [
     "P",

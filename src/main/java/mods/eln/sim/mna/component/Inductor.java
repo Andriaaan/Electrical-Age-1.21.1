@@ -81,7 +81,7 @@ public class Inductor extends Bipole implements ISubSystemProcessI, INBTTReady {
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
         str += name;
-        currentState.state = (nbt.getDoubleOr(str + "Istate", 0.0));
+        currentState.state = (mods.eln.compat.Nbt.getDoubleOr(nbt, str + "Istate", 0.0));
     }
 
     @Override

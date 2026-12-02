@@ -299,13 +299,13 @@ public class LampSupplyElement extends SixNodeElement {
 
         super.readFromNBT(nbt);
         if (nbt.contains("channel")) {
-            entries.get(0).powerChannel = nbt.getStringOr("channel", "");
+            entries.get(0).powerChannel = mods.eln.compat.Nbt.getStringOr(nbt, "channel", "");
 
         } else {
             idx = 0;
             while (nbt.contains("entry_p" + idx)) {
-                entries.set(idx, new Entry(nbt.getStringOr("entry_p" + idx, ""), nbt.getStringOr("entry_w" + idx, ""), nbt.getIntOr("selectedAggregator" + idx, 0)));
-                channelStates[idx] = nbt.getBooleanOr("channelStates" + idx, false);
+                entries.set(idx, new Entry(mods.eln.compat.Nbt.getStringOr(nbt, "entry_p" + idx, ""), mods.eln.compat.Nbt.getStringOr(nbt, "entry_w" + idx, ""), mods.eln.compat.Nbt.getIntOr(nbt, "selectedAggregator" + idx, 0)));
+                channelStates[idx] = mods.eln.compat.Nbt.getBooleanOr(nbt, "channelStates" + idx, false);
 
                 ((ToogleAggregator) aggregators[idx][2]).readFromNBT(nbt, "toogleAggregator" + idx);
 

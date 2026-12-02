@@ -173,7 +173,7 @@ public class SolarPanelElement extends TransparentNodeElement {
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
         powerSource.readFromNBT(nbt, "powerSource");
-        panelAlpha = nbt.getDoubleOr("panelAlpha", 0.0);
+        panelAlpha = mods.eln.compat.Nbt.getDoubleOr(nbt, "panelAlpha", 0.0);
     }
 
 

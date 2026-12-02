@@ -69,9 +69,9 @@ public class ElectricalSwitchElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte value = nbt.getByteOr("front", (byte) 0);
+        byte value = mods.eln.compat.Nbt.getByteOr(nbt, "front", (byte) 0);
         front = LRDU.fromInt((value >> 0) & 0x3);
-        switchState = nbt.getBooleanOr("switchState", false);
+        switchState = mods.eln.compat.Nbt.getBooleanOr(nbt, "switchState", false);
     }
 
     @Override

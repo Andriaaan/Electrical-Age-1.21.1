@@ -40,9 +40,9 @@ public class TransparentNode extends Node {
     }
 
     public void readFromNBT(CompoundTag nbt) {
-        super.readFromNBT(nbt.getCompoundOrEmpty("node"));
+        super.readFromNBT(mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "node"));
 
-        elementId = nbt.getShortOr("eid", (short) 0);
+        elementId = mods.eln.compat.Nbt.getShortOr(nbt, "eid", (short) 0);
         // No device of this id in this version (removed or renamed), or it can't be built: throw, so that
         // NodeManager keeps the saved tag as an orphan instead of holding a node with no element.
         TransparentNodeDescriptor descriptor = Eln.transparentNodeItem.getDescriptor(elementId);
@@ -52,7 +52,7 @@ public class TransparentNode extends Node {
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("cannot build transparent node device " + elementId, e);
         }
-        element.readFromNBT(nbt.getCompoundOrEmpty("element"));
+        element.readFromNBT(mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, "element"));
 
     }
 

@@ -183,8 +183,8 @@ public class AutoMinerElement extends TransparentNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        powerOk = nbt.getBooleanOr("powerOk", false);
-        slowProcess.silkTouch = nbt.getBooleanOr("silkTouch", false);
+        powerOk = mods.eln.compat.Nbt.getBooleanOr(nbt, "powerOk", false);
+        slowProcess.silkTouch = mods.eln.compat.Nbt.getBooleanOr(nbt, "silkTouch", false);
     }
 
     void pushLog(String log) {

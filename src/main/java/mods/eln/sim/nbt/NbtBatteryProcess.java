@@ -15,9 +15,9 @@ public class NbtBatteryProcess extends BatteryProcess implements INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbttagcompound, String str) {
-        Q = nbttagcompound.getDoubleOr(str + "NBP" + "Q", 0.0);
+        Q = mods.eln.compat.Nbt.getDoubleOr(nbttagcompound, str + "NBP" + "Q", 0.0);
         if (Double.isNaN(Q)) Q = 0;
-        life = nbttagcompound.getDoubleOr(str + "NBP" + "life", 0.0);
+        life = mods.eln.compat.Nbt.getDoubleOr(nbttagcompound, str + "NBP" + "life", 0.0);
         if (Double.isNaN(life)) life = 1;
     }
 

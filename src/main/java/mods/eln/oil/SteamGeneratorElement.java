@@ -264,11 +264,11 @@ public class SteamGeneratorElement extends TransparentNodeElement implements Flu
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
         tank.readFromNBT(nbt, "tank");
-        omega = nbt.getDoubleOr("omega", 0);
-        gate = nbt.getDoubleOr("gate", 0);
-        gateI = nbt.getDoubleOr("gateI", 0);
+        omega = mods.eln.compat.Nbt.getDoubleOr(nbt, "omega", 0);
+        gate = mods.eln.compat.Nbt.getDoubleOr(nbt, "gate", 0);
+        gateI = mods.eln.compat.Nbt.getDoubleOr(nbt, "gateI", 0);
         if (nbt.contains("inletW"))
-            loaded = new double[]{nbt.getDoubleOr("inletW", 0), nbt.getDoubleOr("inletA", 0), nbt.getDoubleOr("inletU", 0)};
+            loaded = new double[]{mods.eln.compat.Nbt.getDoubleOr(nbt, "inletW", 0), mods.eln.compat.Nbt.getDoubleOr(nbt, "inletA", 0), mods.eln.compat.Nbt.getDoubleOr(nbt, "inletU", 0)};
     }
 
     @Override

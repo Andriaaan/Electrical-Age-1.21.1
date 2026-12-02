@@ -350,6 +350,7 @@ public class Eln {
             mods.eln.registry.ElnDeviceRegistry.lightBlock = mods.eln.registry.ElnRegistry.LIGHT_BLOCK.get();
         });
         mods.eln.network.ElnNet.register(modBus);
+        mods.eln.smoke.SmokeGameTests.register(modBus);
         LOG.info("Electrical Age (1.21.1 port) loaded");
     }
 }

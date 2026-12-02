@@ -162,7 +162,7 @@ public class PowerSocketElement extends SixNodeElement {
         channelRemove(this);
 
         super.readFromNBT(nbt);
-        channel = nbt.getStringOr("channel", "");
+        channel = mods.eln.compat.Nbt.getStringOr(nbt, "channel", "");
 
         channelRegister(this);
     }

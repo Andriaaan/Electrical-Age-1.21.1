@@ -172,7 +172,7 @@ public class ElectricalMachineElement extends TransparentNodeElement implements 
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        powerOn = nbt.getBooleanOr("powerOn", false);
+        powerOn = mods.eln.compat.Nbt.getBooleanOr(nbt, "powerOn", false);
     }
 
     @Override

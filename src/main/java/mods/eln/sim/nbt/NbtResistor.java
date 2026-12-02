@@ -20,7 +20,7 @@ public class NbtResistor extends Resistor implements INBTTReady {
     // (the three users re-set R every tick anyway).
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        double r = nbt.getDoubleOr(str + name + "R", 0.0);
+        double r = mods.eln.compat.Nbt.getDoubleOr(nbt, str + name + "R", 0.0);
         if (Double.isNaN(r) || r <= 0) highImpedance();
         else setR(r);
     }

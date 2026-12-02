@@ -1,5 +1,7 @@
 package mods.eln.item.electricalitem
 
+import mods.eln.compat.getBooleanOr
+
 import mods.eln.i18n.I18N.tr
 import mods.eln.misc.Utils
 import mods.eln.wiki.Data

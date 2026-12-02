@@ -72,7 +72,7 @@ public class HeatFurnaceInventoryProcess implements IProcess, INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        combustibleBuffer = nbt.getDoubleOr(str + "HFIP" + "combustribleBuffer", 0.0);
+        combustibleBuffer = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "HFIP" + "combustribleBuffer", 0.0);
     }
 
     @Override

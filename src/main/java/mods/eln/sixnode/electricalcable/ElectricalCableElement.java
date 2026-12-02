@@ -76,7 +76,7 @@ public class ElectricalCableElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte b = nbt.getByteOr("color", (byte) 0);
+        byte b = mods.eln.compat.Nbt.getByteOr(nbt, "color", (byte) 0);
         color = b & 0xF;
         colorCare = (b >> 4) & 1;
     }

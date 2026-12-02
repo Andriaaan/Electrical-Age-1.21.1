@@ -55,16 +55,16 @@ public class DataLogs implements INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        byte[] cpy = nbt.getByteArrayOr(str + "log", new byte[0]);
+        byte[] cpy = mods.eln.compat.Nbt.getByteArrayOr(nbt, str + "log", new byte[0]);
         Utils.println("Datalog readnbt " + cpy.length);
         for (int idx = 0; idx < cpy.length; idx++) {
             write(cpy[cpy.length - 1 - idx]);
         }
 
-        samplingPeriod = nbt.getFloatOr(str + "samplingPeriod", 0f);
-        maxValue = nbt.getFloatOr(str + "maxValue", 0f);
-        minValue = nbt.getFloatOr(str + "minValue", 0f);
-        unitType = nbt.getByteOr(str + "unitType", (byte) 0);
+        samplingPeriod = mods.eln.compat.Nbt.getFloatOr(nbt, str + "samplingPeriod", 0f);
+        maxValue = mods.eln.compat.Nbt.getFloatOr(nbt, str + "maxValue", 0f);
+        minValue = mods.eln.compat.Nbt.getFloatOr(nbt, str + "minValue", 0f);
+        unitType = mods.eln.compat.Nbt.getByteOr(nbt, str + "unitType", (byte) 0);
         Utils.println("Datalog readnbt done");
     }
 
@@ -211,8 +211,8 @@ public class DataLogs implements INBTTReady {
     }
     public static void draw(CompoundTag nbt, float margeX, float margeY, String textHeader) {
         if (nbt == null) return;
-        byte[] data = nbt.getByteArrayOr("log", new byte[0]);
+        byte[] data = mods.eln.compat.Nbt.getByteArrayOr(nbt, "log", new byte[0]);
         if (data == null) return;
-        draw(data, data.length, nbt.getFloatOr("samplingPeriod", 0f), nbt.getFloatOr("maxValue", 0f), nbt.getFloatOr("minValue", 0f), nbt.getByteOr("unitType", (byte) 0), margeX, margeY, textHeader);
+        draw(data, data.length, mods.eln.compat.Nbt.getFloatOr(nbt, "samplingPeriod", 0f), mods.eln.compat.Nbt.getFloatOr(nbt, "maxValue", 0f), mods.eln.compat.Nbt.getFloatOr(nbt, "minValue", 0f), mods.eln.compat.Nbt.getByteOr(nbt, "unitType", (byte) 0), margeX, margeY, textHeader);
     }
 }

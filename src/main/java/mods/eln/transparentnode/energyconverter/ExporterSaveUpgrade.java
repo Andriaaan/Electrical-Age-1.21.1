@@ -36,23 +36,23 @@ public final class ExporterSaveUpgrade {
 
     /** The transparent-node tag for an old exporter tag; any other tag (or one it can't convert) unchanged. */
     public static CompoundTag upgrade(CompoundTag old) {
-        if (!OLD_TYPE.equals(old.getStringOr("tag", ""))) return old;
-        Integer eid = IDS.get(old.getStringOr("SNdescriptorKey", ""));
+        if (!OLD_TYPE.equals(mods.eln.compat.Nbt.getStringOr(old, "tag", ""))) return old;
+        Integer eid = IDS.get(mods.eln.compat.Nbt.getStringOr(old, "SNdescriptorKey", ""));
         if (eid == null || !old.contains("cx") || !old.contains("cy") || !old.contains("cz")) return old;
 
         CompoundTag node = new CompoundTag();
-        node.putInt("cx", old.getIntOr("cx", 0));
-        node.putInt("cy", old.getIntOr("cy", 0));
-        node.putInt("cz", old.getIntOr("cz", 0));
-        node.putInt("cd", old.getIntOr("cd", 0));
-        node.putByte("NBOpaque", old.getByteOr("NBOpaque", (byte) 0));
-        node.putByte("NBWrap", old.getByteOr("NBWrap", (byte) 0));
+        node.putInt("cx", mods.eln.compat.Nbt.getIntOr(old, "cx", 0));
+        node.putInt("cy", mods.eln.compat.Nbt.getIntOr(old, "cy", 0));
+        node.putInt("cz", mods.eln.compat.Nbt.getIntOr(old, "cz", 0));
+        node.putInt("cd", mods.eln.compat.Nbt.getIntOr(old, "cd", 0));
+        node.putByte("NBOpaque", mods.eln.compat.Nbt.getByteOr(old, "NBOpaque", (byte) 0));
+        node.putByte("NBWrap", mods.eln.compat.Nbt.getByteOr(old, "NBWrap", (byte) 0));
         node.putByte("lastLight", (byte) 0);
 
         CompoundTag element = new CompoundTag();
-        for (String k : old.keySet())
+        for (String k : old.getAllKeys())
             if (!NODE_KEYS.contains(k)) element.put(k, old.get(k).copy());
-        int front = old.getByteOr("SNfront", (byte) 0) & 0x7;
+        int front = mods.eln.compat.Nbt.getByteOr(old, "SNfront", (byte) 0) & 0x7;
         if (front > 5) front = 0;
         element.putByte("others", (byte) (front + 8)); // grounded, as a freshly placed element
 

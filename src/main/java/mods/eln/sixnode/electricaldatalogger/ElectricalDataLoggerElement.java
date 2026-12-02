@@ -85,14 +85,14 @@ public class ElectricalDataLoggerElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte value = nbt.getByteOr("front", (byte) 0);
+        byte value = mods.eln.compat.Nbt.getByteOr(nbt, "front", (byte) 0);
         front = LRDU.fromInt((value >> 0) & 0x3);
 
         logs.readFromNBT(nbt, "logs");
-        pause = nbt.getBooleanOr("pause", false);
-        timeToNextSample = nbt.getDoubleOr("timeToNextSample", 0.0);
-        sampleStack = nbt.getIntOr("sampleStack", 0);
-        sampleStackNbr = nbt.getIntOr("sampleStackNbr", 0);
+        pause = mods.eln.compat.Nbt.getBooleanOr(nbt, "pause", false);
+        timeToNextSample = mods.eln.compat.Nbt.getDoubleOr(nbt, "timeToNextSample", 0.0);
+        sampleStack = mods.eln.compat.Nbt.getIntOr(nbt, "sampleStack", 0);
+        sampleStackNbr = mods.eln.compat.Nbt.getIntOr(nbt, "sampleStackNbr", 0);
     }
 
     @Override

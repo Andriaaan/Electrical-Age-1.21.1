@@ -146,7 +146,7 @@ public class ElectricalAntennaTxElement extends TransparentNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        if (nbt.getBooleanOr("rxCoordValid", false)) {
+        if (mods.eln.compat.Nbt.getBooleanOr(nbt, "rxCoordValid", false)) {
             rxCoord = new Coordonate();
             rxCoord.readFromNBT(nbt, "rxCoord");
         }

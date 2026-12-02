@@ -160,8 +160,8 @@ public class EnergyConverterElnToOtherElement extends TransparentNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        energyBuffer = nbt.getDoubleOr("energyBuffer", 0.0);
-        inPowerFactor = nbt.getDoubleOr("inPowerFactor", 0.5);
+        energyBuffer = mods.eln.compat.Nbt.getDoubleOr(nbt, "energyBuffer", 0.0);
+        inPowerFactor = mods.eln.compat.Nbt.getDoubleOr(nbt, "inPowerFactor", 0.5);
     }
 
     @Override

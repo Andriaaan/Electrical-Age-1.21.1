@@ -1,5 +1,9 @@
 package mods.eln.sixnode.logicgate
 
+import mods.eln.compat.getDoubleOr
+import mods.eln.compat.getIntOr
+import mods.eln.compat.getBooleanOr
+
 import mods.eln.gl.GL11
 
 

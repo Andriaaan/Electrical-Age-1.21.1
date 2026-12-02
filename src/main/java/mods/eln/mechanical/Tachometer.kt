@@ -1,5 +1,7 @@
 package mods.eln.mechanical
 
+import mods.eln.compat.getFloatOr
+
 import mods.eln.Eln
 import mods.eln.cable.CableRenderDescriptor
 import mods.eln.cable.CableRenderType

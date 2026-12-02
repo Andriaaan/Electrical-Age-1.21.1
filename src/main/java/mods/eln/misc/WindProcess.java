@@ -55,10 +55,10 @@ public class WindProcess implements IProcess, INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        windHit = nbt.getDoubleOr(str + "windHit", 0.0);
-        windTarget = nbt.getDoubleOr(str + "windTarget", 0.0);
-        windVariation = nbt.getDoubleOr(str + "windVariation", 0.0);
-        windTargetFiltred.setValue(nbt.getFloatOr(str + "windTargetFiltred", 0f));
+        windHit = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "windHit", 0.0);
+        windTarget = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "windTarget", 0.0);
+        windVariation = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "windVariation", 0.0);
+        windTargetFiltred.setValue(mods.eln.compat.Nbt.getFloatOr(nbt, str + "windTargetFiltred", 0f));
     }
 
     @Override

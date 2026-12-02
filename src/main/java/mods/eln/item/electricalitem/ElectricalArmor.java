@@ -89,7 +89,7 @@ public class ElectricalArmor extends net.minecraft.world.item.ArmorItem implemen
 
     @Override
     public double getEnergy(ItemStack stack) {
-        return nbt(stack).getDoubleOr("energy", 0.0);
+        return mods.eln.compat.Nbt.getDoubleOr(nbt(stack), "energy", 0.0);
     }
 
     @Override

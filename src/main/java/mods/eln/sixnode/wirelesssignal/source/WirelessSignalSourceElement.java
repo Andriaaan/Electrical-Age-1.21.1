@@ -129,8 +129,8 @@ public class WirelessSignalSourceElement extends SixNodeElement implements IWire
         WirelessSignalTxElement.channelRemove(this);
 
         super.readFromNBT(nbt);
-        channel = nbt.getStringOr("channel", "");
-        state = nbt.getBooleanOr("state", false);
+        channel = mods.eln.compat.Nbt.getStringOr(nbt, "channel", "");
+        state = mods.eln.compat.Nbt.getBooleanOr(nbt, "state", false);
 
         WirelessSignalTxElement.channelRegister(this);
     }

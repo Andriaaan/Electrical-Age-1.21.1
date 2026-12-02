@@ -54,7 +54,7 @@ public class NodeSaveLoadTest {
         CompoundTag saved = roundTrip(nm, nodes, 0);
         assertTrue(nm.getNodes().isEmpty(), "the unknown node is not loaded");
         assertEquals(1, saved.size(), "... but the next save still has it: " + saved);
-        assertEquals(node, saved.getCompoundOrEmpty("n0"));
+        assertEquals(node, mods.eln.compat.Nbt.getCompoundOrEmpty(saved, "n0"));
 
         // and again on the save after (load the saved file into a fresh manager)
         assertEquals(saved, roundTrip(new NodeManager("test"), saved, 0));
@@ -82,7 +82,7 @@ public class NodeSaveLoadTest {
         nodes.put("n0", savedNode("t", body));
         CompoundTag saved = roundTrip(nm, nodes, 0);
         assertEquals(0, nm.getNodes().size());
-        assertEquals(savedNode("t", body), saved.getCompoundOrEmpty("n0"));
+        assertEquals(savedNode("t", body), mods.eln.compat.Nbt.getCompoundOrEmpty(saved, "n0"));
     }
 
     @Test
@@ -141,7 +141,7 @@ public class NodeSaveLoadTest {
         CompoundTag body = new CompoundTag();
         for (int i = 0; i < 6; i++) body.putShort("EID" + i, (short) 0);
         CompoundTag n = savedNode(FlakyNode.TYPE, body);
-        n.getCompoundOrEmpty("node").putInt("cx", x);
+        mods.eln.compat.Nbt.getCompoundOrEmpty(n, "node").putInt("cx", x);
         return n;
     }
 
@@ -181,7 +181,7 @@ public class NodeSaveLoadTest {
             CompoundTag failed = new CompoundTag();
             nm.saveToNbt(failed, 0);
             assertEquals(1, failed.size(), "still in the file: " + failed);
-            assertEquals(original, failed.getCompoundOrEmpty("n0"), "as it was loaded");
+            assertEquals(original, mods.eln.compat.Nbt.getCompoundOrEmpty(failed, "n0"), "as it was loaded");
 
             FlakyNode.failWrite = false;
             CompoundTag good = new CompoundTag();
@@ -202,11 +202,11 @@ public class NodeSaveLoadTest {
         CompoundTag nodes = new CompoundTag();
         nodes.put("n0", savedNode("eln:unknown", new CompoundTag()));
         CompoundTag other = savedNode("eln:unknown", new CompoundTag());
-        other.getCompoundOrEmpty("node").putInt("cx", 11);
+        mods.eln.compat.Nbt.getCompoundOrEmpty(other, "node").putInt("cx", 11);
         nodes.put("n1", other);
         nm.loadFromNbt(nodes, 0);
         mods.eln.misc.Coordonate at = new mods.eln.misc.Coordonate();
-        at.readFromNBT(savedNode("x", new CompoundTag()).getCompoundOrEmpty("node"), "c");
+        at.readFromNBT(mods.eln.compat.Nbt.getCompoundOrEmpty(savedNode("x", new CompoundTag()), "node"), "c");
 
         assertTrue(nm.hasOrphanAt(at));
         assertEquals(1, nm.dropOrphans(at, "test"));
@@ -214,7 +214,7 @@ public class NodeSaveLoadTest {
         CompoundTag saved = new CompoundTag();
         nm.saveToNbt(saved, 0);
         assertEquals(1, saved.size(), "the other stays: " + saved);
-        assertEquals(11, saved.getCompoundOrEmpty("n0").getCompoundOrEmpty("node").getIntOr("cx", 0));
+        assertEquals(11, mods.eln.compat.Nbt.getIntOr(mods.eln.compat.Nbt.getCompoundOrEmpty(mods.eln.compat.Nbt.getCompoundOrEmpty(saved, "n0"), "node"), "cx", 0));
     }
 
     /** A LinkageError while initializing or booting one node doesn't stop the load of the others. */

@@ -112,12 +112,12 @@ public class ElementFluidHandler extends FluidStacksResourceHandler implements I
     // 1.12 saved FluidTank NBT; 26.x: the fluid's registry id and amount (no data components on EA fluids)
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        CompoundTag t = nbt.getCompoundOrEmpty(str + "tank");
-        ResourceLocation id = ResourceLocation.tryParse(t.getStringOr("FluidName", ""));
-        int amount = t.getIntOr("Amount", 0);
+        CompoundTag t = mods.eln.compat.Nbt.getCompoundOrEmpty(nbt, str + "tank");
+        ResourceLocation id = ResourceLocation.tryParse(mods.eln.compat.Nbt.getStringOr(t, "FluidName", ""));
+        int amount = mods.eln.compat.Nbt.getIntOr(t, "Amount", 0);
         Fluid fluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(id);
         stacks.set(0, fluid == Fluids.EMPTY || amount <= 0 ? FluidStack.EMPTY : new FluidStack(fluid, amount));
-        fluid_heat_mb = nbt.getFloatOr(str + "fhm", 0f);
+        fluid_heat_mb = mods.eln.compat.Nbt.getFloatOr(nbt, str + "fhm", 0f);
     }
 
     @Override

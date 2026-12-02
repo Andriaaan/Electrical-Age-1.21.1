@@ -16,8 +16,8 @@ public class NbtFurnaceProcess extends FurnaceProcess implements INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbttagcompound, String str) {
-        combustibleEnergy = nbttagcompound.getFloatOr(str + name + "Q", 0f);
-        setGain(nbttagcompound.getDoubleOr(str + name + "gain", 0.0));
+        combustibleEnergy = mods.eln.compat.Nbt.getFloatOr(nbttagcompound, str + name + "Q", 0f);
+        setGain(mods.eln.compat.Nbt.getDoubleOr(nbttagcompound, str + name + "gain", 0.0));
         // (saves from before the lag: the fire burns at its setting)
         if (nbttagcompound.contains(str + name + "fire")) fire.read(nbttagcompound, str + name);
         else fire.level = getGain();

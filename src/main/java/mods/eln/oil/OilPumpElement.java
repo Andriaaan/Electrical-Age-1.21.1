@@ -172,7 +172,7 @@ public class OilPumpElement extends TransparentNodeElement {
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
         tank.readFromNBT(nbt, "tank");
-        carry = nbt.getDoubleOr("carry", 0);
+        carry = mods.eln.compat.Nbt.getDoubleOr(nbt, "carry", 0);
     }
 
     @Override

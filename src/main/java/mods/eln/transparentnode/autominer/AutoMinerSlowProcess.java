@@ -408,8 +408,8 @@ public class AutoMinerSlowProcess implements IProcess, INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        pipeLength = nbt.getIntOr(str + "AMSP" + "pipeLength", 0);
-        drillCount = nbt.getIntOr(str + "AMSP" + "drillCount", 0);
+        pipeLength = mods.eln.compat.Nbt.getIntOr(nbt, str + "AMSP" + "pipeLength", 0);
+        drillCount = mods.eln.compat.Nbt.getIntOr(nbt, str + "AMSP" + "drillCount", 0);
         if (drillCount == 0) drillCount++;
     }
 

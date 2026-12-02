@@ -477,17 +477,17 @@ public class ModbusRtuElement extends SixNodeElement implements IModbusSlave {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        station = nbt.getIntOr("station", 0);
-        name = nbt.getStringOr("name", "");
+        station = mods.eln.compat.Nbt.getIntOr(nbt, "station", 0);
+        name = mods.eln.compat.Nbt.getStringOr(nbt, "name", "");
 
         int cnt;
 
-        cnt = nbt.getIntOr("txCnt", 0);
+        cnt = mods.eln.compat.Nbt.getIntOr(nbt, "txCnt", 0);
         for (int idx = 0; idx < cnt; idx++) {
             ServerWirelessTxStatus tx = new ServerWirelessTxStatus(nbt, "tx" + idx, this);
             wirelessTxStatusList.put(tx.uuid, tx);
         }
-        cnt = nbt.getIntOr("rxCnt", 0);
+        cnt = mods.eln.compat.Nbt.getIntOr(nbt, "rxCnt", 0);
         for (int idx = 0; idx < cnt; idx++) {
             ServerWirelessRxStatus rx = new ServerWirelessRxStatus(nbt, "rx" + idx, this);
             wirelessRxStatusList.put(rx.uuid, rx);

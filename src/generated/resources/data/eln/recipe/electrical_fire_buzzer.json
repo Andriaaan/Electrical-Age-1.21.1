@@ -1,9 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "a": "#c:circuits/advanced",
-    "p": "#c:plates/copper",
-    "r": "#c:rubbers"
+    "a": {
+      "tag": "c:circuits/advanced"
+    },
+    "p": {
+      "tag": "c:plates/copper"
+    },
+    "r": {
+      "tag": "c:rubbers"
+    }
   },
   "pattern": [
     "rar",

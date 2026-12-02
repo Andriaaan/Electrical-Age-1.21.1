@@ -88,14 +88,14 @@ public class LampSocketElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        byte value = nbt.getByteOr("front", (byte) 0);
+        byte value = mods.eln.compat.Nbt.getByteOr(nbt, "front", (byte) 0);
         front = LRDU.fromInt((value >> 0) & 0x3);
         grounded = (value & 4) != 0;
 
-        setPoweredByLampSupply(nbt.getBooleanOr("poweredByLampSupply", false));
-        channel = nbt.getStringOr("channel", "");
+        setPoweredByLampSupply(mods.eln.compat.Nbt.getBooleanOr(nbt, "poweredByLampSupply", false));
+        channel = mods.eln.compat.Nbt.getStringOr(nbt, "channel", "");
 
-        byte b = nbt.getByteOr("color", (byte) 0);
+        byte b = mods.eln.compat.Nbt.getByteOr(nbt, "color", (byte) 0);
         if (socketDescriptor.paintable)
             paintColor = b & 0xF;
         else {

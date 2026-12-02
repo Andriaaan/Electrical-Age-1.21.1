@@ -167,7 +167,7 @@ public class WirelessSignalTxElement extends SixNodeElement implements IWireless
         channelRemove(this);
 
         super.readFromNBT(nbt);
-        channel = nbt.getStringOr("channel", "");
+        channel = mods.eln.compat.Nbt.getStringOr(nbt, "channel", "");
 
         channelRegister(this);
     }

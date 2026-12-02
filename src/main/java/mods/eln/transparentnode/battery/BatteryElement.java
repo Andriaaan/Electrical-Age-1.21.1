@@ -236,8 +236,8 @@ public class BatteryElement extends TransparentNodeElement {
         super.readItemStackNBT(nbt);
 
         if (nbt == null) nbt = descriptor.getDefaultNBT();
-        fromItemStack_charge = nbt.getDoubleOr("charge", 0.0);
-        fromItemStack_life = nbt.getDoubleOr("life", 0.0);
+        fromItemStack_charge = mods.eln.compat.Nbt.getDoubleOr(nbt, "charge", 0.0);
+        fromItemStack_life = mods.eln.compat.Nbt.getDoubleOr(nbt, "life", 0.0);
 
         fromItemStack = true;
     }

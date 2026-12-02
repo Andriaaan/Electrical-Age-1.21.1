@@ -198,9 +198,9 @@ public final class CableConverter {
         CompoundTag nbt = new CompoundTag();
         v.writeToNBT(nbt);
         for (int f = 0; f < 6; f++)
-            if (nbt.getShortOr("EID" + f, (short) 0) == 0 && v.legacy.getShortOr("EID" + f, (short) 0) != 0) {
-                nbt.putShort("EID" + f, v.legacy.getShortOr("EID" + f, (short) 0));
-                nbt.put("ED" + f, v.legacy.getCompoundOrEmpty("ED" + f));
+            if (mods.eln.compat.Nbt.getShortOr(nbt, "EID" + f, (short) 0) == 0 && mods.eln.compat.Nbt.getShortOr(v.legacy, "EID" + f, (short) 0) != 0) {
+                nbt.putShort("EID" + f, mods.eln.compat.Nbt.getShortOr(v.legacy, "EID" + f, (short) 0));
+                nbt.put("ED" + f, mods.eln.compat.Nbt.getCompoundOrEmpty(v.legacy, "ED" + f));
             }
         v.disconnect();
         v.unload();

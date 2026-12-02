@@ -50,7 +50,7 @@ public class ElectricalBreakerCutProcess implements IProcess, INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        T = nbt.getFloatOr(str + "T", 0f);
+        T = mods.eln.compat.Nbt.getFloatOr(nbt, str + "T", 0f);
     }
 
     @Override

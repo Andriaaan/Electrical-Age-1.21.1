@@ -1,10 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "A": "eln:alloy_plate",
-    "C": "eln:medium_voltage_cable",
-    "R": "#c:rubbers",
-    "U": "eln:copper_plate"
+    "A": {
+      "item": "eln:alloy_plate"
+    },
+    "C": {
+      "item": "eln:medium_voltage_cable"
+    },
+    "R": {
+      "tag": "c:rubbers"
+    },
+    "U": {
+      "item": "eln:copper_plate"
+    }
   },
   "pattern": [
     "RUR",

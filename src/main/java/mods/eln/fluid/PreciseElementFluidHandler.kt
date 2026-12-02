@@ -1,5 +1,7 @@
 package mods.eln.fluid
 
+import mods.eln.compat.getDoubleOr
+
 import net.minecraft.nbt.CompoundTag
 
 class PreciseElementFluidHandler(tankSize: Int) : ElementFluidHandler(tankSize) {

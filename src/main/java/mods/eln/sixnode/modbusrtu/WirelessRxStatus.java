@@ -55,10 +55,10 @@ public class WirelessRxStatus implements INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        name = nbt.getStringOr(str + "name", "");
-        id = nbt.getIntOr(str + "id", 0);
-        connected = nbt.getBooleanOr(str + "connected", false);
-        uuid = nbt.getIntOr(str + "uuid", 0);
+        name = mods.eln.compat.Nbt.getStringOr(nbt, str + "name", "");
+        id = mods.eln.compat.Nbt.getIntOr(nbt, str + "id", 0);
+        connected = mods.eln.compat.Nbt.getBooleanOr(nbt, str + "connected", false);
+        uuid = mods.eln.compat.Nbt.getIntOr(nbt, str + "uuid", 0);
     }
 
     @Override

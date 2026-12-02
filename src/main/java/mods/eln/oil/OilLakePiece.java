@@ -33,9 +33,9 @@ public class OilLakePiece extends StructurePiece {
 
     public OilLakePiece(CompoundTag tag) {
         super(OilWorldgen.LAKE_PIECE.get(), tag);
-        this.shape = new LakeShape(tag.getLongOr("key", 0), tag.getIntOr("cx", 0), tag.getIntOr("cz", 0), tag.getIntOr("base_y", 0),
-            tag.getIntOr("rx", 32), tag.getIntOr("rz", 32), tag.getIntOr("seed", 0));
-        this.surface = tag.getIntOr("surface", 64);
+        this.shape = new LakeShape(mods.eln.compat.Nbt.getLongOr(tag, "key", 0), mods.eln.compat.Nbt.getIntOr(tag, "cx", 0), mods.eln.compat.Nbt.getIntOr(tag, "cz", 0), mods.eln.compat.Nbt.getIntOr(tag, "base_y", 0),
+            mods.eln.compat.Nbt.getIntOr(tag, "rx", 32), mods.eln.compat.Nbt.getIntOr(tag, "rz", 32), mods.eln.compat.Nbt.getIntOr(tag, "seed", 0));
+        this.surface = mods.eln.compat.Nbt.getIntOr(tag, "surface", 64);
     }
 
     @Override

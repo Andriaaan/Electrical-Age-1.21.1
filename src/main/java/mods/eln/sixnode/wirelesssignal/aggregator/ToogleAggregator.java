@@ -24,8 +24,8 @@ public class ToogleAggregator extends BiggerAggregator implements INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        state = nbt.getBooleanOr(str + "state", false);
-        oldValue = nbt.getDoubleOr(str + "oldValue", 0.0);
+        state = mods.eln.compat.Nbt.getBooleanOr(nbt, str + "state", false);
+        oldValue = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "oldValue", 0.0);
     }
 
     @Override

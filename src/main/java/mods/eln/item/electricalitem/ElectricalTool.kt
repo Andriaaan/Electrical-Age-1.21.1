@@ -1,5 +1,7 @@
 package mods.eln.item.electricalitem
 
+import mods.eln.compat.getDoubleOr
+
 
 import mods.eln.registry.ElnDeviceRegistry
 import mods.eln.Eln

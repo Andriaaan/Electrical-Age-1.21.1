@@ -152,8 +152,8 @@ public class ReplicatorEntity extends Monster {
     @Override
     public void readAdditionalSaveData(CompoundTag in) {
         super.readAdditionalSaveData(in);
-        hunger = in.getDoubleOr("ElnHunger", 0.0);
-        isSpawnedFromWeather = in.getBooleanOr("isSpawnedFromWeather", false);
+        hunger = mods.eln.compat.Nbt.getDoubleOr(in, "ElnHunger", 0.0);
+        isSpawnedFromWeather = mods.eln.compat.Nbt.getBooleanOr(in, "isSpawnedFromWeather", false);
         Utils.println("[Replicator] " + getX() + " " + getY() + " " + getZ() + " ");
     }
 }

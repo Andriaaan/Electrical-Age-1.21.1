@@ -185,9 +185,9 @@ public class TurretElement extends TransparentNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        chargePower = nbt.getDoubleOr("chargePower", 0.0);
-        filterIsSpare = nbt.getBooleanOr("filterIsSpare", false);
-        energyBuffer = nbt.getDoubleOr("energyBuffer", 0.0);
+        chargePower = mods.eln.compat.Nbt.getDoubleOr(nbt, "chargePower", 0.0);
+        filterIsSpare = mods.eln.compat.Nbt.getBooleanOr(nbt, "filterIsSpare", false);
+        energyBuffer = mods.eln.compat.Nbt.getDoubleOr(nbt, "energyBuffer", 0.0);
     }
 
     @Override

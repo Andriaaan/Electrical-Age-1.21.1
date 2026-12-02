@@ -48,7 +48,7 @@ public class ElectricalTimeoutProcess implements IProcess, INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        inputState = nbt.getBooleanOr(str + "SProcinputState", false);
+        inputState = mods.eln.compat.Nbt.getBooleanOr(nbt, str + "SProcinputState", false);
     }
 
     @Override

@@ -197,7 +197,7 @@ public class TreeResinCollectorElement extends SixNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        timeFromLastActivated = nbt.getDoubleOr("timeFromLastActivated", 0.0);
+        timeFromLastActivated = mods.eln.compat.Nbt.getDoubleOr(nbt, "timeFromLastActivated", 0.0);
     }
 
     @Override

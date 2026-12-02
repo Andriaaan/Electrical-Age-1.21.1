@@ -1,5 +1,8 @@
 package mods.eln.item.electricalitem
 
+import mods.eln.compat.getDoubleOr
+import mods.eln.compat.getIntOr
+
 import mods.eln.item.electricalinterface.IItemEnergyBattery
 import mods.eln.misc.Utils
 import mods.eln.wiki.Data

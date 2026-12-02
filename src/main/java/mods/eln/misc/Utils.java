@@ -111,10 +111,10 @@ public class Utils {
 
     /** An inventory as a list of {Slot: byte, item} under key str (1.12 layout: Slot + the stack's own tags). */
     public static void readFromNBT(net.minecraft.nbt.CompoundTag nbt, String str, net.minecraft.world.Container inventory) {
-        net.minecraft.nbt.ListTag list = nbt.getListOrEmpty(str);
+        net.minecraft.nbt.ListTag list = mods.eln.compat.Nbt.getListOrEmpty(nbt, str);
         for (int i = 0; i < list.size(); i++) {
             net.minecraft.nbt.CompoundTag t = list.getCompound(i);
-            int slot = t.getByteOr("Slot", (byte) 0) & 255;
+            int slot = mods.eln.compat.Nbt.getByteOr(t, "Slot", (byte) 0) & 255;
             if (slot < inventory.getContainerSize())
                 inventory.setItem(slot, loadItem(t.get("item")));
         }
@@ -143,7 +143,7 @@ public class Utils {
     /** The compound tags directly inside nbt (1.12 getTags). */
     public static java.util.List<net.minecraft.nbt.CompoundTag> getTags(net.minecraft.nbt.CompoundTag nbt) {
         java.util.List<net.minecraft.nbt.CompoundTag> out = new java.util.ArrayList<>();
-        for (String k : nbt.keySet()) {
+        for (String k : nbt.getAllKeys()) {
             net.minecraft.nbt.Tag t = nbt.get(k);
             if (t instanceof net.minecraft.nbt.CompoundTag) out.add((net.minecraft.nbt.CompoundTag) t);
         }

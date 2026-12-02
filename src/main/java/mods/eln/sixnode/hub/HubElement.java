@@ -52,7 +52,7 @@ public class HubElement extends SixNodeElement {
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
         for (int idx = 0; idx < 6; idx++) {
-            connectionGrid[idx] = nbt.getBooleanOr("connectionGrid" + idx, false);
+            connectionGrid[idx] = mods.eln.compat.Nbt.getBooleanOr(nbt, "connectionGrid" + idx, false);
         }
     }
 

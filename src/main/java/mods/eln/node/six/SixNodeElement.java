@@ -254,8 +254,8 @@ public abstract class SixNodeElement implements GhostObserver, IPlayer, INodeEle
 
     public void readFromNBT(CompoundTag nbt) {
         front = front.readFromNBT(nbt, "sixFront");
-        burnt = nbt.contains("burnt") ? FailureCause.fromOrdinal(nbt.getByteOr("burnt", (byte) 0) - 1) : null;
-        burntKind = burnt != null ? Failure.Kind.fromOrdinal(nbt.getByteOr("burntKind", (byte) 0)) : null;
+        burnt = nbt.contains("burnt") ? FailureCause.fromOrdinal(mods.eln.compat.Nbt.getByteOr(nbt, "burnt", (byte) 0) - 1) : null;
+        burntKind = burnt != null ? Failure.Kind.fromOrdinal(mods.eln.compat.Nbt.getByteOr(nbt, "burntKind", (byte) 0)) : null;
 
         Container inv = getInventory();
         if (inv != null) {

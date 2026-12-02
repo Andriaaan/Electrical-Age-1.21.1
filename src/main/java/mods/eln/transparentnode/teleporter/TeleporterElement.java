@@ -183,11 +183,11 @@ public class TeleporterElement extends TransparentNodeElement implements ITelepo
 
         super.readFromNBT(nbt);
 
-        name = nbt.getStringOr("name", "");
-        targetName = nbt.getStringOr("targetName", "");
-        powerCharge = nbt.getDoubleOr("powerCharge", 0.0);
+        name = mods.eln.compat.Nbt.getStringOr(nbt, "name", "");
+        targetName = mods.eln.compat.Nbt.getStringOr(nbt, "targetName", "");
+        powerCharge = mods.eln.compat.Nbt.getDoubleOr(nbt, "powerCharge", 0.0);
 
-        if (nbt.getBooleanOr("reset", false))
+        if (mods.eln.compat.Nbt.getBooleanOr(nbt, "reset", false))
             state = StateReset;
     }
 

@@ -351,11 +351,11 @@ public abstract class TransparentNodeElement implements GhostObserver, IPlayer, 
         INBTTReady.readAll(nbt, electricalLoadList, thermalLoadList, electricalComponentList,
             slowProcessList, electricalProcessList, thermalFastProcessList);
 
-        byte b = nbt.getByteOr("others", (byte) 0);
+        byte b = mods.eln.compat.Nbt.getByteOr(nbt, "others", (byte) 0);
         front = Direction.fromInt(b & 0x7);
         grounded = (b & 8) != 0;
-        burnt = nbt.contains("burnt") ? FailureCause.fromOrdinal(nbt.getByteOr("burnt", (byte) 0) - 1) : null;
-        burntKind = burnt != null ? Failure.Kind.fromOrdinal(nbt.getByteOr("burntKind", (byte) 0)) : null;
+        burnt = nbt.contains("burnt") ? FailureCause.fromOrdinal(mods.eln.compat.Nbt.getByteOr(nbt, "burnt", (byte) 0) - 1) : null;
+        burntKind = burnt != null ? Failure.Kind.fromOrdinal(mods.eln.compat.Nbt.getByteOr(nbt, "burntKind", (byte) 0)) : null;
     }
 
 

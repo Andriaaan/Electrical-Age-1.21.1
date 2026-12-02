@@ -1,5 +1,8 @@
 package mods.eln.transparentnode
 
+import mods.eln.compat.getDoubleOr
+import mods.eln.compat.getBooleanOr
+
 import mods.eln.sound.LoopedSound
 
 import mods.eln.gl.GL11

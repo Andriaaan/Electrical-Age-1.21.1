@@ -1,5 +1,7 @@
 package mods.eln.misc
 
+import mods.eln.compat.getIntOr
+
 import net.minecraft.nbt.CompoundTag
 import java.io.DataInputStream
 import java.io.DataOutputStream

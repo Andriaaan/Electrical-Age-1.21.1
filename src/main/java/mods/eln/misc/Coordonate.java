@@ -105,10 +105,10 @@ public class Coordonate implements INBTTReady {
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        x = nbt.getIntOr(str + "x", 0);
-        y = nbt.getIntOr(str + "y", 0);
-        z = nbt.getIntOr(str + "z", 0);
-        dimention = nbt.getIntOr(str + "d", 0);
+        x = mods.eln.compat.Nbt.getIntOr(nbt, str + "x", 0);
+        y = mods.eln.compat.Nbt.getIntOr(nbt, str + "y", 0);
+        z = mods.eln.compat.Nbt.getIntOr(nbt, str + "z", 0);
+        dimention = mods.eln.compat.Nbt.getIntOr(nbt, str + "d", 0);
     }
 
     @Override

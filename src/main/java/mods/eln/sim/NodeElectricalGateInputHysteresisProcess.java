@@ -36,7 +36,7 @@ public abstract class NodeElectricalGateInputHysteresisProcess implements IProce
 
     @Override
     public void readFromNBT(CompoundTag nbt, String str) {
-        state = nbt.getBooleanOr(str + name + "state", false);
+        state = mods.eln.compat.Nbt.getBooleanOr(nbt, str + name + "state", false);
     }
 
     @Override

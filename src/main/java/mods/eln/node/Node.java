@@ -35,7 +35,7 @@ public abstract class Node extends NodeBase {
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
 
-        lastLight = nbt.getByteOr("lastLight", (byte) 0);
+        lastLight = mods.eln.compat.Nbt.getByteOr(nbt, "lastLight", (byte) 0);
         if (lastLight > 0 && coordonate.world() != null) NodeBlock.setLight(coordonate.world(), coordonate.pos(), lastLight);
     }
 

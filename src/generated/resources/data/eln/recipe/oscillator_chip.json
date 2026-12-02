@@ -1,10 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "C": "#c:circuits/advanced",
-    "c": "eln:copper_cable",
-    "d": "eln:dielectric",
-    "p": "eln:copper_plate"
+    "C": {
+      "tag": "c:circuits/advanced"
+    },
+    "c": {
+      "item": "eln:copper_cable"
+    },
+    "d": {
+      "item": "eln:dielectric"
+    },
+    "p": {
+      "item": "eln:copper_plate"
+    }
   },
   "pattern": [
     "pdp",

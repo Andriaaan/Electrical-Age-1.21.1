@@ -1,7 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "p": "eln:iron_plate"
+    "p": {
+      "item": "eln:iron_plate"
+    }
   },
   "pattern": [
     "ppp",

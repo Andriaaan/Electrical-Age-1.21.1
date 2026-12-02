@@ -298,7 +298,7 @@ public class TransformerElement extends TransparentNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        isIsolator = nbt.getBooleanOr("isIsolated", false);
+        isIsolator = mods.eln.compat.Nbt.getBooleanOr(nbt, "isIsolated", false);
     }
 
     @Override

@@ -173,7 +173,7 @@ public class GridLink implements INBTTReady {
         b.readFromNBT(nbt, str + "b");
         as = Direction.readFromNBT(nbt, str + "as");
         bs = Direction.readFromNBT(nbt, str + "bs");
-        rs = nbt.getDoubleOr(str + "rs", 0.0);
+        rs = mods.eln.compat.Nbt.getDoubleOr(nbt, str + "rs", 0.0);
         // 1.12 kept the cable stack in this compound's root keys; 26.x: under str + "cable"
         net.minecraft.nbt.Tag t = nbt.get(str + "cable");
         cable = t == null ? ItemStack.EMPTY : Utils.loadItem(t);

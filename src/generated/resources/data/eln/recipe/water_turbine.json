@@ -1,9 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "B": "eln:machine_block",
-    "I": "#c:plates/iron",
-    "M": "eln:electrical_motor"
+    "B": {
+      "item": "eln:machine_block"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "eln:electrical_motor"
+    }
   },
   "pattern": [
     "  I",

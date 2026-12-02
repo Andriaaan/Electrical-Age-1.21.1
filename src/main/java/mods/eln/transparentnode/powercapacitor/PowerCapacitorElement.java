@@ -159,7 +159,7 @@ public class PowerCapacitorElement extends TransparentNodeElement {
     @Override
     public void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        punkProcess.eLeft = nbt.getDoubleOr("punkELeft", 0.0);
+        punkProcess.eLeft = mods.eln.compat.Nbt.getDoubleOr(nbt, "punkELeft", 0.0);
         if (Double.isNaN(punkProcess.eLeft)) punkProcess.eLeft = 0;
         fromNbt = true;
     }

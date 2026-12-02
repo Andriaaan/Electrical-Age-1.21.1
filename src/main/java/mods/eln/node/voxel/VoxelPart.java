@@ -31,7 +31,7 @@ public abstract class VoxelPart {
 
     /** Read a part saved by write (server), in the block at blockY; null for an unknown kind. */
     static VoxelPart read(CompoundTag t, int blockY) {
-        return switch (t.getStringOr("kind", "")) {
+        return switch (mods.eln.compat.Nbt.getStringOr(t, "kind", "")) {
             case PipePart.KIND -> PipePart.read(t, blockY);
             case ValvePart.KIND -> ValvePart.read(t);
             case AdapterPart.KIND -> AdapterPart.read(t);

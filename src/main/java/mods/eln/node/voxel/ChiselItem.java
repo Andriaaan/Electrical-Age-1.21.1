@@ -37,12 +37,12 @@ public class ChiselItem extends Item implements PipeTool {
     }
 
     public static int size(ItemStack s) {
-        int v = s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getIntOr(SIZE_KEY, 1);
+        int v = mods.eln.compat.Nbt.getIntOr(s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag(), SIZE_KEY, 1);
         return ChiselBrush.validSize(v) ? v : 1;
     }
 
     public static ChiselBrush.Shape shape(ItemStack s) {
-        var sh = ChiselBrush.Shape.byId(s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getIntOr(SHAPE_KEY, 0));
+        var sh = ChiselBrush.Shape.byId(mods.eln.compat.Nbt.getIntOr(s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag(), SHAPE_KEY, 0));
         return sh == null ? ChiselBrush.Shape.CUBE : sh;
     }
 

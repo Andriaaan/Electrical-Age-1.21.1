@@ -1,5 +1,8 @@
 package mods.eln.sixnode
 
+import mods.eln.compat.getDoubleOr
+import mods.eln.compat.getBooleanOr
+
 import mods.eln.gl.GL11
 
 

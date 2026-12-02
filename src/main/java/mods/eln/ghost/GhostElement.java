@@ -46,7 +46,7 @@ public class GhostElement implements INBTTReady {
     public void readFromNBT(CompoundTag nbt, String str) {
         elementCoordonate = new Coordonate(nbt, str + "elemCoord");
         observatorCoordonate = new Coordonate(nbt, str + "obserCoord");
-        UUID = nbt.getIntOr(str + "UUID", 0);
+        UUID = mods.eln.compat.Nbt.getIntOr(nbt, str + "UUID", 0);
     }
 
     @Override
