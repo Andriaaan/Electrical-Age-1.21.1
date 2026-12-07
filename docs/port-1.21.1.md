@@ -43,6 +43,8 @@ Only JDK 21 is needed. Kotlin and commons-math are bundled in the jar (jarJar); 
   contents drop (not in creative) and every ghost block goes. A device destroying itself otherwise (no support left,
   an explosion) also removes its ghost blocks. `ghost/GhostBlock.java`, `TransparentNodeElement.ghostBrokenByPlayer`,
   `TransparentNode.physicalSelfDestruction`; smoke tests `multiblock*`, `ghostBroken*`.
+- A device broken by a player in creative dropped itself (the breaking player was never passed on). It no longer
+  does, whichever block of it is broken; its contents still drop, as a vanilla chest's. `TransparentNodeBlock`.
 
 ## Not ported yet
 

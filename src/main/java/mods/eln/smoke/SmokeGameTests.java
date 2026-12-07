@@ -158,4 +158,21 @@ public final class SmokeGameTests {
         h.assertTrue(droppedPanels(h, node) == 0, "nothing dropped in creative: " + droppedPanels(h, node));
         h.succeed();
     }
+
+    /** In creative, breaking the main block removes the device without dropping it, as a ghost block. */
+    @GameTest(template = "floor_3x4x3")
+    public static void multiblockBrokenInCreative(GameTestHelper h) {
+        var node = placeSolar(h);
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
+        player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        try {
+            player.gameMode.destroyBlock(node);
+        } finally {
+            player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        }
+        h.assertTrue(ghosts(h, node) == 0, ghosts(h, node) + " ghost blocks left");
+        h.assertTrue(nodeGone(h, node), "node removed");
+        h.assertTrue(droppedPanels(h, node) == 0, "nothing dropped in creative: " + droppedPanels(h, node));
+        h.succeed();
+    }
 }
