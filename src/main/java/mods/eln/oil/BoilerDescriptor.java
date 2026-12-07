@@ -41,7 +41,7 @@ public class BoilerDescriptor extends TransparentNodeDescriptor {
     @SuppressWarnings({"unchecked", "rawtypes"})
     public void addInformation(ItemStack stack, net.minecraft.world.entity.player.Player player, List list, boolean adv) {
         super.addInformation(stack, player, list, adv);
-        list.add("Water in by pipe, heat in from a heater or furnace on a side, steam out by pipe");
-        list.add("1 bucket of water + 175 kJ: 67.5 buckets of steam");
+        list.add(mods.eln.i18n.I18N.tr("Water in by pipe, heat in from a heater or furnace on a side, steam out by pipe"));
+        list.add(mods.eln.i18n.I18N.tr("1 bucket of water + 175 kJ: 67.5 buckets of steam"));
     }
 }

@@ -64,8 +64,8 @@ public class SteamGeneratorDescriptor extends TransparentNodeDescriptor {
     @SuppressWarnings({"unchecked", "rawtypes"})
     public void addInformation(ItemStack stack, net.minecraft.world.entity.player.Player player, List list, boolean adv) {
         super.addInformation(stack, player, list, adv);
-        list.add(String.format("Steam in (any side), %.0f V out (front and back)", nominalU));
-        list.add(String.format("Up to %.0f W from %.0f mB/s of steam", nominalP, nominalSteam()));
-        list.add("Might want a boiler with that.");   // (Baughn: the heat turbine gave way to steam, with no hint)
+        list.add(mods.eln.i18n.I18N.tr("Steam in (any side), %1$ V out (front and back)", String.format("%.0f", nominalU)));
+        list.add(mods.eln.i18n.I18N.tr("Up to %1$ W from %2$ mB/s of steam", String.format("%.0f", nominalP), String.format("%.0f", nominalSteam())));
+        list.add(mods.eln.i18n.I18N.tr("Might want a boiler with that."));   // (Baughn: the heat turbine gave way to steam, with no hint)
     }
 }

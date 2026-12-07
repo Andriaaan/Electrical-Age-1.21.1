@@ -61,9 +61,9 @@ public class OilPumpDescriptor extends TransparentNodeDescriptor {
     @SuppressWarnings({"unchecked", "rawtypes"})
     public void addInformation(ItemStack stack, net.minecraft.world.entity.player.Player player, List list, boolean adv) {
         super.addInformation(stack, player, list, adv);
-        list.add(String.format("%.0f V, %.0f W: about %.0f buckets of crude an hour", nominalU, nominalP,
-            nominalP / energyPerMb(false, 40) * 3.6));
-        list.add("Place on well casing that reaches an oil lake or water");
-        list.add("Water leaves by pipe (sides or top); crude by bucket");
+        list.add(mods.eln.i18n.I18N.tr("%1$ V, %2$ W: about %3$ buckets of crude an hour", String.format("%.0f", nominalU),
+            String.format("%.0f", nominalP), String.format("%.0f", nominalP / energyPerMb(false, 40) * 3.6)));
+        list.add(mods.eln.i18n.I18N.tr("Place on well casing that reaches an oil lake or water"));
+        list.add(mods.eln.i18n.I18N.tr("Water leaves by pipe (sides or top); crude by fuel pipe or bucket"));
     }
 }

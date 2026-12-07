@@ -42,11 +42,11 @@ public class ColumnDescriptor extends TransparentNodeDescriptor {
     public void addInformation(ItemStack stack, net.minecraft.world.entity.player.Player player, List list, boolean adv) {
         super.addInformation(stack, player, list, adv);
         if (base) {
-            list.add("Crude in, heat in on a side; distils above 350 °C");
-            list.add("Stack 1-4 column segments on top for the cuts; residue stays here");
+            list.add(mods.eln.i18n.I18N.tr("Crude in, heat in on a side; distils above 350 °C"));
+            list.add(mods.eln.i18n.I18N.tr("Stack 1-4 column segments on top for the cuts; residue stays here"));
         } else {
-            list.add("Stack on a fractionating column base. 4 segments, top to bottom:");
-            list.add("natural gas, gasoline, diesel, heavy oil (fewer: the lighter cuts fold down)");
+            list.add(mods.eln.i18n.I18N.tr("Stack on a fractionating column base. 4 segments, top to bottom:"));
+            list.add(mods.eln.i18n.I18N.tr("natural gas, gasoline, diesel, heavy oil (fewer: the lighter cuts fold down)"));
         }
     }
 }

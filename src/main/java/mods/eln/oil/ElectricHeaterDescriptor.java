@@ -41,6 +41,6 @@ public class ElectricHeaterDescriptor extends TransparentNodeDescriptor {
     @SuppressWarnings({"unchecked", "rawtypes"})
     public void addInformation(ItemStack stack, net.minecraft.world.entity.player.Player player, List list, boolean adv) {
         super.addInformation(stack, player, list, adv);
-        list.add(String.format("%.0f V, %.0f W of heat out of its back (thermal)", nominalU, nominalP));
+        list.add(mods.eln.i18n.I18N.tr("%1$ V, %2$ W of heat out of its back (thermal)", String.format("%.0f", nominalU), String.format("%.0f", nominalP)));
     }
 }

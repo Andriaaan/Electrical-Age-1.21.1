@@ -1,5 +1,7 @@
 package mods.eln.mechanical
 
+import mods.eln.i18n.I18N.tr
+
 import mods.eln.Eln
 import mods.eln.fluid.FuelRegistry
 import mods.eln.fluid.PreciseElementFluidHandler
@@ -56,18 +58,18 @@ abstract class TurbineDescriptor(baseName: String, obj: Obj3D) :
     )
 
     override fun addInformation(stack: ItemStack, player: Player?, list: MutableList<String>, par4: Boolean) {
-        list.add("Converts ${fluidDescription} into mechanical energy.")
-        list.add("Nominal usage ->")
-        list.add("  ${fluidDescription.capitalize()} input: ${fluidConsumption} mB/s")
+        list.add(tr("Converts %1$ into mechanical energy.", tr(fluidDescription)))
+        list.add(tr("Nominal usage ->"))
+        list.add("  " + tr("Fluid input: %1$ mB/s", fluidConsumption))
         if (power.isEmpty()) {
-            list.add("  No valid fluids for this turbine!")
+            list.add("  " + tr("No valid fluids for this turbine!"))
         } else if (power.size == 1) {
-            list.add(Utils.plotPower("  Power out: ", power[0]))
+            list.add(Utils.plotPower("  " + tr("Power out:") + " ", power[0]))
         } else {
-            list.add("  Power out: ${Utils.plotPower(minFluidPower)}- ${Utils.plotPower(maxFluidPower)}")
+            list.add("  " + tr("Power out:") + " ${Utils.plotPower(minFluidPower)}- ${Utils.plotPower(maxFluidPower)}")
         }
-        list.add(Utils.plotRads("  Optimal rads: ", optimalRads))
-        list.add(Utils.plotRads("Max rads:  ", absoluteMaximumShaftSpeed))
+        list.add(Utils.plotRads("  " + tr("Optimal rads:") + " ", optimalRads))
+        list.add(Utils.plotRads(tr("Max rads:") + "  ", absoluteMaximumShaftSpeed))
     }
 }
 
@@ -75,7 +77,7 @@ class SteamTurbineDescriptor(baseName: String, obj: Obj3D) :
     TurbineDescriptor(baseName, obj) {
     override fun addInformation(stack: ItemStack, player: Player?, list: MutableList<String>, par4: Boolean) {
         super.addInformation(stack, player, list, par4)
-        list.add("Might want a boiler with that.")   // (Baughn)
+        list.add(tr("Might want a boiler with that."))   // (Baughn)
     }
 
     // Steam turbines are for baseload.
