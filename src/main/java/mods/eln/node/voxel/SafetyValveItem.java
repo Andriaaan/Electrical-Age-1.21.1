@@ -23,7 +23,7 @@ public class SafetyValveItem extends Item implements PipeTool {
             err = n.addSafetyValveNear(hit.x - pos.getX(), hit.y - pos.getY(), hit.z - pos.getZ());
         else err = "fit it on a pipe";
         if (err != null) {
-            if (player != null) player.displayClientMessage(Component.literal("Can't fit a safety valve: " + err), true);
+            if (player != null) player.displayClientMessage(mods.eln.i18n.I18N.msg("Can't fit a safety valve: %s", mods.eln.i18n.I18N.reason(err)), true);
             return InteractionResult.FAIL;
         }
         if (player == null || !player.isCreative()) ctx.getItemInHand().shrink(1);

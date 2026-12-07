@@ -22,7 +22,7 @@ public class I18N {
         return name == null ? null : name.replaceAll("\\s+", "_").replace("/", "_");
     }
 
-    static String encodeLangKey(final String key) {
+    public static String encodeLangKey(final String key) {
         return encodeLangKey(key, true);
     }
 
@@ -57,6 +57,32 @@ public class I18N {
      * @return Translated text or original text (Argument placeholders are replaced by the actual arguments
      * anyway) if no translation is present.
      */
+    /**
+     * A message for a player, translated on the player's client (a server only knows en_us): lang key = the English
+     * text encoded as tr's, the English text as the fallback. Arguments go in %s (or %1$s); strings among them are
+     * shown as given, Components translated too (see {@link #reason}).
+     */
+    public static net.minecraft.network.chat.Component msg(String text, Object... args) {
+        return net.minecraft.network.chat.Component.translatableWithFallback(encodeLangKey(text), text, args);
+    }
+
+    /** A reason or other fixed English phrase made on the server, translated on the client if the lang file has it. */
+    public static net.minecraft.network.chat.Component reason(String text) {
+        return net.minecraft.network.chat.Component.translatableWithFallback(encodeLangKey(text), text);
+    }
+
+    /** An SI prefix (µ, m, k or none) and unit as the language writes them: lang key eln.unit.&lt;prefix&gt;&lt;unit&gt;. */
+    public static String unit(String prefix, String unit) {
+        Language lang = Language.getInstance();
+        String key = "eln.unit." + prefix + unit;
+        return lang.has(key) ? lang.getOrDefault(key) : prefix + unit;
+    }
+
+    /** A length or amount for a message, one decimal (as the messages print them). */
+    public static String one(double v) {
+        return String.format(java.util.Locale.ROOT, "%.1f", v);
+    }
+
     public static String tr(final String text, Object... objects) {
         // Try to find the translation for the string using forge API.
         String langKey = encodeLangKey(text);

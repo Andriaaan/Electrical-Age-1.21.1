@@ -42,7 +42,9 @@ public class ElnItem extends Item implements IDescriptorItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.literal(descriptor.getName(stack));
+        // the lang file's name (item.eln.<id>), unless the descriptor names this stack itself
+        String n = descriptor.getName(stack);
+        return n.equals(descriptor.name) ? Component.translatableWithFallback(getDescriptionId(stack), n) : Component.literal(n);
     }
 
     @Override

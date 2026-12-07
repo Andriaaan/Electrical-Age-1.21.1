@@ -700,7 +700,7 @@ public final class CableCases {
             var live = mods.eln.node.voxel.KitPreview.answer(mods.eln.node.voxel.RouteView.live(level), LV, a, null, List.of(), b, null, Integer.MAX_VALUE);
             var snap = mods.eln.node.voxel.KitPreview.answer(mods.eln.node.voxel.RouteView.snapshot(level, lo.getX() - 8, lo.getY() - 8, lo.getZ() - 8,
                 lo.getX() + 18, lo.getY() + 12, lo.getZ() + 12), LV, a, null, List.of(), b, null, Integer.MAX_VALUE);
-            result = live.message() + " / " + snap.message();
+            result = live.message().getString() + " / " + snap.message().getString();
             same = live.ok() && snap.ok() && live.boxes().size() == snap.boxes().size();
             for (int i = 0; same && i < live.boxes().size(); i++) same = java.util.Arrays.equals(live.boxes().get(i), snap.boxes().get(i));
         }

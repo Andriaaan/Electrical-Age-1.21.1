@@ -68,7 +68,7 @@ public final class KitPreview {
         boolean device = at != null && CablePlacer.isDevice(level, bh.getBlockPos(), bh.getLocation());
         if (at == null) {
             send(p, false, boxes);
-            p.displayClientMessage(net.minecraft.network.chat.Component.literal(CablePlacer.noEnd(level, bh.getBlockPos())), true);
+            p.displayClientMessage(mods.eln.i18n.I18N.reason(CablePlacer.noEnd(level, bh.getBlockPos())), true);
             return;
         }
         if (plan == null || plan.tier != kit.tier) {   // (where it would start: at once)
@@ -99,13 +99,13 @@ public final class KitPreview {
                 }
                 send(now, a.ok, bs, device && a.ok);
                 // (always a line: a "can't reach" left over from a moment ago read as if the route drawn now were wrong)
-                now.displayClientMessage(net.minecraft.network.chat.Component.literal(a.message), true);
+                now.displayClientMessage(a.message, true);
             });
         });
     }
 
     /** What the preview shows for a route: ok or not, its boxes (or a marker at the end), and the action-bar line. */
-    public record Answer(boolean ok, List<int[]> boxes, String message) {}
+    public record Answer(boolean ok, List<int[]> boxes, net.minecraft.network.chat.Component message) {}
 
     /** The route to {@code at}, over a view of the world (the preview thread). */
     public static Answer answer(RouteView view, int tier, CableRouter.End start, long[] startJoin, List<CableRouter.End> wps, CableRouter.End at,
@@ -118,7 +118,7 @@ public final class KitPreview {
         List<int[]> boxes = new ArrayList<>();
         if (r.error != null) {
             boxes.add(marker(at));
-            return new Answer(false, boxes, "Can't reach there: " + r.error);
+            return new Answer(false, boxes, mods.eln.i18n.I18N.msg("Can't reach there: %s", mods.eln.i18n.I18N.reason(r.error)));
         }
         for (CableRouter.Piece pc : CableRouter.pieces(r.steps, t.width(), t.height())) {
             CablePart part = pc.face() < 0 ? CablePart.knuckle(tier, pc.points()[0], pc.points()[1], pc.points()[2]) : new CablePart(tier, pc.face(), pc.points());
@@ -128,8 +128,8 @@ public final class KitPreview {
         }
         int len = r.length();
         if (have < len)
-            return new Answer(false, boxes, String.format("Too long: %.1f blocks of cable, the kit holds %.1f", len / 16.0, have / 16.0));
-        return new Answer(true, boxes, String.format("Route: %.1f blocks of cable", len / 16.0));
+            return new Answer(false, boxes, mods.eln.i18n.I18N.msg("Too long: %s blocks of cable, the kit holds %s", mods.eln.i18n.I18N.one(len / 16.0), mods.eln.i18n.I18N.one(have / 16.0)));
+        return new Answer(true, boxes, mods.eln.i18n.I18N.msg("Route: %s blocks of cable", mods.eln.i18n.I18N.one(len / 16.0)));
     }
 
     /** The preview thread's time for one route (more than the click's: it doesn't hold up the server). */

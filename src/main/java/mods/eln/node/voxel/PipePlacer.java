@@ -148,7 +148,7 @@ public final class PipePlacer {
         long now = level.getGameTime();
         if (plan != null && (plan.dim != level.dimension() || plan.tier != tier || now - plan.touched > PLAN_TIMEOUT)) {
             PLANS.remove(player.getUUID());
-            if (plan.tier != tier) player.displayClientMessage(Component.literal("Pipe route cancelled (another kind of pipe in hand)"), true);
+            if (plan.tier != tier) player.displayClientMessage(mods.eln.i18n.I18N.msg("Pipe route cancelled (another kind of pipe in hand)"), true);
             plan = null;
         }
         if (plan != null) plan.touched = now;
@@ -157,10 +157,10 @@ public final class PipePlacer {
             if (plan == null) return false;
             if (plan.waypoints.isEmpty()) {
                 PLANS.remove(player.getUUID());
-                player.displayClientMessage(Component.literal("Pipe route cancelled"), true);
+                player.displayClientMessage(mods.eln.i18n.I18N.msg("Pipe route cancelled"), true);
             } else {
                 plan.waypoints.remove(plan.waypoints.size() - 1);
-                player.displayClientMessage(Component.literal("Waypoint taken back (" + plan.waypoints.size() + " left)"), true);
+                player.displayClientMessage(mods.eln.i18n.I18N.msg("Waypoint taken back (%s left)", plan.waypoints.size()), true);
                 preview(player, level, plan, null);
             }
             return true;
@@ -170,7 +170,7 @@ public final class PipePlacer {
             Plan p = new Plan(tier, port, level.dimension());
             p.touched = now;
             PLANS.put(player.getUUID(), p);
-            player.displayClientMessage(Component.literal("Pipe route started: click blocks for waypoints, a port to finish, sneak-click to undo"), true);
+            player.displayClientMessage(mods.eln.i18n.I18N.msg("Pipe route started: click blocks for waypoints, a port to finish, sneak-click to undo"), true);
             return true;
         }
         long[] join = port == null ? joinPoint(level, pos, hit) : null;
@@ -180,9 +180,9 @@ public final class PipePlacer {
             PipeRouter.Result r = route(level, plan, null);
             if (r.error != null) {
                 plan.waypoints.remove(plan.waypoints.size() - 1);
-                player.displayClientMessage(Component.literal("Can't reach that waypoint: " + r.error), true);
+                player.displayClientMessage(mods.eln.i18n.I18N.msg("Can't reach that waypoint: %s", mods.eln.i18n.I18N.reason(r.error)), true);
             } else {
-                player.displayClientMessage(Component.literal(String.format("Waypoint %d: %.1f blocks so far", plan.waypoints.size(), r.length() / 16.0)), true);
+                player.displayClientMessage(mods.eln.i18n.I18N.msg("Waypoint %s: %s blocks so far", plan.waypoints.size(), mods.eln.i18n.I18N.one(r.length() / 16.0)), true);
                 show(player, level, r.points);
             }
             return true;
@@ -192,19 +192,19 @@ public final class PipePlacer {
         PipeRouter.Result r = join == null ? route(level, plan, end) : PipeRouter.route(spaceAround(space(level), join, 6),
             PipePart.BORE[plan.tier], plan.start, plan.waypoints, end);
         if (r.error != null) {
-            player.displayClientMessage(Component.literal("No route: " + r.error), true);
+            player.displayClientMessage(mods.eln.i18n.I18N.msg("No route: %s", mods.eln.i18n.I18N.reason(r.error)), true);
             return true;
         }
         int len = r.length();
         boolean creative = player.isCreative();
         if (!creative && PipeKitItem.length(kit) < len) {
-            player.displayClientMessage(Component.literal(String.format("This route takes %.1f blocks of pipe; the kit holds %.1f", len / 16.0, PipeKitItem.length(kit) / 16.0)), true);
+            player.displayClientMessage(mods.eln.i18n.I18N.msg("This route takes %s blocks of pipe; the kit holds %s", mods.eln.i18n.I18N.one(len / 16.0), mods.eln.i18n.I18N.one(PipeKitItem.length(kit) / 16.0)), true);
             show(player, level, r.points);
             return true;
         }
         String err = join == null ? lay(level, plan.tier, r.points, player) : layJoined(level, plan.tier, r.points, join, player);
         if (err != null) {
-            player.displayClientMessage(Component.literal("Can't lay it: " + err), true);
+            player.displayClientMessage(mods.eln.i18n.I18N.msg("Can't lay it: %s", mods.eln.i18n.I18N.reason(err)), true);
             return true;
         }
         PLANS.remove(player.getUUID());
@@ -213,7 +213,7 @@ public final class PipePlacer {
             if (left <= 0) kit.shrink(1);
             else kit.setDamageValue(PipeKitItem.MAX - left);
         }
-        player.displayClientMessage(Component.literal(String.format("Laid %.1f blocks of pipe", len / 16.0)), true);
+        player.displayClientMessage(mods.eln.i18n.I18N.msg("Laid %s blocks of pipe", mods.eln.i18n.I18N.one(len / 16.0)), true);
         return true;
     }
 

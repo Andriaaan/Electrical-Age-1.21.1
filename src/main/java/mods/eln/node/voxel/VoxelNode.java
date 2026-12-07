@@ -406,13 +406,13 @@ public class VoxelNode extends mods.eln.node.six.SixNode implements FluidDevice 
                 double next = SafetyValvePart.PRESETS[0] * 1e5;
                 for (double b : SafetyValvePart.PRESETS) if (b * 1e5 > sv.setPa + 1) { next = b * 1e5; break; }
                 sv.setPa = next;
-                player.displayClientMessage(net.minecraft.network.chat.Component.literal(String.format("Safety valve set to %.0f bar", next / 1e5)), true);
+                player.displayClientMessage(mods.eln.i18n.I18N.msg("Safety valve set to %s bar", String.format(java.util.Locale.ROOT, "%.0f", next / 1e5)), true);
                 setNeedPublish(true);
                 return true;
             }
             if (i >= 0 && parts.get(i) instanceof ValvePart v) {
                 v.open = !v.open;
-                player.displayClientMessage(net.minecraft.network.chat.Component.literal(v.open ? "Valve open" : "Valve shut"), true);
+                player.displayClientMessage(v.open ? mods.eln.i18n.I18N.msg("Valve open") : mods.eln.i18n.I18N.msg("Valve shut"), true);
                 changed();
                 return true;
             }

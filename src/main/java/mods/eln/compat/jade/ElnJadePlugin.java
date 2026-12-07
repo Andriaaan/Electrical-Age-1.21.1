@@ -71,7 +71,7 @@ public class ElnJadePlugin implements IWailaPlugin {
             && be instanceof mods.eln.node.six.SixNodeEntity se) {
             var side = mods.eln.node.six.SixNodeBlock.sideAt(se, acc.getPosition(), acc.getHitResult());
             var el = side == null ? null : s.sideElementList[side.getInt()];
-            return el == null ? null : el.sixNodeElementDescriptor.name;
+            return el == null ? null : nameKey(el.sixNodeElementDescriptor.parentItem, el.sixNodeElementDescriptor.name);
         }
         if (!(be.getNode() instanceof mods.eln.node.voxel.VoxelNode v)) return null;
         var h = acc.getHitResult().getLocation();
@@ -80,12 +80,31 @@ public class ElnJadePlugin implements IWailaPlugin {
         int pi = v.partAt(x, y, z);
         int el = v.elementAt(x, y, z, 0);
         if (el < 0 && pi < 0) el = v.elementAt(x, y, z, 2);
-        if (el >= 0 && v.sideElementList[el] != null) return v.sideElementList[el].sixNodeElementDescriptor.name;
+        if (el >= 0 && v.sideElementList[el] != null)
+            return nameKey(v.sideElementList[el].sixNodeElementDescriptor.parentItem, v.sideElementList[el].sixNodeElementDescriptor.name);
         if (pi < 0) return null;
         var part = v.parts.get(pi);
-        if (part instanceof mods.eln.node.voxel.CablePart c) return mods.eln.node.voxel.CablePart.TIERS[c.tier].name();
-        if (part instanceof mods.eln.node.voxel.PipePart pp) return (pp.tier == 0 ? "Iron" : "Alloy") + " Pipe";
+        if (part instanceof mods.eln.node.voxel.CablePart c) return phraseKey(mods.eln.node.voxel.CablePart.TIERS[c.tier].name());
+        if (part instanceof mods.eln.node.voxel.PipePart pp) return phraseKey(pp.tier == 0 ? "Iron Pipe" : "Alloy Pipe");
         return null;
+    }
+
+    /** "lang key|English name": the client shows the name in its own language (a server only knows English). */
+    static String nameKey(net.minecraft.world.item.Item item, String english) {
+        return (item == null ? "" : item.getDescriptionId()) + "|" + english;
+    }
+
+    /** "lang key|English" for a fixed English phrase (lang key as I18N.tr's). */
+    static String phraseKey(String english) {
+        return mods.eln.i18n.I18N.encodeLangKey(english) + "|" + english;
+    }
+
+    /** The header from the server's title: a "key|English" name translated here, else the text as it is. */
+    static Component titleComponent(String title) {
+        int bar = title.indexOf('|');
+        if (bar < 0) return Component.literal(title);
+        String key = title.substring(0, bar), english = title.substring(bar + 1);
+        return key.isEmpty() ? Component.literal(english) : Component.translatableWithFallback(key, english);
     }
 
     enum Server implements IServerDataProvider<BlockAccessor> {
@@ -120,7 +139,7 @@ public class ElnJadePlugin implements IWailaPlugin {
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor acc, IPluginConfig config) {
             String title = mods.eln.compat.Nbt.getStringOr(acc.getServerData(), "elnTitle", "");
-            if (!title.isEmpty()) tooltip.replace(snownee.jade.api.JadeIds.CORE_OBJECT_NAME, Component.literal(title));
+            if (!title.isEmpty()) tooltip.replace(snownee.jade.api.JadeIds.CORE_OBJECT_NAME, titleComponent(title));
             var list = mods.eln.compat.Nbt.getListOrEmpty(acc.getServerData(), "elnProbe");
             boolean details = mods.eln.Eln.wailaEasyMode || acc.showDetails() || acc.getPlayer() != null && acc.getPlayer().isShiftKeyDown();
             int n = details ? list.size() : Math.min(HEADLINE, list.size());

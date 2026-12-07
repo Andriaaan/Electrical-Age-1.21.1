@@ -235,8 +235,17 @@ public class Utils {
         }
     }
 
+    /** The value with its SI prefix and unit, both in the player's language (I18N.unit; trailing spaces kept). */
     public static String plotValue(double value, String unit) {
-        return plotValue(value) + unit;
+        String v = plotValue(value);
+        String prefix = "";
+        if (!v.isEmpty() && "µmk".indexOf(v.charAt(v.length() - 1)) >= 0) {
+            prefix = v.substring(v.length() - 1);
+            v = v.substring(0, v.length() - 1);
+        }
+        int end = unit.length();   // (the unit, then spaces or a "/" for a second value)
+        while (end > 0 && (unit.charAt(end - 1) == ' ' || unit.charAt(end - 1) == '/')) end--;
+        return v + mods.eln.i18n.I18N.unit(prefix, unit.substring(0, end)) + unit.substring(end);
     }
 
     public static String plotVolt(double value) {

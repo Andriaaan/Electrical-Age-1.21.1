@@ -50,6 +50,20 @@ config library).
   (`CableKitRecipes.examples`, `PipeKitRecipes.examples`).
 - `./gradlew runVisualCheck` also screenshots Jade on two devices and JEI on the macerator and a cable kit.
 
+## Translations
+
+EA's texts come from the vanilla lang keys (`item.eln.*`, `block.eln.*`... in en_us.json, from datagen) and from
+`I18N.tr("English text")`, whose lang key is the English text encoded. Messages the server sends to a player use
+`I18N.msg` / `I18N.reason` (translated on the player's client; a server only knows English), units of measure
+`I18N.unit` (lang keys `eln.unit.<prefix><unit>`, from `Utils.plotValue`). Shared items and device screens take
+their names from the lang file.
+
+A language is a table English -> translation, `tools/lang/<lang>.json` (Ukrainian: `uk_ua.json`), turned into
+`src/main/resources/assets/eln/lang/<lang>.json` by `python3 tools/lang/gen_lang.py <lang>`, which also lists the texts
+the table lacks (after adding or changing texts in the code, add them to the table and rerun it). Limits: lines a
+dedicated server builds with `tr` (Jade's probe lines, some status texts) are in English there; in single player they
+follow the client's language.
+
 ## Fixed in the 1.21.1 port
 
 - Breaking one of a multiblock's ghost blocks left its other ghost blocks in the world, and the device vanished without

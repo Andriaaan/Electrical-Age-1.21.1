@@ -94,6 +94,8 @@ final class VisualCheck {
                         shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-jei-cable-kit", -1, true,
                             () -> mods.eln.compat.jei.ElnJeiPlugin.showRecipesFor(kit)));
                     }
+                    // a device's screen (a battery's), opened for the player as a click would
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-gui-battery", -1, true, null));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-six", 1));
                     ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
@@ -129,6 +131,17 @@ final class VisualCheck {
         var server = mc.getSingleplayerServer();
         server.execute(() -> {
             ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+            if (s.name().equals("eln-gui-battery")) {
+                for (var n : new java.util.ArrayList<>(mods.eln.node.NodeManager.instance.getNodes()))
+                    if (n instanceof mods.eln.node.transparent.TransparentNode t
+                        && t.element instanceof mods.eln.transparentnode.battery.BatteryElement) {
+                        var c = t.coordonate;
+                        sp.teleportTo(server.overworld(), c.x + 0.5, c.y, c.z - 2.5, 0f, 30f);   // (menus close out of reach)
+                        mods.eln.node.NodeMenus.open(t, sp, mods.eln.misc.Direction.YP);
+                        break;
+                    }
+                return;
+            }
             if (s.slot() >= 0) {
                 sp.getInventory().selected = s.slot();
                 sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(s.slot()));
@@ -136,7 +149,7 @@ final class VisualCheck {
             } else sp.teleportTo(server.overworld(), s.x(), s.y(), s.z(), s.yaw(), s.pitch());
         });
         mc.options.hideGui = !s.gui();
-        if (mc.screen != null) mc.setScreen(null);
+        if (mc.screen != null && !s.name().equals("eln-gui-battery")) mc.setScreen(null);
         if (s.action() != null) mc.execute(s.action());
         step = 3;
         wait = 60;   // chunks, meshes and renders settle

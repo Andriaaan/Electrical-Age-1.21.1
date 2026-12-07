@@ -106,7 +106,7 @@ public class PipeKitItem extends Item implements PipeTool, KitItem {
             && PipePlacer.use(sp, sl, ctx.getClickedPos(), face, stack, tier, ctx.getClickLocation())) return InteractionResult.SUCCESS;
         BlockPos pos = ctx.getClickedPos().relative(face);
         if (!creative && length(stack) < 16) {
-            if (player != null) player.displayClientMessage(Component.literal("Not enough pipe in this kit for a block"), true);
+            if (player != null) player.displayClientMessage(mods.eln.i18n.I18N.msg("Not enough pipe in this kit for a block"), true);
             return InteractionResult.FAIL;
         }
         int[] pts = switch (face.getAxis()) {
@@ -116,7 +116,7 @@ public class PipeKitItem extends Item implements PipeTool, KitItem {
         };
         String err = place(level, pos, new PipePart(tier, pts), player);
         if (err != null) {
-            if (player != null) player.displayClientMessage(Component.literal("Can't lay pipe here: " + err), true);
+            if (player != null) player.displayClientMessage(mods.eln.i18n.I18N.msg("Can't lay pipe here: %s", mods.eln.i18n.I18N.reason(err)), true);
             return InteractionResult.FAIL;
         }
         if (!creative) {
