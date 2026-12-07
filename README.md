@@ -8,7 +8,7 @@
 >
 > This branch takes the 26.3 port described below back to **Minecraft 1.21.1 / NeoForge 21.1.x** (Java 21).
 > Build with `./gradlew build`; the jar is `build/libs/eln-1.21.1-0.1.0-port.jar`. Details, test commands and what is not
-> ported yet: [docs/port-1.21.1.md](docs/port-1.21.1.md).
+> ported yet: [docs/port-1.21.1.md](docs/port-1.21.1.md). Optional: JEI and Jade.
 >
 > ## Minecraft 26.3 port — alpha
 >

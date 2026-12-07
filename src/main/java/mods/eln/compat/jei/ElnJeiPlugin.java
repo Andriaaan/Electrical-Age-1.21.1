@@ -26,7 +26,7 @@ public class ElnJeiPlugin implements IModPlugin {
 
     /** The machines' recipe lists, by key (MachineCategory). */
     static final java.util.Map<String, java.util.function.Supplier<mods.eln.misc.RecipesList>> MACHINES = new java.util.LinkedHashMap<>();
-    static final java.util.Map<String, mezz.jei.api.recipe.types.IRecipeType<mods.eln.misc.Recipe>> TYPES = new java.util.LinkedHashMap<>();
+    static final java.util.Map<String, mezz.jei.api.recipe.RecipeType<mods.eln.misc.Recipe>> TYPES = new java.util.LinkedHashMap<>();
 
     static {
         MACHINES.put("macerator", () -> Eln.maceratorRecipes);
@@ -34,7 +34,7 @@ public class ElnJeiPlugin implements IModPlugin {
         MACHINES.put("plate_machine", () -> Eln.plateMachineRecipes);
         MACHINES.put("magnetiser", () -> Eln.magnetiserRecipes);
         MACHINES.put("separator", () -> Eln.separatorRecipes);
-        for (String k : MACHINES.keySet()) TYPES.put(k, mezz.jei.api.recipe.types.IRecipeType.create("eln", k, mods.eln.misc.Recipe.class));
+        for (String k : MACHINES.keySet()) TYPES.put(k, mezz.jei.api.recipe.RecipeType.create("eln", k, mods.eln.misc.Recipe.class));
     }
 
     /**
@@ -75,14 +75,37 @@ public class ElnJeiPlugin implements IModPlugin {
             registration.addRecipes(ResinCategory.TYPE, List.of(new ResinCategory.Resin(collector, resin)));
     }
 
+    /** The running JEI, for the development visual check (client/VisualCheck). */
+    static mezz.jei.api.runtime.IJeiRuntime runtime;
+
+    @Override
+    public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime jeiRuntime) {
+        runtime = jeiRuntime;
+    }
+
+    /** Opens JEI's recipes for making the stack; false if JEI isn't ready. */
+    public static boolean showRecipesFor(ItemStack stack) {
+        if (runtime == null || stack.isEmpty()) return false;
+        runtime.getRecipesGui().show(runtime.getJeiHelpers().getFocusFactory().createFocus(
+            mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, stack));
+        return true;
+    }
+
+    /** Opens JEI on one of EA's machine categories (macerator, compressor...); false if it isn't there. */
+    public static boolean showMachine(String key) {
+        if (runtime == null || !TYPES.containsKey(key)) return false;
+        runtime.getRecipesGui().showTypes(List.of(TYPES.get(key)));
+        return true;
+    }
+
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         for (var e : MACHINES.entrySet()) {
             var list = e.getValue().get();
             if (list.getRecipes().isEmpty()) continue;
-            for (ItemStack m : list.getMachines()) registration.addCraftingStation(TYPES.get(e.getKey()), m);
+            for (ItemStack m : list.getMachines()) registration.addRecipeCatalysts(TYPES.get(e.getKey()), m);
         }
         ItemStack collector = Eln.findItemStack("Tree Resin Collector", 1);
-        if (!collector.isEmpty()) registration.addCraftingStation(ResinCategory.TYPE, collector);
+        if (!collector.isEmpty()) registration.addRecipeCatalysts(ResinCategory.TYPE, collector);
     }
 }

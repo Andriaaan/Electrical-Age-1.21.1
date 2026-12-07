@@ -36,6 +36,19 @@ Only JDK 21 is needed. Kotlin and commons-math are bundled in the jar (jarJar); 
 | Kit recipes | 1.21.1 `CustomRecipe` (recipe book: `getIngredients`/`getResultItem`) | `node/voxel/CableKitRecipes.java`, `PipeKitRecipes.java` |
 | Data | Converted by `script/convert_resources_1_21_1.py` (recipe ingredients as objects, item models, recipe advancements, voxel blockstates); ore features (`worldgen/configured_feature`), ore loot tables, the block atlas (item textures included) and the schematic icon pack's `pack.mcmeta` by hand | |
 
+## Jade and JEI
+
+Both are optional: compiled against (`compileOnly`), present in dev runs (`localRuntime`), not bundled. Versions in
+`gradle.properties` (`jade_version`, `jei_version`); repositories: Modrinth's Maven (Jade) and BlameJared's (JEI and its
+config library).
+
+- Jade (`compat/jade/ElnJadePlugin.java`): the device's probe lines; the header names the device on the face looked at
+  (six-node blocks) or the part under the crosshair (voxel blocks).
+- JEI (`compat/jei/`): a category per machine recipe list (macerator, compressor, plate machine, magnetiser,
+  separator) with the energy per run, the tree resin collector, and example cable/pipe kit recipes
+  (`CableKitRecipes.examples`, `PipeKitRecipes.examples`).
+- `./gradlew runVisualCheck` also screenshots Jade on two devices and JEI on the macerator and a cable kit.
+
 ## Fixed in the 1.21.1 port
 
 - Breaking one of a multiblock's ghost blocks left its other ghost blocks in the world, and the device vanished without
@@ -52,6 +65,5 @@ Only JDK 21 is needed. Kotlin and commons-math are bundled in the jar (jarJar); 
   `mods.eln.smoke` holds 1.21.1 smoke tests meanwhile.
 - Datagen (`mods.eln.datagen`): the committed output in `src/generated/resources` is the 26.3 output converted by the
   script. After changing items, recipes or lang, update the JSON by hand (or port datagen).
-- Jade and JEI plugins (`compat/jade`, `compat/jei`).
 
 These directories stay in the tree, excluded from the build in `build.gradle`.

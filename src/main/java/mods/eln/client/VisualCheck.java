@@ -35,7 +35,10 @@ final class VisualCheck {
     }
 
     /** A camera: position, look (yaw, pitch), screenshot name; or an item to hold instead (slot >= 0). */
-    record Shot(double x, double y, double z, float yaw, float pitch, String name, int slot) {
+    record Shot(double x, double y, double z, float yaw, float pitch, String name, int slot, boolean gui, Runnable action) {
+        Shot(double x, double y, double z, float yaw, float pitch, String name, int slot) {
+            this(x, y, z, yaw, pitch, name, slot, slot >= 0, null);
+        }
     }
 
     private static int step, wait;
@@ -68,11 +71,28 @@ final class VisualCheck {
                     level.setDayTime(6000);
                     level.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, server);
                     level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false, server);
-                    for (Gallery.Row r : Gallery.build(level, origin)) {
+                    var rows = Gallery.build(level, origin);
+                    for (Gallery.Row r : rows) {
                         double cx = (r.x0() + r.x1()) / 2.0 + 0.5;
                         double back = r.big() ? 14 : 5, up = r.big() ? 7 : 3.5;
                         shots.add(new Shot(cx, origin.getY() + up, r.z() - back, 0f, r.big() ? 25f : 35f,
                             "eln-row-" + shots.size(), -1));
+                    }
+                    // Jade: looking at the first device of the first big row, and of the first small row
+                    var bigRow = rows.stream().filter(Gallery.Row::big).findFirst().orElseThrow();
+                    shots.add(new Shot(bigRow.x0() + 0.5, origin.getY() + 1.2, bigRow.z() - 2.5, 0f, 30f, "eln-jade-transparent", -1, true, null));
+                    var smallRow = rows.get(0);
+                    shots.add(new Shot(smallRow.x0() + 0.5, origin.getY() + 1.0, smallRow.z() - 1.0, 0f, 50f, "eln-jade-six", -1, true, null));
+                    if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
+                        var dust = Eln.maceratorRecipes.getRecipes().isEmpty() ? net.minecraft.world.item.ItemStack.EMPTY
+                            : Eln.maceratorRecipes.getRecipes().get(0).output[0];
+                        var kit = mods.eln.registry.ElnRegistry.CABLE_KITS.get(1).get().getDefaultInstance();
+                        shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-jei-macerator", -1, true,
+                            () -> mods.eln.compat.jei.ElnJeiPlugin.showRecipesFor(dust)));
+                        shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-jei-macerator-category", -1, true,
+                            () -> mods.eln.compat.jei.ElnJeiPlugin.showMachine("macerator")));
+                        shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-jei-cable-kit", -1, true,
+                            () -> mods.eln.compat.jei.ElnJeiPlugin.showRecipesFor(kit)));
                     }
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-six", 1));
@@ -115,7 +135,9 @@ final class VisualCheck {
                 sp.teleportTo(server.overworld(), 0.5, -60, -2.5, 0f, 10f);
             } else sp.teleportTo(server.overworld(), s.x(), s.y(), s.z(), s.yaw(), s.pitch());
         });
-        mc.options.hideGui = s.slot() < 0;
+        mc.options.hideGui = !s.gui();
+        if (mc.screen != null) mc.setScreen(null);
+        if (s.action() != null) mc.execute(s.action());
         step = 3;
         wait = 60;   // chunks, meshes and renders settle
     }

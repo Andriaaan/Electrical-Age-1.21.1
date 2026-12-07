@@ -318,4 +318,15 @@ public final class PipeKitRecipes {
             return SERIALIZER;
         }
     }
+
+    /** JEI examples: per tier, 9 slots of plates to a kit. */
+    public static List<net.minecraft.world.item.crafting.RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe>> examples() {
+        List<net.minecraft.world.item.crafting.RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe>> out = new java.util.ArrayList<>();
+        for (int t = 0; t < PLATE.length; t++) {
+            NonNullList<net.minecraft.world.item.crafting.Ingredient> ings = NonNullList.create();
+            for (int i = 0; i < 9; i++) ings.add(net.minecraft.world.item.crafting.Ingredient.of(plate(t)));
+            out.add(CableKitRecipes.example("pipe_kit_from_plates_" + t + "_9", PipeKitItem.kit(t, 16 * (9 / PER_BLOCK[t])), ings));
+        }
+        return out;
+    }
 }

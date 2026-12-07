@@ -61,9 +61,19 @@ public class ElnJadePlugin implements IWailaPlugin {
         return Map.of();
     }
 
-    /** A voxel block's header: the device, pipe or cable under the crosshair (the block is "Pipes and Cables"). */
+    /**
+     * The header: on a voxel block the device, pipe or cable under the crosshair (the block is "Pipes and Cables"); on a
+     * six-node block the device on the face looked at (the block is "Electrical Age Device").
+     */
     static String title(BlockAccessor acc) {
-        if (!(acc.getBlockEntity() instanceof NodeBlockEntity be) || !(be.getNode() instanceof mods.eln.node.voxel.VoxelNode v)) return null;
+        if (!(acc.getBlockEntity() instanceof NodeBlockEntity be)) return null;
+        if (be.getNode() instanceof mods.eln.node.six.SixNode s && !(s instanceof mods.eln.node.voxel.VoxelNode)
+            && be instanceof mods.eln.node.six.SixNodeEntity se) {
+            var side = mods.eln.node.six.SixNodeBlock.sideAt(se, acc.getPosition(), acc.getHitResult());
+            var el = side == null ? null : s.sideElementList[side.getInt()];
+            return el == null ? null : el.sixNodeElementDescriptor.name;
+        }
+        if (!(be.getNode() instanceof mods.eln.node.voxel.VoxelNode v)) return null;
         var h = acc.getHitResult().getLocation();
         var p = acc.getPosition();
         double x = h.x - p.getX(), y = h.y - p.getY(), z = h.z - p.getZ();
@@ -109,13 +119,13 @@ public class ElnJadePlugin implements IWailaPlugin {
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor acc, IPluginConfig config) {
-            String title = acc.getServerData().getStringOr("elnTitle", "");
+            String title = mods.eln.compat.Nbt.getStringOr(acc.getServerData(), "elnTitle", "");
             if (!title.isEmpty()) tooltip.replace(snownee.jade.api.JadeIds.CORE_OBJECT_NAME, Component.literal(title));
-            var list = acc.getServerData().getListOrEmpty("elnProbe");
+            var list = mods.eln.compat.Nbt.getListOrEmpty(acc.getServerData(), "elnProbe");
             boolean details = mods.eln.Eln.wailaEasyMode || acc.showDetails() || acc.getPlayer() != null && acc.getPlayer().isShiftKeyDown();
             int n = details ? list.size() : Math.min(HEADLINE, list.size());
             for (int i = 0; i < n; i++) {
-                String s = list.getStringOr(i, "");
+                String s = list.getString(i);
                 int t = s.indexOf('\t');
                 tooltip.add(t < 0 ? Component.literal(s) : Component.literal(s.substring(0, t) + ": ").append(Component.literal(s.substring(t + 1).trim())));
             }

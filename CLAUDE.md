@@ -2,7 +2,7 @@
 
 **This repository's `main` branch targets Minecraft 1.21.1 / NeoForge 21.1 with Java 21. Read
 [docs/port-1.21.1.md](docs/port-1.21.1.md) first: it lists the build commands for this branch and what differs from
-the 26.x port described below. The GameTest suite, datagen and the Jade/JEI plugins are not ported yet.**
+the 26.x port described below. The GameTest suite and datagen are not ported yet.**
 
 Electrical Age (mod id `eln`) simulates electrical, thermal and mechanical networks in Minecraft. It uses a
 circuit (MNA) solver, a thermal network and a fluid sim. This branch ports the 1.12 version (upstream branch

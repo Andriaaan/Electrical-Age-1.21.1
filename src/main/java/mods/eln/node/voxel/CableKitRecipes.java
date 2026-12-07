@@ -262,6 +262,24 @@ public final class CableKitRecipes {
         return net.minecraft.network.codec.ByteBufCodecs.VAR_INT.<RegistryFriendlyByteBuf>cast().map(make::apply, tier::applyAsInt);
     }
 
+    /** Example recipes for JEI (compat/jei), which can't list these itself: per tier, 9 cables to a kit, a kit to a cable. */
+    public static List<net.minecraft.world.item.crafting.RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe>> examples() {
+        List<net.minecraft.world.item.crafting.RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe>> out = new java.util.ArrayList<>();
+        for (int t = 0; t < CablePart.TIERS.length; t++) {
+            ItemStack c = coil(t);
+            if (c.isEmpty()) continue;
+            NonNullList<net.minecraft.world.item.crafting.Ingredient> ings = NonNullList.create();
+            for (int i = 0; i < 9; i++) ings.add(net.minecraft.world.item.crafting.Ingredient.of(c.getItem()));
+            out.add(example("cable_kit_from_coils_" + t + "_9", CableKitItem.kit(t, 16 * 9), ings));
+            out.add(example("cable_kit_to_coil_" + t, c, NonNullList.of(net.minecraft.world.item.crafting.Ingredient.EMPTY,
+                net.minecraft.world.item.crafting.Ingredient.of(CableKitItem.kit(t, 32).getItem()))));
+        }
+        return out;
+    }
 
-
+    /** A shapeless crafting recipe eln:jei/<path> (shown by JEI only, never registered). */
+    static net.minecraft.world.item.crafting.RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe> example(String path, ItemStack result, NonNullList<net.minecraft.world.item.crafting.Ingredient> ings) {
+        return new net.minecraft.world.item.crafting.RecipeHolder<>(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "jei/" + path),
+            new net.minecraft.world.item.crafting.ShapelessRecipe("eln_kit", net.minecraft.world.item.crafting.CraftingBookCategory.MISC, result, ings));
+    }
 }
