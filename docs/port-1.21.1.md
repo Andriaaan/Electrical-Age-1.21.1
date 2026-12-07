@@ -1,6 +1,6 @@
 # Minecraft 1.21.1 port (NeoForge 21.1)
 
-This branch (`port-1.21.1`) takes the 26.3 port (upstream branch `ports/26.3`, see the rest of `docs/`) back to
+The `main` branch of this repository takes the 26.3 port (upstream branch `ports/26.3`, see the rest of `docs/`) back to
 Minecraft 1.21.1 on NeoForge 21.1 with Java 21. The simulator, devices, GUIs and content are the 26.3 port's; what
 changed is the layer between them and the game.
 
@@ -10,7 +10,7 @@ changed is the layer between them and the game.
 |---|---|
 | Build the jar (`build/libs/eln-1.21.1-0.1.0-port.jar`) | `./gradlew build` |
 | Unit and property tests (146) | `./gradlew test` |
-| Smoke GameTests on a headless server (registries, recipes, data, a placed device) | `./gradlew runGameTestServer` |
+| Smoke GameTests on a headless server (registries, recipes, data, a placed device, multiblock breaking) | `./gradlew runGameTestServer` |
 | Render check: device gallery screenshots in a flat world (`runs/visualCheck/screenshots`) | `./gradlew runVisualCheck` |
 | Dev client / server | `./gradlew runClient` / `./gradlew runServer` |
 

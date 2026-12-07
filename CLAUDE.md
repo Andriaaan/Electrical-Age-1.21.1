@@ -1,6 +1,6 @@
 # Electrical Age, Minecraft 1.21.1 port (from the 26.x port)
 
-**This branch (`port-1.21.1`) targets Minecraft 1.21.1 / NeoForge 21.1 with Java 21. Read
+**This repository's `main` branch targets Minecraft 1.21.1 / NeoForge 21.1 with Java 21. Read
 [docs/port-1.21.1.md](docs/port-1.21.1.md) first: it lists the build commands for this branch and what differs from
 the 26.x port described below. The GameTest suite, datagen and the Jade/JEI plugins are not ported yet.**
 
