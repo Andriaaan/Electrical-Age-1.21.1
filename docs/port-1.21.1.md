@@ -80,6 +80,25 @@ follow the client's language.
   only by bucket or the capability (other mods' pipes): the fluid core carries water, steam and air. The column base,
   its segments and the flare stack have no ports either. GameTest `oil_pump_pipe_to_boiler`.
 
+## Fuel pipes and fuel barrels (new in this branch)
+
+EA's own pipes are fluid-core pipes: they carry water, steam and air only, so crude and its cuts had no way between
+machines but buckets. `oil/logistics/` adds two plain blocks (not EA nodes) that work through the fluid capability:
+
+- Fuel pipe (`eln:fuel_pipe`, 6 from iron, copper, iron): joins other fuel pipes and any block with the fluid
+  capability (EA machines, fuel barrels, other mods' tanks). It holds nothing; a side set to extract pulls up to 100 mB a
+  tick from its block and hands it round the network's connected blocks in turn (`FuelPipeEntity`), so liquids never
+  mix. An empty hand on a side cycles it: connected, extract, off (between two pipes: connected, off). The sides are
+  block state (`north`..`down`: none, connected, extract, disabled), refreshed by the server on neighbour changes and
+  every 2 s (an EA machine's node may come up after the pipe).
+- Fuel barrel (`eln:fuel_barrel`, iron and a bucket): 32 buckets of one liquid; buckets fill and empty it, the
+  comparator reads it, and it keeps its contents when broken (data component `eln:fluid`, loot `copy_components`).
+
+Models, blockstates and loot are hand-written in `src/main/resources`; textures by `tools/textures/fuel_logistics.py`.
+GameTests `FuelLogisticsCases`: barrel to barrel, pump to column base, a side turned off, a broken barrel's drop.
+The creative tab now also lists the oil items (tar sand, well casing, the buckets), which were in no tab, and well
+casing is in `mineable/pickaxe` (it needs the right tool, so it dropped nothing).
+
 ## GameTests
 
 The 26.x suite runs unchanged on its own harness (`TestCase`, `TestContext`); only the registration and the context

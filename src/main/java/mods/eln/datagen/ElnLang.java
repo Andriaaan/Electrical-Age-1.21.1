@@ -120,6 +120,8 @@ public class ElnLang extends LanguageProvider {
         add("item.eln.crude_oil_bucket", "Crude Oil Bucket");
         add("block.eln.tar_sand", "Tar Sand");
         add("block.eln.well_casing", "Well Casing");
+        add("block.eln.fuel_pipe", "Fuel Pipe");
+        add("block.eln.fuel_barrel", "Fuel Barrel");
         add("fluid.eln.steam", "Steam");
         add("fluid_type.eln.steam", "Steam");
         for (var c : mods.eln.oil.Oil.Cut.values()) {

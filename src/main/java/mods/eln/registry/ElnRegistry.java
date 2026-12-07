@@ -270,9 +270,13 @@ public final class ElnRegistry {
         TABS.register("eln", () -> CreativeModeTab.builder()
             .title(Component.literal("Electrical Age"))
             .icon(() -> new ItemStack(tabIcon.get()))
-            .displayItems((params, out) -> ALL_ITEMS.forEach(i -> {
-                if (i != tabIcon && !mods.eln.node.DescriptorRegistry.isHiddenItem(i.get())) out.accept(i.get()); // 1.12 addWithoutRegistry
-            }))
+            .displayItems((params, out) -> {
+                ALL_ITEMS.forEach(i -> {
+                    if (i != tabIcon && !mods.eln.node.DescriptorRegistry.isHiddenItem(i.get())) out.accept(i.get()); // 1.12 addWithoutRegistry
+                });
+                // the oil items (they were in no tab): tar sand, well casing, buckets, fuel pipes and barrels
+                mods.eln.oil.Oil.items().forEach(i -> out.accept(i.get()));
+            })
             .build());
         BLOCKS.register(modBus);
         ITEMS.register(modBus);

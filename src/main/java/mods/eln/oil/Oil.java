@@ -131,6 +131,11 @@ public final class Oil {
             .noLootTable().liquid().sound(SoundType.EMPTY);
     }
 
+    /** The oil items (buckets, tar sand, well casing, fuel pipes and barrels), for the creative tab. */
+    public static java.util.Collection<net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item>> items() {
+        return ITEMS.getEntries();
+    }
+
     public static void register(IEventBus modBus) {
         CRUDE = FLUIDS.register("crude_oil", () -> new BaseFlowingFluid.Source(crudeProps()));
         CRUDE_FLOWING = FLUIDS.register("flowing_crude_oil", () -> new BaseFlowingFluid.Flowing(crudeProps()));
@@ -142,6 +147,7 @@ public final class Oil {
         for (Cut c : Cut.values()) c.register();
         RESERVOIR_BLOCK = BLOCKS.registerBlock("reservoir_oil", ReservoirOilBlock::new, p -> liquidProps(p));
         OilWorldgen.register(modBus);
+        mods.eln.oil.logistics.FuelLogistics.register(modBus, BLOCKS, ITEMS);
         TYPES.register(modBus);
         FLUIDS.register(modBus);
         BLOCKS.register(modBus);

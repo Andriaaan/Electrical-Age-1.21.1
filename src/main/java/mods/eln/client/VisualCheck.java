@@ -94,6 +94,10 @@ final class VisualCheck {
                         shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-jei-cable-kit", -1, true,
                             () -> mods.eln.compat.jei.ElnJeiPlugin.showRecipesFor(kit)));
                     }
+                    // fuel pipes and barrels: barrel, an extracting pipe, a riser, barrel; Jade on the full barrel
+                    fuelScene(level);
+                    shots.add(new Shot(-5.5, -58.0, -16.0, 0f, 22f, "eln-fuel-logistics", -1));
+                    shots.add(new Shot(-7.5, -59.2, -12.2, 0f, 25f, "eln-fuel-jade", -1, true, null));
                     // a device's screen (a battery's), opened for the player as a click would
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-gui-battery", -1, true, null));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
@@ -119,6 +123,23 @@ final class VisualCheck {
             default -> {
             }
         }
+    }
+
+    /** Two fuel barrels joined by fuel pipes (the first pipe extracts), with a riser and a side turned off. */
+    static void fuelScene(net.minecraft.server.level.ServerLevel level) {
+        var pipe = mods.eln.oil.logistics.FuelLogistics.FUEL_PIPE.get().defaultBlockState();
+        var barrel = mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL.get().defaultBlockState();
+        int y = -60, z = -10;
+        level.setBlock(new BlockPos(-8, y, z), barrel, 3);
+        level.setBlock(new BlockPos(-7, y, z), pipe.setValue(mods.eln.oil.logistics.FuelPipeBlock.WEST, mods.eln.oil.logistics.FuelPipeBlock.Side.EXTRACT), 3);
+        for (int x = -6; x <= -4; x++) level.setBlock(new BlockPos(x, y, z), pipe, 3);
+        level.setBlock(new BlockPos(-5, y + 1, z), pipe, 3);
+        level.setBlock(new BlockPos(-5, y + 2, z), pipe, 3);
+        level.setBlock(new BlockPos(-3, y, z), barrel, 3);
+        level.setBlock(new BlockPos(-5, y + 3, z), barrel, 3);
+        if (level.getBlockEntity(new BlockPos(-8, y, z)) instanceof mods.eln.oil.logistics.FuelBarrelEntity be)
+            be.tank.fill(new net.neoforged.neoforge.fluids.FluidStack(mods.eln.oil.Oil.CRUDE.get(), 32000),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
     }
 
     private static void next(Minecraft mc) {

@@ -55,7 +55,8 @@ lakes) and well casing. Lake records are the saved data `eln:oil_reservoirs` (`R
 `next_id`, `reservoirs`, `keys`), kept in step with the blocks by `Reservoirs`. Devices (oil pump, boiler,
 fractionating column, flare stack, electric heater, steam generator) are registered in `registry/batch/Wp10aContent`.
 The pump's water also leaves by EA pipe (an outlet with ports on its sides and top); crude, the column's
-cuts and the flare stack's input go by bucket or the fluid capability only. Tests: `gametest/cases/OilCases`. The tar sand separator's list is `Eln.separatorRecipes`.
+cuts and the flare stack's input go by bucket or the fluid capability: fuel pipes and fuel barrels
+(`oil/logistics/`, see docs/port-1.21.1.md) move and store them. Tests: `gametest/cases/OilCases`. The tar sand separator's list is `Eln.separatorRecipes`.
 
 ## Entities
 
