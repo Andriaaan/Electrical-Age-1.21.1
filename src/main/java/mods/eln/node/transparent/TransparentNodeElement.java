@@ -420,6 +420,17 @@ public abstract class TransparentNodeElement implements GhostObserver, IPlayer, 
         }
     }
 
+    /**
+     * A player broke one of the device's ghost blocks: the device is broken as if its main block had been (1.12), so
+     * it and its contents drop (not in creative) and its other ghost blocks go.
+     */
+    @Override
+    public void ghostBrokenByPlayer(int UUID, net.minecraft.server.level.ServerPlayer player) {
+        if (UUID != transparentNodeDescriptor.getGhostGroupUuid() || node.isDestructing()) return;
+        node.removedByPlayer = player;
+        node.coordonate.world().removeBlock(node.coordonate.pos(), false);
+    }
+
     public boolean ghostBlockActivated(int UUID, Player entityPlayer, Direction side, float vx, float vy, float vz) {
         if (UUID == transparentNodeDescriptor.getGhostGroupUuid()) {
             return node.onBlockActivated(entityPlayer, side, vx, vy, vz);

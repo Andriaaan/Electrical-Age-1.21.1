@@ -74,6 +74,17 @@ public class GhostBlock extends Block {
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
+    /** A player breaking a ghost block breaks the device it belongs to, as its main block would (1.12). */
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest,
+                                       net.minecraft.world.level.material.FluidState fluid) {
+        if (!level.isClientSide() && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            GhostElement element = getElement(level, pos);
+            if (element != null) element.breakBlockByPlayer(sp);
+        }
+        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         return activate(level, pos, player, hit);

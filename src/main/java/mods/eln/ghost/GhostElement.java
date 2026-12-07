@@ -36,6 +36,13 @@ public class GhostElement implements INBTTReady {
         if (observer != null) observer.ghostDestroyed(UUID);
     }
 
+    /** Broken by a player: the observer may treat it as the player breaking the device itself. */
+    public void breakBlockByPlayer(net.minecraft.server.level.ServerPlayer player) {
+        Eln.ghostManager.removeGhost(elementCoordonate);
+        GhostObserver observer = Eln.ghostManager.getObserver(observatorCoordonate);
+        if (observer != null) observer.ghostBrokenByPlayer(UUID, player);
+    }
+
     public boolean onBlockActivated(Player entityPlayer, Direction side, float vx, float vy, float vz) {
         GhostObserver observer = Eln.ghostManager.getObserver(observatorCoordonate);
         if (observer != null) return observer.ghostBlockActivated(UUID, entityPlayer, side, vx, vy, vz);

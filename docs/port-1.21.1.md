@@ -36,6 +36,14 @@ Only JDK 21 is needed. Kotlin and commons-math are bundled in the jar (jarJar); 
 | Kit recipes | 1.21.1 `CustomRecipe` (recipe book: `getIngredients`/`getResultItem`) | `node/voxel/CableKitRecipes.java`, `PipeKitRecipes.java` |
 | Data | Converted by `script/convert_resources_1_21_1.py` (recipe ingredients as objects, item models, recipe advancements, voxel blockstates); ore features (`worldgen/configured_feature`), ore loot tables, the block atlas (item textures included) and the schematic icon pack's `pack.mcmeta` by hand | |
 
+## Fixed in the 1.21.1 port
+
+- Breaking one of a multiblock's ghost blocks left its other ghost blocks in the world, and the device vanished without
+  dropping. A player breaking a ghost block now breaks the device as its main block would (1.12): the device and its
+  contents drop (not in creative) and every ghost block goes. A device destroying itself otherwise (no support left,
+  an explosion) also removes its ghost blocks. `ghost/GhostBlock.java`, `TransparentNodeElement.ghostBrokenByPlayer`,
+  `TransparentNode.physicalSelfDestruction`; smoke tests `multiblock*`, `ghostBroken*`.
+
 ## Not ported yet
 
 - The 26.x GameTest suite (`mods.eln.gametest`, about 12 700 lines on the 26.x GameTest API) and its `/elnlab` command.

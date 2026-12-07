@@ -77,6 +77,22 @@ public final class SmokeGameTests {
         return n;
     }
 
+    /** Dropped 2x3 solar panels around the node. */
+    private static int droppedPanels(GameTestHelper h, net.minecraft.core.BlockPos node) {
+        int n = 0;
+        for (var e : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(node).inflate(6)))
+            if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItem().getItem()).getPath().equals("2x3_solar_panel"))
+                n += e.getItem().getCount();
+        return n;
+    }
+
+    /** A ghost block of the panel at node. */
+    private static net.minecraft.core.BlockPos aGhost(GameTestHelper h, net.minecraft.core.BlockPos node) {
+        for (var p : net.minecraft.core.BlockPos.betweenClosed(node.offset(-4, -2, -4), node.offset(4, 4, 4)))
+            if (h.getLevel().getBlockState(p).is(mods.eln.registry.ElnRegistry.GHOST_BLOCK.get())) return p.immutable();
+        throw new IllegalStateException("no ghost block");
+    }
+
     private static boolean nodeGone(GameTestHelper h, net.minecraft.core.BlockPos node) {
         return mods.eln.node.NodeManager.instance.getNodeFromCoordonate(new mods.eln.misc.Coordonate(node, h.getLevel())) == null;
     }
@@ -106,30 +122,40 @@ public final class SmokeGameTests {
         h.assertTrue(left == 0, left + " of " + before + " ghost blocks left after a player broke the main block");
         h.assertTrue(h.getLevel().getBlockState(node).isAir(), "main block gone: " + h.getLevel().getBlockState(node));
         h.assertTrue(nodeGone(h, node), "node removed");
+        h.assertTrue(droppedPanels(h, node) == 1, "the panel dropped: " + droppedPanels(h, node));
         h.succeed();
     }
 
-    /** A survival player breaking one of the ghost blocks: the whole device goes (1.12). */
+    /** A survival player breaking one of the ghost blocks breaks the device as its main block would: it drops (1.12). */
     @GameTest(template = "floor_3x4x3")
     public static void ghostBrokenByPlayer(GameTestHelper h) {
         var node = placeSolar(h);
         int before = ghosts(h, node);
-        net.minecraft.core.BlockPos ghost = null;
-        for (var p : net.minecraft.core.BlockPos.betweenClosed(node.offset(-4, -2, -4), node.offset(4, 4, 4)))
-            if (h.getLevel().getBlockState(p).is(mods.eln.registry.ElnRegistry.GHOST_BLOCK.get())) {
-                ghost = p.immutable();
-                break;
-            }
-        h.assertTrue(ghost != null, "a ghost block");
         var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-        player.gameMode.destroyBlock(ghost);
-        var g = ghost;
-        h.succeedWhen(() -> {
-            int left = ghosts(h, node);
-            h.assertTrue(left == 0, left + " of " + before + " ghost blocks left after a player broke one");
-            h.assertTrue(h.getLevel().getBlockState(node).isAir(), "main block gone: " + h.getLevel().getBlockState(node));
-            h.assertTrue(nodeGone(h, node), "node removed");
-        });
+        player.gameMode.destroyBlock(aGhost(h, node));
+        int left = ghosts(h, node);
+        h.assertTrue(left == 0, left + " of " + before + " ghost blocks left after a player broke one");
+        h.assertTrue(h.getLevel().getBlockState(node).isAir(), "main block gone: " + h.getLevel().getBlockState(node));
+        h.assertTrue(nodeGone(h, node), "node removed");
+        h.assertTrue(droppedPanels(h, node) == 1, "the panel dropped: " + droppedPanels(h, node));
+        h.succeed();
+    }
+
+    /** In creative, breaking a ghost block removes the device without dropping it. */
+    @GameTest(template = "floor_3x4x3")
+    public static void ghostBrokenInCreative(GameTestHelper h) {
+        var node = placeSolar(h);
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
+        player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        try {
+            player.gameMode.destroyBlock(aGhost(h, node));
+        } finally {
+            player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        }
+        h.assertTrue(ghosts(h, node) == 0, ghosts(h, node) + " ghost blocks left");
+        h.assertTrue(nodeGone(h, node), "node removed");
+        h.assertTrue(droppedPanels(h, node) == 0, "nothing dropped in creative: " + droppedPanels(h, node));
+        h.succeed();
     }
 }
