@@ -339,8 +339,8 @@ public final class Wp11Cases {
             ctx.check("wp11 converter block state FRONT = east (the node's front)", stateFront == net.minecraft.core.Direction.EAST.get3DDataValue(), "FRONT " + stateFront);
 
             net.minecraft.core.Direction back = net.minecraft.core.Direction.WEST, frontFace = net.minecraft.core.Direction.EAST;
-            var cap = net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK;
-            mods.eln.transfer.EnergyHandler fe = ctx.world().getCapability(cap, pos, back);
+            var cap = net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK;
+            mods.eln.transfer.EnergyHandler fe = mods.eln.transfer.Caps.energy(ctx.world(), pos, back);
             ctx.check("wp11 converter FE capability on the back face only", fe != null && ctx.world().getCapability(cap, pos, frontFace) == null
                 && ctx.world().getCapability(cap, pos, net.minecraft.core.Direction.UP) == null, "");
             if (fe == null) return;
@@ -439,8 +439,8 @@ public final class Wp11Cases {
             net.minecraft.nbt.CompoundTag saved = new net.minecraft.nbt.CompoundTag();
             t.writeToNBT(saved);
             ctx.check("legacy exporter: saves again as a transparent node (coordinates in 'node')",
-                saved.getCompoundOrEmpty("node").getIntOr("cx", 0) == pos.getX() && saved.getCompoundOrEmpty("node").getIntOr("cy", 0) == pos.getY()
-                    && saved.getCompoundOrEmpty("node").getIntOr("cz", 0) == pos.getZ() && saved.getShortOr("eid", (short) 0) == (short) Wp11Content.elnToOtherLvu.parentItemDamage,
+                mods.eln.compat.Nbt.getIntOr(mods.eln.compat.Nbt.getCompoundOrEmpty(saved, "node"), "cx", 0) == pos.getX() && mods.eln.compat.Nbt.getIntOr(mods.eln.compat.Nbt.getCompoundOrEmpty(saved, "node"), "cy", 0) == pos.getY()
+                    && mods.eln.compat.Nbt.getIntOr(mods.eln.compat.Nbt.getCompoundOrEmpty(saved, "node"), "cz", 0) == pos.getZ() && mods.eln.compat.Nbt.getShortOr(saved, "eid", (short) 0) == (short) Wp11Content.elnToOtherLvu.parentItemDamage,
                 saved.toString());
 
             // the chunk: block state (FRONT = east, as the simple-node block stored it) and the old block-entity id
@@ -476,7 +476,7 @@ public final class Wp11Cases {
                 ctx.check("legacy exporter: buffer emptied by the push", element.energyBuffer < 1 / ratio + 1e-9, element.energyBuffer + " J");
                 ctx.check("legacy exporter: block state FRONT unchanged (east)",
                     ctx.world().getBlockState(pos).getValue(EnergyConverterElnToOtherBlock.FRONT) == net.minecraft.core.Direction.EAST.get3DDataValue(), "");
-                var cap = net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK;
+                var cap = net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK;
                 ctx.check("legacy exporter: FE capability on the back face",
                     ctx.world().getCapability(cap, pos, net.minecraft.core.Direction.WEST) != null
                         && ctx.world().getCapability(cap, pos, net.minecraft.core.Direction.EAST) == null, "");

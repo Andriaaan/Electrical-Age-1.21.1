@@ -27,9 +27,13 @@ public final class GameTestContext implements TestContext {
         return helper.getLevel();
     }
 
+    /**
+     * The case's position: y = 0 is the structure's floor layer. 1.21.1 counts test positions from the structure block,
+     * one below the structure (the later versions from the structure itself), hence dy + 1.
+     */
     @Override
     public BlockPos at(int dx, int dy, int dz) {
-        return helper.absolutePos(new BlockPos(dx, dy, dz));
+        return helper.absolutePos(new BlockPos(dx, dy + 1, dz));
     }
 
     @Override

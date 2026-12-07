@@ -522,6 +522,8 @@ public final class Wp9aCases {
         SixNodeElement placeOnWall(TestContext ctx, int damage, BlockPos p) {
             // the wall block at p - (0,0,1) holds it (26.x: placeSix on face ZN; the stone is laid here)
             ctx.floor(p.north());
+            // (1.21.1: the structure's stone layer runs under the whole lane; the device's own block must be free)
+            ctx.world().removeBlock(p, false);
             ctx.placeSix(damage, p, Direction.ZN);
             wall.add(p);
             NodeBase node = NodeManager.instance.getNodeFromCoordonate(new Coordonate(p.getX(), p.getY(), p.getZ(), ctx.world()));

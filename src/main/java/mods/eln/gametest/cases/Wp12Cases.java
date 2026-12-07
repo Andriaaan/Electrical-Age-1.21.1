@@ -106,7 +106,7 @@ public final class Wp12Cases {
         }
 
         static mods.eln.transfer.EnergyHandler fe(ItemStack[] holder) {
-            return mods.eln.transfer.ItemAccess.forStack(holder[0]).getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
+            return mods.eln.transfer.Caps.energy(holder[0]);
         }
 
         @Override
@@ -114,7 +114,7 @@ public final class Wp12Cases {
             double r = Eln.ElnToTeConversionRatio;
             ItemStack bat = Eln.sharedItemStackOne.getDescriptor(PORTABLE_BATTERY).newItemStack();
             mods.eln.item.electricalinterface.IItemEnergyBattery b = (mods.eln.item.electricalinterface.IItemEnergyBattery) Utils.getItemObject(bat);
-            var fe = mods.eln.transfer.ItemAccess.forStack(bat).getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
+            var fe = mods.eln.transfer.Caps.energy(bat);
             ctx.check("wp12 FE capability on Portable Battery", fe != null, "");
             if (fe == null) return;
             ctx.checkValue("wp12 FE battery capacity (FE)", fe.getCapacityAsLong(), Math.floor(40000 * r));
@@ -141,7 +141,7 @@ public final class Wp12Cases {
             ctx.checkValue("wp12 FE battery stored after extract (J)", b.getEnergy(bat), before - out / r);
 
             ItemStack drill = Eln.sharedItemStackOne.getDescriptor(MINING_DRILL).newItemStack();
-            var dfe = mods.eln.transfer.ItemAccess.forStack(drill).getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
+            var dfe = mods.eln.transfer.Caps.energy(drill);
             ctx.check("wp12 FE capability on mining drill", dfe != null, "");
             if (dfe == null) return;
             int din, dout;
@@ -153,8 +153,7 @@ public final class Wp12Cases {
             ctx.checkValue("wp12 FE drill receive per call (FE)", din, Math.floor(2400 * 0.05 * r));
             ctx.check("wp12 FE drill is receive-only", dout == 0, dout + " FE extracted");
             ItemStack ingot = Eln.findItemStack("Lead Ingot", 1);
-            ctx.check("wp12 no FE on plain items", mods.eln.transfer.ItemAccess.forStack(ingot)
-                .getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM) == null, "Lead Ingot");
+            ctx.check("wp12 no FE on plain items", mods.eln.transfer.Caps.energy(ingot) == null, "Lead Ingot");
         }
     }
 
@@ -268,7 +267,7 @@ public final class Wp12Cases {
      * armour exist with the iron stats.
      */
     static final class ECoalArmor implements TestCase {
-        net.minecraft.world.entity.animal.pig.Pig pig;
+        net.minecraft.world.entity.animal.Pig pig;
         ItemStack plate;
         float healthAfter;
 
@@ -285,14 +284,14 @@ public final class Wp12Cases {
         @Override
         public void build(TestContext ctx) {
             ServerLevel w = ctx.world();
-            pig = net.minecraft.world.entity.EntityTypes.PIG.create(w, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-            pig.snapTo(ctx.at(1, 1, 1).getX() + 0.5, ctx.at(1, 1, 1).getY(), ctx.at(1, 1, 1).getZ() + 0.5, 0, 0);
+            pig = net.minecraft.world.entity.EntityType.PIG.create(w);
+            pig.moveTo(ctx.at(1, 1, 1).getX() + 0.5, ctx.at(1, 1, 1).getY(), ctx.at(1, 1, 1).getZ() + 0.5, 0, 0);
             pig.setNoAi(true);
             w.addFreshEntity(pig);
             plate = new ItemStack(mods.eln.registry.batch.Wp12dContent.plateECoal.get());
             ((mods.eln.item.electricalitem.ElectricalArmor) plate.getItem()).setEnergy(plate, 4000);
             pig.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, plate);
-            pig.hurtServer(w, w.damageSources().cactus(), 10f); // generic damage bypasses armour on 26.x
+            pig.hurt(w.damageSources().cactus(), 10f); // generic damage bypasses armour on 26.x
             healthAfter = pig.getHealth();
         }
 
@@ -333,9 +332,9 @@ public final class Wp12Cases {
         public void build(TestContext ctx) {
             ServerLevel w = ctx.world();
             if (w.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
-            entity = mods.eln.registry.ElnRegistry.REPLICATOR.get().create(w, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            entity = mods.eln.registry.ElnRegistry.REPLICATOR.get().create(w);
             net.minecraft.core.BlockPos s = ctx.at(1, 1, 1);
-            entity.snapTo(s.getX() + 0.5, s.getY(), s.getZ() + 0.5, 0f, 0f);
+            entity.moveTo(s.getX() + 0.5, s.getY(), s.getZ() + 0.5, 0f, 0f);
             entity.setNoAi(true);
             w.addFreshEntity(entity);
         }

@@ -10,7 +10,7 @@ changed is the layer between them and the game.
 |---|---|
 | Build the jar (`build/libs/eln-1.21.1-0.1.0-port.jar`) | `./gradlew build` |
 | Unit and property tests (146) | `./gradlew test` |
-| Smoke GameTests on a headless server (registries, recipes, data, a placed device, multiblock breaking) | `./gradlew runGameTestServer` |
+| All GameTests on a headless server: the 26.x suite (devices, golden 1.12 comparisons, save/load of every node) and the 1.21.1 smoke tests (216) | `./gradlew runGameTestServer` |
 | Render check: device gallery screenshots in a flat world (`runs/visualCheck/screenshots`) | `./gradlew runVisualCheck` |
 | Datagen: lang, item tags, item models and block states, recipes into `src/generated/resources` (committed) | `./gradlew runData` |
 | Dev client / server | `./gradlew runClient` / `./gradlew runServer` |
@@ -60,9 +60,11 @@ config library).
 - A device broken by a player in creative dropped itself (the breaking player was never passed on). It no longer
   does, whichever block of it is broken; its contents still drop, as a vanilla chest's. `TransparentNodeBlock`.
 
-## Not ported yet
+## GameTests
 
-- The 26.x GameTest suite (`mods.eln.gametest`, about 12 700 lines on the 26.x GameTest API) and its `/elnlab` command.
-  `mods.eln.smoke` holds 1.21.1 smoke tests meanwhile.
-
-These directories stay in the tree, excluded from the build in `build.gradle`.
+The 26.x suite runs unchanged on its own harness (`TestCase`, `TestContext`); only the registration and the context
+are 1.21.1: `ElnGameTests` generates one TestFunction per case (structure `eln:floor_WxHxD`), and `GameTestContext.at`
+adds 1 to y, since 1.21.1 counts test positions from the structure block, one below the structure. The power socket
+case clears its wall lane, which the 1.21.1 structure's stone layer covers. The smoke tests (`mods.eln.smoke`) cover
+what the port itself changed: registries and data loading, and multiblock breaking. `/elnlab` (op) builds the render
+gallery and stress scenes in game.

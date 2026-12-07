@@ -381,7 +381,7 @@ public final class PipeCases {
             var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(ctx.at(1, 1, 1)),
                 net.minecraft.core.Direction.EAST, ctx.at(1, 1, 1), false);
             item.useOn(new net.minecraft.world.item.context.UseOnContext(ctx.level(), null, net.minecraft.world.InteractionHand.MAIN_HAND, item, hit));
-            var cap = ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, at, net.minecraft.core.Direction.WEST);
+            var cap = mods.eln.transfer.Caps.fluid(ctx.level(), at, net.minecraft.core.Direction.WEST);
             if (cap == null) return;
             try (var tx = mods.eln.transfer.Transaction.openRoot()) {
                 put = cap.insert(mods.eln.transfer.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER), 500, tx);
@@ -398,19 +398,19 @@ public final class PipeCases {
             double run = stub == null ? 0 : mods.eln.fluid.FluidWorld.nodeFor(stub.fluid).mWater / mods.eln.sim.fluid.EaUnits.KG_PER_MB_WATER;
             ctx.check("pipe: 500 mB of water went in through the capability (the stub holds ~950)", put == 500, put + " mB");
             ctx.check("pipe: it is in the run (some evaporates into its air)", run > 495 && run < 505, run + " mB");
-            var cap = ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, at, net.minecraft.core.Direction.WEST);
+            var cap = mods.eln.transfer.Caps.fluid(ctx.level(), at, net.minecraft.core.Direction.WEST);
             try (var tx = mods.eln.transfer.Transaction.openRoot()) {
                 took = cap.extract(mods.eln.transfer.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER), 200, tx);
                 tx.commit();
             }
             ctx.check("pipe: water comes back out through it", took == 200, took + " mB");
-            var other = ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, at, net.minecraft.core.Direction.UP);
+            var other = mods.eln.transfer.Caps.fluid(ctx.level(), at, net.minecraft.core.Direction.UP);
             ctx.check("pipe: only on the adapter's face", other == null, "" + other);
 
             // a cache held by another mod's pipe sees the adapter go and come back on the same block
             int west = net.minecraft.core.Direction.WEST.get3DDataValue();
             var cache = net.neoforged.neoforge.capabilities.BlockCapabilityCache.create(
-                net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, ctx.level(), at, net.minecraft.core.Direction.WEST);
+                net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, ctx.level(), at, net.minecraft.core.Direction.WEST);
             boolean held = cache.getCapability() != null;
             int i = n.parts.indexOf(n.adapterOn(west));
             n.removePart(i, false);
@@ -520,7 +520,7 @@ public final class PipeCases {
             var in = net.minecraft.world.item.crafting.CraftingInput.of(w, h, java.util.Arrays.asList(items));
             var level = ctx.level();
             var r = level.getServer().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, in, level);
-            return r.map(x -> x.value().assemble(in)).orElse(ItemStack.EMPTY);
+            return r.map(x -> x.value().assemble(in, net.minecraft.core.RegistryAccess.EMPTY)).orElse(ItemStack.EMPTY);
         }
 
         static java.util.List<ItemStack> remaining(TestContext ctx, int w, int h, ItemStack... items) {

@@ -1,32 +1,26 @@
 package mods.eln.gametest;
 
 import mods.eln.Eln;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.FunctionGameTestInstance;
+import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.TestData;
-import net.minecraft.gametest.framework.TestEnvironmentDefinition;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.gametest.framework.TestFunction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.gametest.GameTestHolder;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
-import java.util.function.Consumer;
 
 /**
  * Registers every {@link TestCase} as a GameTest eln:&lt;id&gt; in structure eln:floor_WxHxD. Run them headless with
- * `gradlew runGameTestServer` (exit code = number of failed tests), or in game with `/test runall`.
+ * `gradlew runGameTestServer` (exit code = number of failed tests), or in game with `/test runall`. 1.21.1: one
+ * generated TestFunction per case (the later versions register them in the test function registry).
  */
+@GameTestHolder(Eln.MODID)
 public final class ElnGameTests {
     private ElnGameTests() {
     }
-
-    static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS =
-        DeferredRegister.create(BuiltInRegistries.TEST_FUNCTION, Eln.MODID);
 
     /** The cases; ported 1.12 selftest cases are added here batch by batch. */
     static List<TestCase> cases() {
@@ -64,10 +58,18 @@ public final class ElnGameTests {
     }
 
     public static void register(IEventBus modBus) {
-        for (TestCase c : cases()) FUNCTIONS.register(c.id(), () -> helper -> run(helper, c));
-        FUNCTIONS.register(modBus);
         TestEnergySinks.register(modBus);
-        modBus.addListener(RegisterGameTestsEvent.class, ElnGameTests::registerTests);
+        modBus.addListener(RegisterGameTestsEvent.class, e -> e.register(ElnGameTests.class));
+    }
+
+    /** The cases as GameTests: structure eln:floor_WxHxD, the case's ticks plus a margin to finish in. */
+    @GameTestGenerator
+    public static Collection<TestFunction> tests() {
+        List<TestFunction> out = new ArrayList<>();
+        for (TestCase c : cases())
+            out.add(new TestFunction("eln", Eln.MODID + ":" + c.id(), Eln.MODID + ":floor_" + c.width() + "x" + c.height() + "x" + c.depth(),
+                c.ticks() + 40, 0, true, helper -> run(helper, c)));
+        return out;
     }
 
     static void run(GameTestHelper helper, TestCase c) {
@@ -101,19 +103,6 @@ public final class ElnGameTests {
             persistence(helper, ctx);
             ctx.finish();
         });
-    }
-
-    static void registerTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition<?>> env = event.registerEnvironment(
-            ResourceLocation.fromNamespaceAndPath(Eln.MODID, "default"), new TestEnvironmentDefinition.AllOf(List.of()));
-        for (TestCase c : cases()) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Eln.MODID, c.id());
-            ResourceLocation structure = ResourceLocation.fromNamespaceAndPath(Eln.MODID,
-                "floor_" + c.width() + "x" + c.height() + "x" + c.depth());
-            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, id);
-            event.registerTest(id, new FunctionGameTestInstance(fn,
-                new TestData<>(env, structure, c.ticks() + 40, 0, true)));
-        }
     }
 
     /**

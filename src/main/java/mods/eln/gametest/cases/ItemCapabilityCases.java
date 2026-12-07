@@ -39,7 +39,7 @@ public final class ItemCapabilityCases {
     }
 
     static ResourceHandler<ItemResource> cap(TestContext ctx, BlockPos p, Direction side) {
-        return ctx.level().getCapability(Capabilities.Item.BLOCK, p, side);
+        return mods.eln.transfer.Caps.item(ctx.level(), p, side);
     }
 
     static int insert(ResourceHandler<ItemResource> h, ItemStack s, boolean commit) {
@@ -146,8 +146,8 @@ public final class ItemCapabilityCases {
 
             // burnt: a cache held by a neighbour sees the handler go away, and come back on repair
             BlockPos m = macerator.node.coordonate.pos();
-            BlockCapabilityCache<ResourceHandler<ItemResource>, Direction> cache =
-                BlockCapabilityCache.create(Capabilities.Item.BLOCK, ctx.level(), m, Direction.NORTH);
+            BlockCapabilityCache<net.neoforged.neoforge.items.IItemHandler, Direction> cache =
+                BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, ctx.level(), m, Direction.NORTH);
             boolean before = cache.getCapability() != null;
             macerator.burn(FailureCause.OVERVOLTAGE, Failure.Kind.MACHINE);
             StringBuilder open = new StringBuilder();

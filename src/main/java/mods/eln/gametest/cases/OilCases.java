@@ -218,7 +218,7 @@ public final class OilCases {
                 "in " + in + ", out " + out + ", recipes " + mods.eln.Eln.separatorRecipes.getRecipes().size() + ", can " + proc.smeltCan()
                     + ", extra " + proc.extraCondition.getAsBoolean() + ", P " + proc.getPower() + ", state " + proc.processState());
             ctx.check("oil: 100 mB crude in its tank", tank.getFluidAmount() == 100, tank.getFluidAmount() + " mB");
-            var cap = ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, sep.node.coordonate.pos(), null);
+            var cap = mods.eln.transfer.Caps.fluid(ctx.level(), sep.node.coordonate.pos(), null);
             ctx.check("oil: the tank is the block's fluid capability (pipes can drain it)", cap == tank, "" + cap);
         }
     }
@@ -353,7 +353,7 @@ public final class OilCases {
             ctx.check("oil: the steam piped off is the water the vessel lost (1 mB of steam = 1 mg)", Math.abs(steam - lost) < 2, steam + " vs " + lost);
             // energy: 60 s x ~1 kW = ~60 kJ at 2257 J/g: at most ~27 B of steam
             ctx.check("oil: no more steam than the heat allows", steam <= 60 * 1000 / 2.257 * 1.05, steam + " mB");
-            var cap = ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, boiler.node.coordonate.pos(), null);
+            var cap = mods.eln.transfer.Caps.fluid(ctx.level(), boiler.node.coordonate.pos(), null);
             ctx.check("oil: the boiler's tanks are its fluid capability", cap == boiler.tanks, "" + cap);
         }
     }
@@ -691,7 +691,7 @@ public final class OilCases {
             // walls around the pipe but on one side: the jet goes there, where the pig stands
             for (var d : new net.minecraft.core.Direction[]{net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.SOUTH, net.minecraft.core.Direction.WEST})
                 ctx.level().setBlock(at.relative(d), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
-            pig = (net.minecraft.world.entity.LivingEntity) net.minecraft.world.entity.EntityTypes.PIG.create(ctx.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            pig = (net.minecraft.world.entity.LivingEntity) net.minecraft.world.entity.EntityType.PIG.create(ctx.level());
             pig.setPos(at.getX() + 1.5, at.getY(), at.getZ() + 0.5);
             if (pig instanceof net.minecraft.world.entity.Mob m) m.setNoAi(true);
             ctx.level().addFreshEntity(pig);
@@ -841,7 +841,7 @@ public final class OilCases {
             for (int c = 0; c < 5; c++)
                 ctx.check("oil: column " + names[c] + " is " + (int) (y[c] * 100) + "% of the crude", Math.abs(got[c] - used * y[c]) <= 2, got[c] + " of " + used);
             ctx.check("oil: the top segment holds natural gas", seg[3].tank.getFluid().getFluid().isSame(mods.eln.oil.Oil.Cut.NATURALGAS.source.get()), "" + seg[3].tank.getFluid().getFluid());
-            var cap = ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, seg[1].node.coordonate.pos(), null);
+            var cap = mods.eln.transfer.Caps.fluid(ctx.level(), seg[1].node.coordonate.pos(), null);
             ctx.check("oil: a segment's tank is its fluid capability", cap == seg[1].tank, "" + cap);
         }
     }
@@ -941,7 +941,8 @@ public final class OilCases {
             ReservoirData.get(ctx.level()).remove(deep);
             ctx.check("oil: the lake structure is registered",
                 ctx.level().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
-                    .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "oil_lake")).isPresent(), "");
+                    .get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE,
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "oil_lake"))).isPresent(), "");
         }
     }
 

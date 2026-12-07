@@ -35,7 +35,7 @@ public final class TestEnergySinks {
     }
 
     static void register(IEventBus modBus) {
-        modBus.addListener(RegisterCapabilitiesEvent.class, e -> e.registerBlock(Capabilities.Energy.BLOCK,
-            (level, pos, state, be, side) -> (EnergyHandler) SINKS.get(pos), BLOCK));
+        modBus.addListener(RegisterCapabilitiesEvent.class, e -> e.registerBlock(Capabilities.EnergyStorage.BLOCK,
+            (level, pos, state, be, side) -> mods.eln.transfer.Caps.toEnergy(SINKS.get(pos)), BLOCK));
     }
 }

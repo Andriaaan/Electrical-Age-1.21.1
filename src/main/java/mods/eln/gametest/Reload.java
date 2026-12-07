@@ -96,8 +96,8 @@ public final class Reload {
     }
 
     private static void diff(String path, CompoundTag a, CompoundTag b, List<String> out) {
-        TreeSet<String> keys = new TreeSet<>(a.keySet());
-        keys.addAll(b.keySet());
+        TreeSet<String> keys = new TreeSet<>(a.getAllKeys());
+        keys.addAll(b.getAllKeys());
         for (String k : keys) {
             Tag x = a.get(k), y = b.get(k);
             if (x == null || y == null) {

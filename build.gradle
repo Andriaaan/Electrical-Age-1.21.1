@@ -32,10 +32,6 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
-// The GameTests and datagen are not ported to 1.21.1 yet (generated resources are converted)
-sourceSets.main.java { exclude 'mods/eln/gametest/**' }
-sourceSets.main.kotlin { exclude 'mods/eln/gametest/**' }
-
 // datagen output (P5) is part of the mod's resources
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
