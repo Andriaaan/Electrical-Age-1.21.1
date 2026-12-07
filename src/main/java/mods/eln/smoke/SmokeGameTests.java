@@ -52,4 +52,84 @@ public final class SmokeGameTests {
             h.assertTrue(be instanceof mods.eln.node.NodeBlockEntity, "block entity is " + be);
         });
     }
+
+    /** The 2x3 solar panel (a multiblock: its node and ghost blocks) placed by a player at rel (1, 1, 1). */
+    private static net.minecraft.core.BlockPos placeSolar(GameTestHelper h) {
+        var d = Eln.transparentNodeItem.all().values().stream().filter(x -> x.name.equals("2x3 Solar Panel")).findFirst().orElseThrow();
+        var level = h.getLevel();
+        var at = h.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1));
+        for (var f : net.minecraft.core.BlockPos.betweenClosed(at.offset(-4, -1, -4), at.offset(4, 4, 4)))
+            level.setBlockAndUpdate(f, (f.getY() < at.getY() ? net.minecraft.world.level.block.Blocks.STONE
+                : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        var node = ((mods.eln.node.transparent.TransparentNodeItem) d.parentItem).placeAt(d.newItemStack(), player, level, at,
+            mods.eln.misc.Direction.YN);
+        h.assertTrue(node != null, "2x3 solar panel placed: " + d.checkCanPlace(new mods.eln.misc.Coordonate(at, level),
+            d.getFrontFromPlace(mods.eln.misc.Direction.YN, player)) + ", here " + level.getBlockState(at));
+        return node.coordonate.pos();
+    }
+
+    /** Ghost blocks within the panel's reach. */
+    private static int ghosts(GameTestHelper h, net.minecraft.core.BlockPos node) {
+        int n = 0;
+        for (var p : net.minecraft.core.BlockPos.betweenClosed(node.offset(-4, -2, -4), node.offset(4, 4, 4)))
+            if (h.getLevel().getBlockState(p).is(mods.eln.registry.ElnRegistry.GHOST_BLOCK.get())) n++;
+        return n;
+    }
+
+    private static boolean nodeGone(GameTestHelper h, net.minecraft.core.BlockPos node) {
+        return mods.eln.node.NodeManager.instance.getNodeFromCoordonate(new mods.eln.misc.Coordonate(node, h.getLevel())) == null;
+    }
+
+    /** Removing a multiblock's main block takes its ghost blocks with it. */
+    @GameTest(template = "floor_3x4x3")
+    public static void multiblockRemoved(GameTestHelper h) {
+        var node = placeSolar(h);
+        int before = ghosts(h, node);
+        h.assertTrue(before > 0, "ghost blocks placed: " + before);
+        h.getLevel().removeBlock(node, false);
+        int left = ghosts(h, node);
+        h.assertTrue(left == 0, left + " of " + before + " ghost blocks left after removing the main block");
+        h.assertTrue(nodeGone(h, node), "node removed");
+        h.succeed();
+    }
+
+    /** A survival player breaking a multiblock's main block. */
+    @GameTest(template = "floor_3x4x3")
+    public static void multiblockBrokenByPlayer(GameTestHelper h) {
+        var node = placeSolar(h);
+        int before = ghosts(h, node);
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        player.gameMode.destroyBlock(node);
+        int left = ghosts(h, node);
+        h.assertTrue(left == 0, left + " of " + before + " ghost blocks left after a player broke the main block");
+        h.assertTrue(h.getLevel().getBlockState(node).isAir(), "main block gone: " + h.getLevel().getBlockState(node));
+        h.assertTrue(nodeGone(h, node), "node removed");
+        h.succeed();
+    }
+
+    /** A survival player breaking one of the ghost blocks: the whole device goes (1.12). */
+    @GameTest(template = "floor_3x4x3")
+    public static void ghostBrokenByPlayer(GameTestHelper h) {
+        var node = placeSolar(h);
+        int before = ghosts(h, node);
+        net.minecraft.core.BlockPos ghost = null;
+        for (var p : net.minecraft.core.BlockPos.betweenClosed(node.offset(-4, -2, -4), node.offset(4, 4, 4)))
+            if (h.getLevel().getBlockState(p).is(mods.eln.registry.ElnRegistry.GHOST_BLOCK.get())) {
+                ghost = p.immutable();
+                break;
+            }
+        h.assertTrue(ghost != null, "a ghost block");
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        player.gameMode.destroyBlock(ghost);
+        var g = ghost;
+        h.succeedWhen(() -> {
+            int left = ghosts(h, node);
+            h.assertTrue(left == 0, left + " of " + before + " ghost blocks left after a player broke one");
+            h.assertTrue(h.getLevel().getBlockState(node).isAir(), "main block gone: " + h.getLevel().getBlockState(node));
+            h.assertTrue(nodeGone(h, node), "node removed");
+        });
+    }
 }

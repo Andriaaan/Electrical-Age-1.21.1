@@ -275,16 +275,22 @@ public abstract class TransparentNodeElement implements GhostObserver, IPlayer, 
     }
 
     public void onBreakElement() {
-        if (useUuid()) stop(uuid);
-
-        if (transparentNodeDescriptor.hasGhostGroup()) {
-            Eln.ghostManager.removeObserver(node.coordonate);
-            Eln.ghostManager.removeGhostAndBlockWithObserver(node.coordonate);
-            //transparentNodeDescriptor.getGhostGroup(front).erase(node.coordonate);
-        }
+        removeWorldParts();
         node.dropInventory(getInventory());
         node.dropElement(node.removedByPlayer);
 
+    }
+
+    /**
+     * Stops the device's client effects and removes its ghost blocks (the rest of a multiblock). On breaking, and on
+     * self-destruction, where the block's removal no longer reaches onBreakElement (the node is already destructing).
+     */
+    public void removeWorldParts() {
+        if (useUuid()) stop(uuid);
+        if (transparentNodeDescriptor.hasGhostGroup()) {
+            Eln.ghostManager.removeObserver(node.coordonate);
+            Eln.ghostManager.removeGhostAndBlockWithObserver(node.coordonate);
+        }
     }
 
     public ItemStack getDropItemStack() {

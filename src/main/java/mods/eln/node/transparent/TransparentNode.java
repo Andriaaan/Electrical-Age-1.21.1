@@ -244,6 +244,17 @@ public class TransparentNode extends Node {
                 dropItem(element.getDropItemStack());
     }
 
+    /**
+     * A device destroying itself (a ghost block broken, no support left, an explosion) takes its ghost blocks with it:
+     * NodeBase removes the block after marking the node destructing, so NodeBlockEntity.setRemoved skips
+     * onBreakBlock (and with it onBreakElement, which removed them in 1.12). Drops stay as they were.
+     */
+    @Override
+    public void physicalSelfDestruction(float explosionStrength) {
+        if (!isDestructing() && element != null) element.removeWorldParts();
+        super.physicalSelfDestruction(explosionStrength);
+    }
+
     @Override
     public String getNodeUuid() {
 
