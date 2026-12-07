@@ -73,6 +73,12 @@ follow the client's language.
   `TransparentNode.physicalSelfDestruction`; smoke tests `multiblock*`, `ghostBroken*`.
 - A device broken by a player in creative dropped itself (the breaking player was never passed on). It no longer
   does, whichever block of it is broken; its contents still drop, as a vanilla chest's. `TransparentNodeBlock`.
+- EA pipes could not take water from the oil pump: the pump only had the fluid capability, and EA pipes join only
+  fluid-core ports (as on the boiler and the steam turbine). The pump now has an outlet with a port on each side and on
+  top; it pushes its tank's water into it up to 8 bar (`OilPumpElement.HEAD_PA`, under iron pipe's 10 bar working
+  pressure). New NBT keys `outletW`, `outletA`, `outletU` (old saves start with an empty outlet). Crude still leaves
+  only by bucket or the capability (other mods' pipes): the fluid core carries water, steam and air. The column base,
+  its segments and the flare stack have no ports either. GameTest `oil_pump_pipe_to_boiler`.
 
 ## GameTests
 

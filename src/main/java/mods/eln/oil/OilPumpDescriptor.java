@@ -12,7 +12,7 @@ import java.util.List;
  * 26.x oil (notes/oil): the pump. Sits on a column of well casing; if the casing's bottom reaches an oil lake it pumps
  * from the lake's record, if it reaches water it pumps water (Baughn: "yes", for the boiler). It runs at its nominal
  * power while its tank has room; the flow is power / energy per mB: lift (m g h at EA's fuel scale, tiny) plus 5% of
- * crude's heat value (the overhead), or a flat 20 J/mB for water. Placeholder model: the compressor's.
+ * crude's heat value (the overhead), or a flat 20 J/mB for water. Water also leaves by EA pipe (OilPumpElement's outlet).
  */
 public class OilPumpDescriptor extends TransparentNodeDescriptor {
     /** Real litres per game mB (design v2's litresPerMilliBucket, = Eln.fuelHeatValueFactor). */
@@ -64,5 +64,6 @@ public class OilPumpDescriptor extends TransparentNodeDescriptor {
         list.add(String.format("%.0f V, %.0f W: about %.0f buckets of crude an hour", nominalU, nominalP,
             nominalP / energyPerMb(false, 40) * 3.6));
         list.add("Place on well casing that reaches an oil lake or water");
+        list.add("Water leaves by pipe (sides or top); crude by bucket");
     }
 }

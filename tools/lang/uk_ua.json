@@ -969,5 +969,6 @@
   "there's a valve there already": "там уже є клапан",
   "too far from it": "занадто далеко",
   "tunnel": "тунель",
-  "value in kJ": "значення в кДж"
+  "value in kJ": "значення в кДж",
+  "Outlet pressure": "Тиск на виході"
 }

@@ -31,6 +31,7 @@ public final class OilCases {
         cases.add(new Separator());
         cases.add(new Pump(false));
         cases.add(new Pump(true));
+        cases.add(new PumpToBoiler());
         cases.add(new Boiler());
         cases.add(new SteamTurbine());
         cases.add(new TurbineLoadDrop());
@@ -272,8 +273,9 @@ public final class OilCases {
 
         public void measure(TestContext ctx) {
             var tank = (mods.eln.fluid.ElementFluidHandler) pump.getFluidHandler();
-            int got = tank.getFluidAmount();
-            var fluid = tank.getFluid().getFluid();
+            // (water also goes on into the outlet, for pipes)
+            int got = tank.getFluidAmount() + (int) Math.round(pump.outlet.mLiquid() / mods.eln.sim.fluid.EaUnits.KG_PER_MB_WATER);
+            var fluid = tank.getFluid().isEmpty() && pump.outlet.mLiquid() > 0 ? net.minecraft.world.level.material.Fluids.WATER : tank.getFluid().getFluid();
             BlockPos under = ctx.at(2, 0, 1).below();
             ctx.line("oil: pump " + (water ? "water" : "lake") + ": " + got + " mB in 5 s, " + pump.getWaila() + ", at(under) "
                 + ReservoirData.get(ctx.level()).at(under) + ", block under " + ctx.level().getBlockState(under) + ", casing " + ctx.level().getBlockState(ctx.at(2, 0, 1)));
@@ -285,6 +287,55 @@ public final class OilCases {
                 ctx.check("oil: the lake lost what the tank gained", before - r.amount() == got, (before - r.amount()) + " vs " + got);
                 ReservoirData.get(ctx.level()).remove(r);
             }
+        }
+    }
+
+    /**
+     * The pump on well casing over water, an iron pipe from its top up, east and down into an empty boiler's top port:
+     * the pipe carries the pumped water into the boiler (the pump had no fluid ports before; pipes could not join it).
+     */
+    static final class PumpToBoiler implements TestCase {
+        mods.eln.oil.OilPumpElement pump;
+        mods.eln.oil.BoilerElement boiler;
+        BlockPos first;
+
+        public String id() {
+            return "oil_pump_pipe_to_boiler";
+        }
+
+        public int width() {
+            return 6;
+        }
+
+        public int ticks() {
+            return 600;
+        }
+
+        public void build(TestContext ctx) {
+            BlockPos casing = ctx.at(2, 0, 1);
+            ctx.level().setBlock(casing, mods.eln.oil.OilWorldgen.WELL_CASING.get().defaultBlockState(), 3);
+            ctx.level().setBlock(casing.below(), Blocks.WATER.defaultBlockState(), 3);
+            Wp10aCases.Layout l = new Wp10aCases.Layout(ctx, width());
+            pump = (mods.eln.oil.OilPumpElement) l.device(0 + (81 << 6), 2, 1);
+            l.feed(ctx.at(2, 1, 1), pump.front.left().getInverse());   // (west: the boiler is east)
+            boiler = (mods.eln.oil.BoilerElement) l.device(8 + (82 << 6), 4, 1);
+            boiler.fromTanks(0, 0);
+            boiler.showTanks();
+            first = ctx.at(2, 2, 1);
+            PipeCases.lay(ctx, first, 0, 8, 0, 8, 8, 8, 8, 16, 8, 8);           // up out of the pump, then east
+            PipeCases.lay(ctx, ctx.at(3, 2, 1), 0, 0, 8, 8, 16, 8, 8);
+            PipeCases.lay(ctx, ctx.at(4, 2, 1), 0, 0, 8, 8, 8, 8, 8, 8, 0, 8);   // east in, then down into the boiler
+        }
+
+        public void measure(TestContext ctx) {
+            var n = PipeCases.node(ctx, first);
+            var net = mods.eln.fluid.FluidWorld.networkOf(pump.outlet);
+            ctx.line("oil: pump to boiler: pump " + pump.getWaila() + ", boiler " + boiler.getWaila());
+            ctx.check("oil: the pump, the pipe and the boiler are one network", net != null && net == mods.eln.fluid.FluidWorld.networkOf(boiler.vessel)
+                && n != null && net == mods.eln.fluid.FluidWorld.networkOf(((mods.eln.node.voxel.PipePart) n.parts.get(0)).fluid), "" + net);
+            ctx.check("oil: the pipe carried the pumped water into the boiler", boiler.tanks.water() > 500, boiler.tanks.water() + " mB");
+            ctx.check("oil: the outlet stays under the pump's head", pump.outlet.P() <= mods.eln.oil.OilPumpElement.HEAD_PA * 1.05,
+                String.format("%.2f bar", pump.outlet.P() / 1e5));
         }
     }
 

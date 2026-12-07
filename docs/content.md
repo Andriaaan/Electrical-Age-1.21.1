@@ -54,7 +54,8 @@ oil, residue). `oil/OilWorldgen.java` registers the oil lake structure and its p
 lakes) and well casing. Lake records are the saved data `eln:oil_reservoirs` (`ReservoirData`; codec fields
 `next_id`, `reservoirs`, `keys`), kept in step with the blocks by `Reservoirs`. Devices (oil pump, boiler,
 fractionating column, flare stack, electric heater, steam generator) are registered in `registry/batch/Wp10aContent`.
-Tests: `gametest/cases/OilCases`. The tar sand separator's list is `Eln.separatorRecipes`.
+The pump's water also leaves by EA pipe (an outlet with ports on its sides and top); crude, the column's
+cuts and the flare stack's input go by bucket or the fluid capability only. Tests: `gametest/cases/OilCases`. The tar sand separator's list is `Eln.separatorRecipes`.
 
 ## Entities
 

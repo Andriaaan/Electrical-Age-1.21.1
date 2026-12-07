@@ -25,11 +25,27 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+import mods.eln.fluid.FluidWorld;
+import mods.eln.sim.fluid.EaUnits;
+import mods.eln.sim.fluid.FluidDevice;
+import mods.eln.sim.fluid.FluidNode;
+import mods.eln.sim.fluid.Water;
+
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-/** The pump (OilPumpDescriptor): electrical load + resistor; a slow process finds its source and moves fluid. */
-public class OilPumpElement extends TransparentNodeElement {
+/**
+ * The pump (OilPumpDescriptor): electrical load + resistor; a slow process finds its source and moves fluid into its
+ * tank. Water also leaves by EA pipe: an outlet (a fluid-core node) with a port on each side and on top, which the pump
+ * keeps topped up from its tank up to {@link #HEAD_PA}. Crude only leaves by bucket or the fluid capability: the fluid
+ * core carries water, steam and air only.
+ */
+public class OilPumpElement extends TransparentNodeElement implements FluidDevice {
+    /** The outlet: about a pipe block's worth; the pump pushes water into it up to this pressure (under iron's 10 bar). */
+    public static final double OUTLET_VOLUME = 0.0002, HEAD_PA = 8e5, PORT_K = 6e-11;
+    /** mB/s the pump moves at most from its tank into the outlet. */
+    public static final double OUTLET_FLOW = 1000;
     final OilPumpDescriptor desc;
     final NbtElectricalLoad load = new NbtElectricalLoad("load");
     final Resistor resistor = new Resistor(load, null);
@@ -43,6 +59,11 @@ public class OilPumpElement extends TransparentNodeElement {
     double rate;   // mB/s, for WAILA
     String status = "idle";
     int look;
+    /** Built in initialize; null before. */
+    public FluidNode outlet;
+    private double[] loaded;
+    private List<FluidPort> ports = List.of();
+    double outCarry;
 
     public OilPumpElement(TransparentNode node, TransparentNodeDescriptor d) {
         super(node, d);
@@ -119,6 +140,45 @@ public class OilPumpElement extends TransparentNodeElement {
     }
 
     @Override
+    public Object fluidLevel() {
+        return node.coordonate.dimention;
+    }
+
+    @Override
+    public List<FluidPort> fluidPorts() {
+        return ports;
+    }
+
+    /** Push the tank's water into the outlet while it is under the head (and has room for liquid). */
+    @Override
+    public void beforeFluidStep(double dt) {
+        int have = tank.getFluidAmount();
+        if (have <= 0 || !tank.getFluid().getFluid().isSame(Fluids.WATER) || outlet.P() >= HEAD_PA) {
+            outCarry = 0;
+            return;
+        }
+        double room = (outlet.volume * 0.95 - outlet.mLiquid() / Water.RHO_L) * Water.RHO_L / EaUnits.KG_PER_MB_WATER;
+        double n = Math.min(Math.min(have, room), OUTLET_FLOW * dt + outCarry);
+        int whole = (int) Math.floor(Math.max(0, n));
+        outCarry = Math.max(0, Math.min(1, n - whole));
+        if (whole <= 0) return;
+        tank.drain(whole, true);
+        EaUnits.addWater(outlet, whole * EaUnits.KG_PER_MB_WATER, Water.T_AMBIENT, false);
+    }
+
+    @Override
+    public void connectJob() {
+        super.connectJob();
+        if (outlet != null) FluidWorld.add(this);
+    }
+
+    @Override
+    public void disconnectJob() {
+        super.disconnectJob();
+        FluidWorld.remove(this);
+    }
+
+    @Override
     public ElectricalLoad getElectricalLoad(Direction side, LRDU lrdu) {
         return load;
     }
@@ -148,6 +208,18 @@ public class OilPumpElement extends TransparentNodeElement {
     public void initialize() {
         desc.cable.applyTo(load);
         resistor.setR(desc.resistorR);
+        var c = node.coordonate;
+        outlet = new FluidNode(OUTLET_VOLUME, c.y, 1.0, false);
+        if (loaded != null) {
+            outlet.mWater = loaded[0];
+            outlet.mAir = loaded[1];
+            outlet.energy = loaded[2];
+            outlet.update();
+        } else outlet.fill(0, Water.P_ATM, Water.T_AMBIENT);
+        long pos = c.pos().asLong();
+        // (draw 0: the outlet gives liquid first; not underneath, where the well casing is)
+        ports = List.of(new FluidPort(outlet, pos, 1, 0, PORT_K), new FluidPort(outlet, pos, 2, 0, PORT_K),
+            new FluidPort(outlet, pos, 3, 0, PORT_K), new FluidPort(outlet, pos, 4, 0, PORT_K), new FluidPort(outlet, pos, 5, 0, PORT_K));
         connect();
     }
 
@@ -166,6 +238,11 @@ public class OilPumpElement extends TransparentNodeElement {
         super.writeToNBT(nbt);
         tank.writeToNBT(nbt, "tank");
         nbt.putDouble("carry", carry);
+        if (outlet != null) {
+            nbt.putDouble("outletW", outlet.mWater);
+            nbt.putDouble("outletA", outlet.mAir);
+            nbt.putDouble("outletU", outlet.energy);
+        }
     }
 
     @Override
@@ -173,6 +250,8 @@ public class OilPumpElement extends TransparentNodeElement {
         super.readFromNBT(nbt);
         tank.readFromNBT(nbt, "tank");
         carry = mods.eln.compat.Nbt.getDoubleOr(nbt, "carry", 0);
+        if (nbt.contains("outletW"))
+            loaded = new double[]{mods.eln.compat.Nbt.getDoubleOr(nbt, "outletW", 0), mods.eln.compat.Nbt.getDoubleOr(nbt, "outletA", 0), mods.eln.compat.Nbt.getDoubleOr(nbt, "outletU", 0)};
     }
 
     @Override
@@ -182,6 +261,7 @@ public class OilPumpElement extends TransparentNodeElement {
         info.put(I18N.tr("Flow"), String.format("%.1f mB/s", rate));
         info.put(I18N.tr("Tank"), tank.getFluidAmount() + " / " + tank.getCapacity() + " mB");
         info.put(I18N.tr("Power consumption"), Utils.plotPower("", resistor.getP()));
+        if (outlet != null) info.put(I18N.tr("Outlet pressure"), String.format("%.2f bar", outlet.P() / 1e5));
         return info;
     }
 }
