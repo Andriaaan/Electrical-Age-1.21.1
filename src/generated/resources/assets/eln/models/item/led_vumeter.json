@@ -1,8 +1,8 @@
 {
-  "loader": "neoforge:separate_transforms",
   "base": {
     "parent": "eln:item/led_vumeter_3d"
   },
+  "loader": "neoforge:separate_transforms",
   "perspectives": {
     "gui": {
       "parent": "eln:item/led_vumeter_icon"

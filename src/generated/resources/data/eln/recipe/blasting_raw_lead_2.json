@@ -1,11 +1,13 @@
 {
   "type": "minecraft:blasting",
+  "category": "misc",
   "cookingtime": 100,
   "experience": 0.7,
   "ingredient": {
     "item": "eln:raw_lead"
   },
   "result": {
+    "count": 1,
     "id": "eln:lead_ingot"
   }
 }

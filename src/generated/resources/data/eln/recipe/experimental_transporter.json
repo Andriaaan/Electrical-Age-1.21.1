@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "M": {
       "item": "eln:advanced_machine_block"
@@ -14,6 +15,7 @@
     " R "
   ],
   "result": {
+    "count": 1,
     "id": "eln:experimental_transporter"
   }
 }

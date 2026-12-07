@@ -9,6 +9,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "c": {
       "item": "eln:signal_cable"
@@ -29,6 +30,7 @@
     "cm "
   ],
   "result": {
+    "count": 1,
     "id": "eln:tachometer"
   }
 }

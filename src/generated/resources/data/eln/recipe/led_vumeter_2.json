@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "S": {
       "item": "eln:signal_cable"
@@ -17,6 +18,7 @@
     " S "
   ],
   "result": {
+    "count": 1,
     "id": "eln:led_vumeter"
   }
 }

@@ -24,6 +24,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "H": {
       "item": "eln:copper_thermal_cable"
@@ -47,6 +48,7 @@
     " M "
   ],
   "result": {
+    "count": 1,
     "id": "eln:gas_turbine"
   }
 }

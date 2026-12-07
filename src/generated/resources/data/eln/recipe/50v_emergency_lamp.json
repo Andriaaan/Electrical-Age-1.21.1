@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "b": {
       "item": "eln:portable_battery_pack"
@@ -20,6 +21,7 @@
     " g "
   ],
   "result": {
+    "count": 1,
     "id": "eln:50v_emergency_lamp"
   }
 }

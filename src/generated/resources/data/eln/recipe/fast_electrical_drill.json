@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/advanced"
@@ -20,6 +21,7 @@
     " P "
   ],
   "result": {
+    "count": 1,
     "id": "eln:fast_electrical_drill"
   }
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "item": "minecraft:iron_ingot"
@@ -23,6 +24,7 @@
     "IWI"
   ],
   "result": {
+    "count": 1,
     "id": "eln:50v_oil_pump"
   }
 }

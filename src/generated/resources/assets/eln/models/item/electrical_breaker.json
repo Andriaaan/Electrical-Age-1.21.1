@@ -1,8 +1,8 @@
 {
-  "loader": "neoforge:separate_transforms",
   "base": {
     "parent": "eln:item/electrical_breaker_3d"
   },
+  "loader": "neoforge:separate_transforms",
   "perspectives": {
     "gui": {
       "parent": "eln:item/electrical_breaker_icon"

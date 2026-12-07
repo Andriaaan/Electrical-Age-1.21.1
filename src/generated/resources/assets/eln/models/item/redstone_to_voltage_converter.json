@@ -1,8 +1,8 @@
 {
-  "loader": "neoforge:separate_transforms",
   "base": {
     "parent": "eln:item/redstone_to_voltage_converter_3d"
   },
+  "loader": "neoforge:separate_transforms",
   "perspectives": {
     "gui": {
       "parent": "eln:item/redstone_to_voltage_converter_icon"

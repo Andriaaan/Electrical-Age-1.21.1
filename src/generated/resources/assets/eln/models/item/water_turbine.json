@@ -1,8 +1,8 @@
 {
-  "loader": "neoforge:separate_transforms",
   "base": {
     "parent": "eln:item/water_turbine_3d"
   },
+  "loader": "neoforge:separate_transforms",
   "perspectives": {
     "gui": {
       "parent": "eln:item/water_turbine_icon"

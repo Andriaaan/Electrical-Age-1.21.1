@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "B": {
       "item": "eln:portable_battery"
@@ -20,6 +21,7 @@
     "IBI"
   ],
   "result": {
+    "count": 1,
     "id": "eln:portable_electrical_axe"
   }
 }

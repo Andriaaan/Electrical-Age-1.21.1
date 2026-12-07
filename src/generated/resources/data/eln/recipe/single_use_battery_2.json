@@ -9,6 +9,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "tag": "c:ingots/copper"
@@ -23,6 +24,7 @@
     "ppp"
   ],
   "result": {
+    "count": 1,
     "id": "eln:single_use_battery"
   }
 }

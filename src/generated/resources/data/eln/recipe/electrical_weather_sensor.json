@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "R": {
       "item": "minecraft:redstone"
@@ -14,6 +15,7 @@
     " r "
   ],
   "result": {
+    "count": 1,
     "id": "eln:electrical_weather_sensor"
   }
 }

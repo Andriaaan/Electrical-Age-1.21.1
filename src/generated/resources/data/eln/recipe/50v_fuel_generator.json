@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "A": {
       "item": "eln:analogic_regulator"
@@ -23,6 +24,7 @@
     "CMC"
   ],
   "result": {
+    "count": 1,
     "id": "eln:50v_fuel_generator"
   }
 }

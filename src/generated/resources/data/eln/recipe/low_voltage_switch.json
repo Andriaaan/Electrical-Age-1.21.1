@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "A": {
       "tag": "c:rubbers"
@@ -17,6 +18,7 @@
     "CAC"
   ],
   "result": {
+    "count": 1,
     "id": "eln:low_voltage_switch"
   }
 }

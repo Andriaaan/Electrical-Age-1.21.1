@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "a": {
       "tag": "c:circuits/advanced"
@@ -17,6 +18,7 @@
     "r r"
   ],
   "result": {
+    "count": 1,
     "id": "eln:electrical_fire_buzzer"
   }
 }

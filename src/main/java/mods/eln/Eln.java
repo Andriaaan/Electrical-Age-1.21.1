@@ -297,6 +297,7 @@ public class Eln {
         mods.eln.registry.ElnRegistry.register(modBus);
         mods.eln.oil.Oil.register(modBus);
         mods.eln.sound.ElnSounds.register(modBus);
+        mods.eln.datagen.ElnDataGen.register(modBus);
         mods.eln.node.voxel.CableConverter.register(); // six-node cables to voxel cables as chunks load (config)
         mods.eln.network.ServerPacketHandler.register();
         mods.eln.node.NodeServer nodeServer = new mods.eln.node.NodeServer();

@@ -16,6 +16,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "E": {
       "item": "eln:high_voltage_cable"
@@ -36,6 +37,7 @@
     " ME"
   ],
   "result": {
+    "count": 1,
     "id": "eln:generator"
   }
 }

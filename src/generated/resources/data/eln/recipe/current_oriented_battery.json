@@ -9,6 +9,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "B": {
       "item": "eln:cost_oriented_battery"
@@ -23,6 +24,7 @@
     "PPP"
   ],
   "result": {
+    "count": 1,
     "id": "eln:current_oriented_battery"
   }
 }

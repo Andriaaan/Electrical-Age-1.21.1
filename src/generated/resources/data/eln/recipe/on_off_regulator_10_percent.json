@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "item": "minecraft:iron_ingot"
@@ -14,6 +15,7 @@
     " I "
   ],
   "result": {
+    "count": 1,
     "id": "eln:on_off_regulator_10"
   }
 }

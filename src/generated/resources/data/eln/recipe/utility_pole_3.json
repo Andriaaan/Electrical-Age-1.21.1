@@ -24,6 +24,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "tag": "c:ingots/iron"
@@ -38,6 +39,7 @@
     " W "
   ],
   "result": {
+    "count": 1,
     "id": "eln:utility_pole"
   }
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/advanced"
@@ -14,6 +15,7 @@
     "C I"
   ],
   "result": {
+    "count": 1,
     "id": "eln:high_power_transmitter_antenna"
   }
 }

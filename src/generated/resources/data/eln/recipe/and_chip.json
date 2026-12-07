@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/basic"
@@ -14,6 +15,7 @@
     " c "
   ],
   "result": {
+    "count": 1,
     "id": "eln:and_chip"
   }
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "eln:low_voltage_cable"
@@ -14,6 +15,7 @@
     "PPP"
   ],
   "result": {
+    "count": 1,
     "id": "eln:cost_oriented_battery"
   }
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "eln:copper_coil"
@@ -13,6 +14,7 @@
     "III"
   ],
   "result": {
+    "count": 1,
     "id": "eln:dc_dc_converter"
   }
 }

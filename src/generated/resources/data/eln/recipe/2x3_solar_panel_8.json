@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "tag": "c:casings/machine_advanced"
@@ -14,6 +15,7 @@
     "I I"
   ],
   "result": {
+    "count": 1,
     "id": "eln:2x3_solar_panel"
   }
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "i": {
       "item": "minecraft:iron_ingot"
@@ -11,6 +12,7 @@
     "i"
   ],
   "result": {
+    "count": 1,
     "id": "eln:electrical_fuse_holder"
   }
 }

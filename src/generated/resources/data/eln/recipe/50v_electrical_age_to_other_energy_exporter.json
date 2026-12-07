@@ -9,6 +9,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/basic"
@@ -29,6 +30,7 @@
     "III"
   ],
   "result": {
+    "count": 1,
     "id": "eln:energy_converter_eln_to_other_lvublock"
   }
 }

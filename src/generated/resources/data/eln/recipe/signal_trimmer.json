@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "R": {
       "item": "minecraft:redstone"
@@ -20,6 +21,7 @@
     " c "
   ],
   "result": {
+    "count": 1,
     "id": "eln:signal_trimmer"
   }
 }

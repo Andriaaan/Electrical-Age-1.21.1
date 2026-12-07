@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/basic"
@@ -17,6 +18,7 @@
     "RCR"
   ],
   "result": {
+    "count": 1,
     "id": "eln:data_logger"
   }
 }

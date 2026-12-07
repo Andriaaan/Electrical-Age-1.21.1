@@ -32,6 +32,7 @@ public class ElnLang extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        add("key.categories.eln", "Electrical Age");
         add("key.eln.wrench", "Wrench (hold: a switch's screen on click; the chisel's brush menu)");
         add("item.eln.chisel.shape.cube", "cube");
         add("item.eln.chisel.shape.flat", "flat");
@@ -126,6 +127,19 @@ public class ElnLang extends LanguageProvider {
             add("fluid_type.eln." + c.id, c.display);
             if (c.bucket) add("item.eln." + c.id + "_bucket", c.display + " Bucket");
         }
+    }
+
+    private final Map<String, String> added = new java.util.HashMap<>();
+
+    /**
+     * 1.21.1: a block's item shares the block's key (block.eln.x), so items and blocks name the same key; the same
+     * name twice is one entry, different names still fail.
+     */
+    @Override
+    public void add(String key, String value) {
+        String was = added.putIfAbsent(key, value);
+        if (was == null) super.add(key, value);
+        else if (!was.equals(value)) throw new IllegalStateException("ElnLang: " + key + " is both '" + was + "' and '" + value + "'");
     }
 
     static String descriptorName(Object d) {

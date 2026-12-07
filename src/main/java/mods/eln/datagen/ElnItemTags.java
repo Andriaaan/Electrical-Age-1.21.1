@@ -10,7 +10,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.data.ItemTagsProvider;
+import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.List;
 import java.util.Map;
@@ -21,8 +24,9 @@ import java.util.concurrent.CompletableFuture;
  * addToOre calls of Wp12a/Wp12c), and each c:group/x tag in its c:group parent (convention tags).
  */
 public class ElnItemTags extends ItemTagsProvider {
-    public ElnItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
-        super(output, lookup, Eln.MODID);
+    public ElnItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
+                       CompletableFuture<TagsProvider.TagLookup<Block>> blockTags, ExistingFileHelper files) {
+        super(output, lookup, blockTags, Eln.MODID, files);
     }
 
     static Item itemOf(Object descriptor) {

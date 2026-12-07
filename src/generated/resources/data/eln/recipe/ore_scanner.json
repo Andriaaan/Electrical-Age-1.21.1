@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/basic"
@@ -20,6 +21,7 @@
     "IGI"
   ],
   "result": {
+    "count": 1,
     "id": "eln:ore_scanner"
   }
 }

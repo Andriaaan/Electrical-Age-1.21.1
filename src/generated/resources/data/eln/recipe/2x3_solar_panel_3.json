@@ -9,6 +9,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "tag": "c:storage_blocks/aluminum"
@@ -23,6 +24,7 @@
     "I I"
   ],
   "result": {
+    "count": 1,
     "id": "eln:2x3_solar_panel"
   }
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "eln:copper_plate"
@@ -23,6 +24,7 @@
     " s "
   ],
   "result": {
+    "count": 1,
     "id": "eln:lowpass_filter"
   }
 }

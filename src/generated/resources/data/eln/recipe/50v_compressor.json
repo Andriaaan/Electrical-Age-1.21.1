@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "F": {
       "tag": "c:plates/iron"
@@ -23,6 +24,7 @@
     "IcI"
   ],
   "result": {
+    "count": 1,
     "id": "eln:50v_compressor"
   }
 }

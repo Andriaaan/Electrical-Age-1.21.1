@@ -1,14 +1,14 @@
 {
   "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "eln:item/improved_flashlight"
-  },
   "overrides": [
     {
+      "model": "eln:item/improved_flashlight_on",
       "predicate": {
         "eln:lit": 1
-      },
-      "model": "eln:item/improved_flashlight_on"
+      }
     }
-  ]
+  ],
+  "textures": {
+    "layer0": "eln:item/improved_flashlight"
+  }
 }

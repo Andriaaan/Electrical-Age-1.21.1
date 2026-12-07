@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "B": {
       "item": "eln:advanced_machine_block"
@@ -23,6 +24,7 @@
     " P "
   ],
   "result": {
+    "count": 1,
     "id": "eln:auto_miner"
   }
 }

@@ -16,6 +16,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "tag": "c:storage_blocks/iron"
@@ -33,6 +34,7 @@
     "iIi"
   ],
   "result": {
+    "count": 1,
     "id": "eln:flywheel"
   }
 }

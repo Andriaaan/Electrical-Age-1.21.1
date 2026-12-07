@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/basic"
@@ -20,6 +21,7 @@
     "CII"
   ],
   "result": {
+    "count": 1,
     "id": "eln:50v_egg_incubator"
   }
 }

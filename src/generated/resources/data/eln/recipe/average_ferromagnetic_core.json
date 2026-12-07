@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "eln:cheap_ferromagnetic_core"
@@ -12,6 +13,7 @@
     "PCP"
   ],
   "result": {
+    "count": 1,
     "id": "eln:average_ferromagnetic_core"
   }
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "minecraft:iron_ingot"
@@ -11,6 +12,7 @@
     "C C"
   ],
   "result": {
+    "count": 1,
     "id": "eln:50v_iron_heating_corp"
   }
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "E": {
       "item": "eln:medium_voltage_cable"
@@ -20,6 +21,7 @@
     "IEI"
   ],
   "result": {
+    "count": 1,
     "id": "eln:200v_steam_turbine"
   }
 }

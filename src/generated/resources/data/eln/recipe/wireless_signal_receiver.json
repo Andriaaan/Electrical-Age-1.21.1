@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/basic"
@@ -16,6 +17,7 @@
     "ICI"
   ],
   "result": {
+    "count": 1,
     "id": "eln:wireless_signal_receiver"
   }
 }

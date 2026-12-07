@@ -33,8 +33,8 @@ configurations {
 }
 
 // The GameTests and datagen are not ported to 1.21.1 yet (generated resources are converted)
-sourceSets.main.java { exclude 'mods/eln/gametest/**', 'mods/eln/datagen/**' }
-sourceSets.main.kotlin { exclude 'mods/eln/gametest/**', 'mods/eln/datagen/**' }
+sourceSets.main.java { exclude 'mods/eln/gametest/**' }
+sourceSets.main.kotlin { exclude 'mods/eln/gametest/**' }
 
 // datagen output (P5) is part of the mod's resources
 sourceSets.main.resources { srcDir 'src/generated/resources' }
@@ -70,9 +70,9 @@ neoForge {
                 if (project.hasProperty('elnBenchNoRthCache')) systemProperty 'eln.bench.noRthCache', 'true'
             }
         }
-        // Datagen (P5): lang, item tags, recipes -> src/generated/resources (committed)
-        clientData {
-            clientData()
+        // Datagen (P5): lang, item tags, item models, recipes -> src/generated/resources (committed): ./gradlew runData
+        data {
+            data()
             programArguments.addAll '--mod', project.mod_id, '--all',
                 '--output', file('src/generated/resources/').getAbsolutePath(),
                 '--existing', file('src/main/resources/').getAbsolutePath()

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "B": {
       "item": "eln:portable_battery_pack"
@@ -20,6 +21,7 @@
     " I "
   ],
   "result": {
+    "count": 1,
     "id": "eln:improved_flashlight"
   }
 }

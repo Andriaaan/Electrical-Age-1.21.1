@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "M": {
       "item": "eln:electrical_motor"
@@ -23,6 +24,7 @@
     "cmc"
   ],
   "result": {
+    "count": 1,
     "id": "eln:rheostat"
   }
 }

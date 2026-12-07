@@ -12,6 +12,7 @@ changed is the layer between them and the game.
 | Unit and property tests (146) | `./gradlew test` |
 | Smoke GameTests on a headless server (registries, recipes, data, a placed device, multiblock breaking) | `./gradlew runGameTestServer` |
 | Render check: device gallery screenshots in a flat world (`runs/visualCheck/screenshots`) | `./gradlew runVisualCheck` |
+| Datagen: lang, item tags, item models and block states, recipes into `src/generated/resources` (committed) | `./gradlew runData` |
 | Dev client / server | `./gradlew runClient` / `./gradlew runServer` |
 
 Only JDK 21 is needed. Kotlin and commons-math are bundled in the jar (jarJar); dev runs get them through
@@ -34,7 +35,7 @@ Only JDK 21 is needed. Kotlin and commons-math are bundled in the jar (jarJar); 
 | E-Coal armour | An `ArmorMaterial` registry entry, `ElectricalArmor extends ArmorItem`; texture `textures/models/armor/ecoal_layer_*.png` | `registry/batch/Wp12dContent.java` |
 | Config | `ModConfig.Type.SERVER` (synced to clients), file `eln-synced.toml` | `Eln.java` |
 | Kit recipes | 1.21.1 `CustomRecipe` (recipe book: `getIngredients`/`getResultItem`) | `node/voxel/CableKitRecipes.java`, `PipeKitRecipes.java` |
-| Data | Converted by `script/convert_resources_1_21_1.py` (recipe ingredients as objects, item models, recipe advancements, voxel blockstates); ore features (`worldgen/configured_feature`), ore loot tables, the block atlas (item textures included) and the schematic icon pack's `pack.mcmeta` by hand | |
+| Data | `src/generated/resources` comes from datagen (`./gradlew runData`, `datagen/`) in the 1.21.1 formats: 1.21.1 recipe builders, item models instead of item definitions (separate_transforms for 3D devices, an `eln:lit` override for flashlights), the voxel blockstate on its geometry loader. Rerun it after changing items, recipes or lang and commit the output. Hand-written data in `src/main/resources` was converted once: ore features (`worldgen/configured_feature`), ore loot tables, the block atlas (item textures included), the schematic icon pack's `pack.mcmeta`. `script/convert_resources_1_21_1.py` converts 26.x-format files (when taking data over from the 26.x port) | `datagen/` |
 
 ## Jade and JEI
 
@@ -63,7 +64,5 @@ config library).
 
 - The 26.x GameTest suite (`mods.eln.gametest`, about 12 700 lines on the 26.x GameTest API) and its `/elnlab` command.
   `mods.eln.smoke` holds 1.21.1 smoke tests meanwhile.
-- Datagen (`mods.eln.datagen`): the committed output in `src/generated/resources` is the 26.3 output converted by the
-  script. After changing items, recipes or lang, update the JSON by hand (or port datagen).
 
 These directories stay in the tree, excluded from the build in `build.gradle`.

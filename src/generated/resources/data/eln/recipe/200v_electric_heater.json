@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "eln:advanced_machine_block"
@@ -20,6 +21,7 @@
     "ItI"
   ],
   "result": {
+    "count": 1,
     "id": "eln:200v_electric_heater"
   }
 }

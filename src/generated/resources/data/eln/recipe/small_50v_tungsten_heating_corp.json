@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "eln:tungsten_cable"
@@ -11,6 +12,7 @@
     "C C"
   ],
   "result": {
+    "count": 1,
     "id": "eln:small_50v_tungsten_heating_corp"
   }
 }

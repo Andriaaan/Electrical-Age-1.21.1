@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "tag": "c:ingots/alloy"
@@ -23,6 +24,7 @@
     "IWI"
   ],
   "result": {
+    "count": 1,
     "id": "eln:200v_oil_pump"
   }
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "D": {
       "item": "eln:small_passive_thermal_dissipator"
@@ -16,6 +17,7 @@
     " D "
   ],
   "result": {
+    "count": 1,
     "id": "eln:small_active_thermal_dissipator"
   }
 }

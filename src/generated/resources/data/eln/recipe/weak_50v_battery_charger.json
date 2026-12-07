@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "item": "minecraft:iron_ingot"
@@ -17,6 +18,7 @@
     "RcR"
   ],
   "result": {
+    "count": 1,
     "id": "eln:weak_50v_battery_charger"
   }
 }

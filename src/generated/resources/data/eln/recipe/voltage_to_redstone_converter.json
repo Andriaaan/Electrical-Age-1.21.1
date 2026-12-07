@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/basic"
@@ -15,6 +16,7 @@
     "CTR"
   ],
   "result": {
+    "count": 1,
     "id": "eln:voltage_to_redstone_converter"
   }
 }

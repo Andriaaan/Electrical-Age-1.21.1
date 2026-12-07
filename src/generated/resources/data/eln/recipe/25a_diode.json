@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "D": {
       "item": "eln:10a_diode"
@@ -11,6 +12,7 @@
     "D"
   ],
   "result": {
+    "count": 1,
     "id": "eln:25a_diode"
   }
 }

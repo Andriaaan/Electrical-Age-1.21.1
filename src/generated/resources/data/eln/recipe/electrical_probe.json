@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "eln:signal_cable"
@@ -12,6 +13,7 @@
     "SCS"
   ],
   "result": {
+    "count": 1,
     "id": "eln:electrical_probe"
   }
 }

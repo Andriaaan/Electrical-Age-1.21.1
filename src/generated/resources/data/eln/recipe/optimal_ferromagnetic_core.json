@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "eln:average_ferromagnetic_core"
@@ -14,6 +15,7 @@
     "P"
   ],
   "result": {
+    "count": 1,
     "id": "eln:optimal_ferromagnetic_core"
   }
 }

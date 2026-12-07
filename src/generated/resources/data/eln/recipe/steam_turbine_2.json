@@ -27,6 +27,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "A": {
       "tag": "c:storage_blocks/aluminum"
@@ -44,6 +45,7 @@
     " M "
   ],
   "result": {
+    "count": 1,
     "id": "eln:steam_turbine"
   }
 }

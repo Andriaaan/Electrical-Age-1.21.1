@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "item": "eln:copper_cable"
@@ -11,6 +12,7 @@
     "CCC"
   ],
   "result": {
+    "count": 1,
     "id": "eln:ground_cable"
   }
 }

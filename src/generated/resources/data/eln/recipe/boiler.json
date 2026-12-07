@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "B": {
       "item": "minecraft:bucket"
@@ -20,6 +21,7 @@
     "ItI"
   ],
   "result": {
+    "count": 1,
     "id": "eln:boiler"
   }
 }

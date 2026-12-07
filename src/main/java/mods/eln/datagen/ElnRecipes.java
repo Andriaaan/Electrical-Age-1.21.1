@@ -837,7 +837,7 @@ public final class ElnRecipes extends ElnRecipesBase {
         var steel = OreDictTags.tag("ingotSteel");
         for (var t : new String[]{"ingotAluminum", "ingotSteel"}) {
             addRecipeIf(findItemStack("Utility Pole"),
-                new ICondition[]{new NotCondition(new TagEmptyCondition<>(OreDictTags.tag(t)))},
+                new ICondition[]{new NotCondition(new TagEmptyCondition(OreDictTags.tag(t)))},
                 "WWW",
                 "IWI",
                 " W ",
@@ -849,7 +849,7 @@ public final class ElnRecipes extends ElnRecipesBase {
         // pack never loaded this fallback (it had aluminium). On 26.x without those mods it is the default, so the
         // logs the other variants use are keyed in (26.x port fix).
         addRecipeIf(findItemStack("Utility Pole"),
-            new ICondition[]{new TagEmptyCondition<>(aluminum), new TagEmptyCondition<>(steel)},
+            new ICondition[]{new TagEmptyCondition(aluminum), new TagEmptyCondition(steel)},
             "WWW",
             "IWI",
             " W ",

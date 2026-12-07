@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/basic"
@@ -15,6 +16,7 @@
     "TCS"
   ],
   "result": {
+    "count": 1,
     "id": "eln:redstone_to_voltage_converter"
   }
 }

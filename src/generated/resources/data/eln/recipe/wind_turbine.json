@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "B": {
       "item": "eln:machine_block"
@@ -17,6 +18,7 @@
     " B "
   ],
   "result": {
+    "count": 1,
     "id": "eln:wind_turbine"
   }
 }

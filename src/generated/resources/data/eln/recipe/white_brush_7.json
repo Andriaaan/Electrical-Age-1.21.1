@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "category": "misc",
   "ingredients": [
     {
       "item": "minecraft:pink_wool"
@@ -14,6 +15,7 @@
         "life": 0
       }
     },
+    "count": 1,
     "id": "eln:white_brush"
   }
 }

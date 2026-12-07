@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/advanced"
@@ -13,6 +14,7 @@
     "PCP"
   ],
   "result": {
+    "count": 1,
     "id": "eln:e_coal_helmet"
   }
 }

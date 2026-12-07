@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:circuits/advanced"
@@ -20,6 +21,7 @@
     " c "
   ],
   "result": {
+    "count": 1,
     "id": "eln:800v_defence_turret"
   }
 }
