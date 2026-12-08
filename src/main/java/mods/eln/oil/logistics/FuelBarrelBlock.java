@@ -29,7 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 /**
- * The fuel barrel: a 256 L steel drum of one liquid (crude, a cut, water...; 1 mB = 1 L). Buckets fill and empty it;
+ * The fuel barrel: a 256 L steel drum of one liquid (crude, a cut, water...; 1 L = 1000 mB). Buckets fill and empty it;
  * pipes of any kind reach it through the fluid capability on every side. It keeps its contents when broken. Its sight
  * gauge faces the player who set it down (FACING; client: FluidStoreRender).
  */

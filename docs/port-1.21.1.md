@@ -86,14 +86,14 @@ EA's own pipes are fluid-core pipes: they carry water, steam and air only, so cr
 machines but buckets. `oil/logistics/` adds two plain blocks (not EA nodes) that work through the fluid capability:
 
 - Fuel pipe (`eln:fuel_pipe`, 6 from iron, copper, iron): joins other fuel pipes and any block with the fluid
-  capability (EA machines, fuel barrels, other mods' tanks). It holds nothing; a side set to extract pulls up to 100 mB a
+  capability (EA machines, fuel barrels, other mods' tanks). It holds nothing; a side set to extract pulls up to 1000 mB (1 L) a
   tick from its block and hands it round the network's connected blocks in turn (`FuelPipeEntity`), so liquids never
   mix. An empty hand on a side cycles it: connected, extract, off (between two pipes: connected, off). The sides are
   block state (`north`..`down`: none, connected, extract, disabled), refreshed by the server on neighbour changes and
   every 2 s (an EA machine's node may come up after the pipe).
-- Fuel barrel (`eln:fuel_barrel`, iron and a bucket): a 256 L steel drum (1 mB = 1 L; a real drum is 208 L, 256 is
+- Fuel barrel (`eln:fuel_barrel`, iron and a bucket): a 256 L steel drum (1 L = 1000 mB, so a bucket is 1 L; a real drum is 208 L, 256 is
   rounder for the game) of one liquid, set down facing the player. Buckets fill and empty it, the comparator reads it,
-  and it keeps its contents when broken (data component `eln:fluid`, loot `copy_components`). A sight gauge on the
+  and it keeps its contents when broken (data component `eln:liquid`, loot `copy_components`). A sight gauge on the
   front shows the level.
 - Storage tank (`eln:storage_tank`, 6 iron blocks and 3 barrels): a 5000 L (5 m³) horizontal tank, 3 blocks long, 2
   wide and 2 high (a real one of 5 m³ is 2.8 m long, 1.6 m across), on two saddles, with dished heads, a manhole and a
@@ -103,6 +103,10 @@ machines but buckets. `oil/logistics/` adds two plain blocks (not EA nodes) that
   Breaking any block takes the whole tank and drops one item with the liquid in it (none in creative).
 - The stackable 1x1 fuel tank of the first version is gone: `eln:fuel_tank` is an alias of `eln:fuel_barrel`, so placed
   ones load as barrels (with their liquid, cut to 256 L) and items become barrels.
+- Units: 1 L = 1000 mB (a bucket is 1 L). The round-barrel build first counted 1 mB as 1 L (256 mB barrels, which took
+  no bucket); saves now carry `units` = 1 and items `eln:liquid`. Older saves and `eln:fluid` items are converted by
+  `FluidStoreEntity.fromOld`: an amount up to the old capacity in litres (256 a barrel, 5000 a tank) was litres and is
+  multiplied by 1000; a larger one comes from the first build (real mB) and stays. GameTest `fuel_tank_loads_as_barrel`.
 - Barrels and the tank are round: their models are built in code (geometry loader `eln:fluid_store`,
   `client/render/StoreModel`, shapes in `StoreShapes`, smooth normals). They send their tank to clients (at most every
   4 ticks) for `client/render/FluidStoreRender`, which draws the liquid's still texture and tint on the gauge glass.

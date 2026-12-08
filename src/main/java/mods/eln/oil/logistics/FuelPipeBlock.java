@@ -64,8 +64,8 @@ public class FuelPipeBlock extends Block implements EntityBlock {
     public static final EnumProperty<Side> UP = EnumProperty.create("up", Side.class);
     public static final EnumProperty<Side> DOWN = EnumProperty.create("down", Side.class);
 
-    /** mB per tick each extracting side moves at most. */
-    public static final int RATE = 100;
+    /** mB per tick each extracting side moves at most: a bucket (1 L) a tick, 20 L/s; a barrel in 13 s. */
+    public static final int RATE = 1000;
 
     public static EnumProperty<Side> prop(Direction d) {
         return switch (d) {
@@ -225,7 +225,7 @@ public class FuelPipeBlock extends Block implements EntityBlock {
             super.appendHoverText(stack, ctx, lines, flag);
             lines.add(Component.literal(I18N.tr("Moves any liquid: crude, fuels, water")));
             lines.add(Component.literal(I18N.tr("Empty hand on a side: connected, extract, off")));
-            lines.add(Component.literal(I18N.tr("Up to %1$ mB/s from each extracting side", RATE * 20)));
+            lines.add(Component.literal(I18N.tr("Up to %1$ L/s from each extracting side", RATE * 20 / FluidStoreEntity.MB_PER_L)));
         }
     }
 }

@@ -58,8 +58,9 @@ public final class FuelScene {
         setLiquid(level, o.offset(11, 0, 2), Oil.Cut.DIESEL.source.get(), 256);
     }
 
-    /** Exactly amount of the liquid in the fluid store at pos. */
-    static void setLiquid(ServerLevel level, BlockPos pos, Fluid fluid, int amount) {
+    /** Exactly so many litres of the liquid in the fluid store at pos. */
+    static void setLiquid(ServerLevel level, BlockPos pos, Fluid fluid, int litres) {
+        int amount = litres * FluidStoreEntity.MB_PER_L;
         if (!(level.getBlockEntity(pos) instanceof FluidStoreEntity be)) return;
         be.tank.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE);
         be.tank.fill(new FluidStack(fluid, amount), IFluidHandler.FluidAction.EXECUTE);

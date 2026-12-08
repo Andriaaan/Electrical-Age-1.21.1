@@ -14,8 +14,8 @@ import net.minecraft.world.level.block.Block;
  * look, 2 blocks wide to their right and 2 high, with the liquid it carries.
  */
 public class StorageTankItem extends FluidStoreItem {
-    public StorageTankItem(Block block, Properties p, String... lines) {
-        super(block, p, lines);
+    public StorageTankItem(Block block, Properties p, int oldLitres, String... lines) {
+        super(block, p, oldLitres, lines);
     }
 
     @Override

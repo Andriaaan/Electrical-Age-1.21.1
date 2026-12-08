@@ -207,7 +207,7 @@ public class StorageTankBlock extends Block implements EntityBlock {
                 try {
                     ItemStack drop = new ItemStack(FuelLogistics.STORAGE_TANK_ITEM.get());
                     if (level.getBlockEntity(c) instanceof StorageTankEntity be && !be.tank.isEmpty())
-                        drop.set(FuelLogistics.FLUID.get(), SimpleFluidContent.copyOf(be.tank.getFluid()));
+                        drop.set(FuelLogistics.LIQUID.get(), SimpleFluidContent.copyOf(be.tank.getFluid()));
                     for (var e : layout(c, state.getValue(FACING))) {
                         BlockPos p = e.getKey();
                         if (!p.equals(pos) && level.getBlockState(p).equals(e.getValue()))
