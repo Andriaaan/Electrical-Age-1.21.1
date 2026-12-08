@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-08T20:11:04.545380037	Recipes
+// 1.21.1	2026-12-08T23:20:37.418864598	Recipes
 f7e7a229beb9033927a403118c24df0a08ec13aa data/eln/advancement/recipes/misc/10a_diode.json
 c0e0f374c8cf449ed8834a94f9779ca2e17b7c97 data/eln/advancement/recipes/misc/200v_active_thermal_dissipator.json
 dd78e98a84d67f1e79c9fcbe4d4e7c047fc89f9d data/eln/advancement/recipes/misc/200v_battery_charger.json
@@ -439,7 +439,7 @@ ba7f06295e596460b3a947da0e85303d19bb5ad2 data/eln/recipe/e_coal_boots.json
 e88ea91aa044c64cbecba13dcffe471d5251ac1e data/eln/recipe/e_coal_chestplate.json
 c73a730c7568b502c18f7e4006d3d0a65c80bec7 data/eln/recipe/e_coal_helmet.json
 69f4eccd74873903b45d293753ecdf0229113424 data/eln/recipe/e_coal_leggings.json
-7752c787722616b82a0a33f0cc013078694bf62a data/eln/recipe/electric_arc_furnace.json
+61267c71b1a45e7136e141468a8333e7ff54262b data/eln/recipe/electric_arc_furnace.json
 6aeadd5d8730d403f539c204d77a7479619a6885 data/eln/recipe/electrical_anemometer_sensor.json
 2c07e30cfd3712978f80f6a97a759674a4ea7f3c data/eln/recipe/electrical_breaker.json
 04ed2dc838703779a7fa105479fd966cb48ae1bf data/eln/recipe/electrical_daylight_sensor.json

@@ -12,7 +12,7 @@ import java.util.List;
 import static mods.eln.i18n.I18N.tr;
 
 /**
- * The electric arc furnace: a single block on 200 V. An arc from graphite electrodes melts pig iron and burns off its
+ * The electric arc furnace: a single block on 800 V. An arc from graphite electrodes melts pig iron and burns off its
  * excess carbon: one pig iron and JOULES_PER_STEEL make one steel ingot, wearing the electrode by one use. Model:
  * tools/models/metallurgy.py (arcfurnace).
  */

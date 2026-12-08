@@ -145,7 +145,7 @@ public final class ElnRecipes extends ElnRecipesBase {
             'E', stack(mods.eln.metallurgy.Metallurgy.GRAPHITE_ELECTRODE.get()),
             'B', stack(mods.eln.metallurgy.Metallurgy.REFRACTORY_BRICK.get()),
             'M', findItemStack("Advanced Machine Block"),
-            'c', findItemStack("Medium Voltage Cable"));
+            'c', findItemStack("High Voltage Cable"));
     }
 
     // ------------------------------------------------------------------ recipes (1.7.10)

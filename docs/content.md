@@ -86,8 +86,8 @@ it once a second and stop while it is broken (GUI and Jade show how many blocks 
   (one every 20 s at 1400 °C, faster hotter); a calcite or diorite takes the slag of 4 and makes one slag. Above
   1700 °C (an over-volted blower) the shell loses a brick every 20 s. NBT `progress`, `burnLeft`, `ironOnFlux`.
 - Electric arc furnace (`eln:electric_arc_furnace`, 5448; alloy, an electrode, refractory bricks, an advanced machine
-  block, a medium voltage cable): one block on 200 V, 2 kW (the medium voltage cable's nominal power), power on its flanks. The arc (a resistor, open when idle)
-  turns a pig iron into a steel ingot for 40 kJ (20 s), wearing the graphite electrode by one of its 64 uses. Pig iron
+  block, a high voltage cable): one block on 800 V, 5 kW (the high voltage cable's nominal power), power on its flanks. The arc (a resistor, open when idle)
+  turns a pig iron into a steel ingot for 100 kJ (20 s), wearing the graphite electrode by one of its 64 uses. Pig iron
   and electrodes in from the top and sides, steel out of the bottom (`ArcFurnaceElement`; NBT `progress`).
 
 Steam takes steel (decided for this branch: the original alloy stays for the 200 V machines, cables stay copper): the boiler is made of

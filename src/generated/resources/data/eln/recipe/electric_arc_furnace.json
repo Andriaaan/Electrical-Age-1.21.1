@@ -15,7 +15,7 @@
       "item": "eln:advanced_machine_block"
     },
     "c": {
-      "item": "eln:medium_voltage_cable"
+      "item": "eln:high_voltage_cable"
     }
   },
   "pattern": [

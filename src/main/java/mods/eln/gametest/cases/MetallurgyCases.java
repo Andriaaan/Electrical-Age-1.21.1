@@ -236,11 +236,12 @@ public final class MetallurgyCases {
     }
 
     /**
-     * An arc furnace on 200 V (a medium voltage cable on its left flank), 2 pig iron and an electrode, the first nearly
-     * melted: one steel ingot, the electrode worn by one, the arc at its 2 kW. With the electrode on its last use it is
+     * An arc furnace on 800 V (a high voltage cable on its left flank), 2 pig iron and an electrode, the first nearly
+     * melted: one steel ingot, the electrode worn by one, the arc at its 5 kW. With the electrode on its last use it is
      * used up, and with no electrode the arc goes out.
      */
     static final class ArcFurnaceMelts implements TestCase {
+        static final int HV_CABLE = 12 + (32 << 6);   // High Voltage Cable
         final boolean lastUse;
         mods.eln.metallurgy.ArcFurnaceElement af;
         double struckP;
@@ -264,11 +265,11 @@ public final class MetallurgyCases {
             af.front = mods.eln.misc.Direction.XN;
             af.reconnect();
             var cp = Wp10aCases.off(p, af.front.left());
-            ctx.placeSix(LampLightCases.MV_CABLE, cp);
+            ctx.placeSix(HV_CABLE, cp);
             var src = (mods.eln.sixnode.electricalsource.ElectricalSourceElement) ctx.placeSix(Wp10aCases.SOURCE, Wp10aCases.off(cp, mods.eln.misc.Direction.XP));
             src.networkUnserialize(ctx.stream(out -> {
                 out.writeByte(mods.eln.sixnode.electricalsource.ElectricalSourceElement.setVoltageId);
-                out.writeFloat(200f);
+                out.writeFloat(800f);
             }));
             af.inventory.setItem(mods.eln.metallurgy.ArcFurnaceElement.IRON_SLOT, new ItemStack(Metallurgy.PIG_IRON.get(), 2));
             ItemStack e = new ItemStack(Metallurgy.GRAPHITE_ELECTRODE.get());
@@ -284,8 +285,8 @@ public final class MetallurgyCases {
             ItemStack e = af.inventory.getItem(mods.eln.metallurgy.ArcFurnaceElement.ELECTRODE_SLOT);
             ctx.line("arc furnace: " + af.getWaila() + ", steel " + steel + ", electrode " + e + ", peak " + struckP + " W");
             ctx.check("arc furnace: one pig iron made one steel ingot", steel.is(Metallurgy.STEEL_INGOT.get()) && steel.getCount() >= 1, steel.toString());
-            ctx.check("arc furnace: the arc ran near 2 kW", struckP > 1600 && struckP < 2100, String.format("%.0f W", struckP));
-            // (at 5 kW it burnt its own medium voltage cable within half a minute)
+            ctx.check("arc furnace: the arc ran near 5 kW", struckP > 4000 && struckP < 5200, String.format("%.0f W", struckP));
+            // (at 5 kW on a medium voltage cable it burnt the cable within half a minute)
             ctx.check("arc furnace: within its cable's nominal power", af.desc.nominalP <= af.desc.cable.electricalNominalPower,
                 af.desc.nominalP + " W on a " + af.desc.cable.electricalNominalPower + " W cable");
             if (lastUse) {

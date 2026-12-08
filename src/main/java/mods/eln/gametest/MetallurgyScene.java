@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 
 /**
  * The metallurgy scene (the visual check's): along +x from the origin, all facing -z, a coke oven in its 3x3x3 brick
- * shell, a blast furnace in its 3x3x4 shell with a 50 V source on its blower, an electric arc furnace on 200 V and a
+ * shell, a blast furnace in its 3x3x4 shell with a 50 V source on its blower, an electric arc furnace on 800 V and a
  * low pressure boiler; each loaded with what it works on, the blast furnace's hearth hot. The ground (x -1..17,
  * y 0..5, z -3..3 from the origin) is cleared first, and
  * items lying around it removed.
@@ -60,7 +60,7 @@ public final class MetallurgyScene {
         arc.inventory.setItem(ArcFurnaceElement.ELECTRODE_SLOT, new ItemStack(Metallurgy.GRAPHITE_ELECTRODE.get()));
         arc.inventory.setItem(ArcFurnaceElement.STEEL_SLOT, new ItemStack(Metallurgy.STEEL_INGOT.get(), 4));
         BlockPos side = o.offset(11, 0, 0).relative(arc.front.left().toEnumFacing());
-        source(level, side, side.offset(0, 0, -1), "Medium Voltage Cable", 200);
+        source(level, side, side.offset(0, 0, -1), "High Voltage Cable", 800);
         transparent(level, "Low Pressure Boiler", o.offset(15, 0, 0), Direction.ZN);
     }
 
