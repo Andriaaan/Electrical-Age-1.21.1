@@ -21,6 +21,42 @@ public final class TooltipCases {
 
     public static void addTo(List<TestCase> cases) {
         cases.add(new TooltipCase());
+        cases.add(new WikiExamplesCase());
+    }
+
+    /** The wiki's example circuits name only items that exist: every icon, device and part resolves. */
+    static final class WikiExamplesCase implements TestCase {
+        public String name() {
+            return "wiki examples";
+        }
+
+        public String id() {
+            return "wiki_examples_resolve";
+        }
+
+        public int width() {
+            return 1;
+        }
+
+        public void build(TestContext ctx) {
+        }
+
+        public void measure(TestContext ctx) {
+            List<String> missing = new ArrayList<>();
+            var all = mods.eln.client.WikiExamples.all();
+            for (var e : all) {
+                if (e.icon().isEmpty()) missing.add(e.title() + ": icon");
+                for (String n : e.unresolved()) missing.add(e.title() + ": part " + n);
+                for (var d : e.devs().entrySet()) if (d.getValue().item().isEmpty()) missing.add(e.title() + ": " + d.getKey());
+                for (char c : e.wiresUsed()) if (mods.eln.client.WikiExamples.WIRES.get(c).item().isEmpty()) missing.add(e.title() + ": wire " + c);
+                for (String row : e.grid())
+                    for (char c : row.toCharArray())
+                        if (c != ' ' && !e.devs().containsKey(c) && !mods.eln.client.WikiExamples.WIRES.containsKey(c))
+                            missing.add(e.title() + ": unknown cell " + c);
+            }
+            ctx.check("wiki examples: " + all.size() + " examples, every item found", missing.isEmpty() && all.size() == 8,
+                String.join("; ", missing));
+        }
     }
 
     static final class TooltipCase implements TestCase {

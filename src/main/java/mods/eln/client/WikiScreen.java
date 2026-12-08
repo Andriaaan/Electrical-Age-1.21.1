@@ -42,7 +42,8 @@ import static mods.eln.i18n.I18N.tr;
  * EA's in-game wiki (1.12 wiki.Root, ItemDefault, Search), opened with the wiki key (X): the index lists EA's items by
  * group (wiki.Data; items in no group under "Other") with a search box; an item's page shows its description, its
  * crafting and smelting recipes, the EA machines that make or take it, and what it crafts. Clicking a stack opens its
- * page; Backspace, the right mouse button or the arrow go back.
+ * page; Backspace, the right mouse button or the arrow go back. Above the groups, the example circuits (WikiExamples):
+ * a diagram, numbered steps and the parts.
  */
 public final class WikiScreen extends Screen {
     private static final int W = 264, SLOT = 18, MAX_USES = 30;
@@ -50,16 +51,33 @@ public final class WikiScreen extends Screen {
     private static final int TITLE = 0xFFE8C060, HEAD = 0xFFF0D080, TEXT = 0xFFD8D8D8, DIM = 0xFF9AA0A8;
 
     private final Screen parent;
-    private final Deque<ItemStack> history = new ArrayDeque<>();
+    private final Deque<Loc> history = new ArrayDeque<>();
     private ItemStack page = ItemStack.EMPTY;
+    private WikiExamples.Example example;
+    private List<WikiExamples.Example> examples = List.of();
     private String query = "";
     private EditBox search;
     private Button back;
     private int left, top, h, scroll, contentH;
     private final List<El> els = new ArrayList<>();
 
-    /** A label or a slot showing one of its stacks (cycling once a second) at content coordinates. */
-    private record El(int x, int y, FormattedCharSequence text, int colour, ItemStack[] stacks) {
+    /** Where the wiki is: the index (both empty), an item's page or an example's. */
+    private record Loc(ItemStack item, WikiExamples.Example example) {
+    }
+
+    /**
+     * At content coordinates: a label (text; link: an example it opens), a slot showing one of its stacks (cycling once a
+     * second), or a diagram cell's wire (mask: up 1, right 2, down 4, left 8; colour, width).
+     */
+    private record El(int x, int y, FormattedCharSequence text, int colour, ItemStack[] stacks, Object link, int mask, int width) {
+        El(int x, int y, FormattedCharSequence text, int colour, ItemStack[] stacks) {
+            this(x, y, text, colour, stacks, null, 0, 0);
+        }
+
+        boolean isSlot() {
+            return text == null && mask == 0;
+        }
+
         ItemStack shown() {
             return stacks.length == 0 ? ItemStack.EMPTY : stacks[(int) (System.currentTimeMillis() / 1000 % stacks.length)];
         }
@@ -71,6 +89,19 @@ public final class WikiScreen extends Screen {
         if (open != null && !open.isEmpty()) page = open.copyWithCount(1);
     }
 
+    private int startExample = -1;
+
+    /** The wiki open at its i-th example (the visual check). */
+    static WikiScreen atExample(int i) {
+        WikiScreen w = new WikiScreen(null, null);
+        w.startExample = i;
+        return w;
+    }
+
+    private boolean atIndex() {
+        return page.isEmpty() && example == null;
+    }
+
     @Override
     protected void init() {
         h = Math.min(232, height - 16);
@@ -79,6 +110,9 @@ public final class WikiScreen extends Screen {
         search = new EditBox(font, left + W - 110, top + 5, 102, 14, Component.literal(tr("Search")));
         search.setHint(Component.literal(tr("Search")).withStyle(ChatFormatting.DARK_GRAY));
         search.setValue(query);
+        examples = WikiExamples.all();
+        if (startExample >= 0 && startExample < examples.size() && atIndex()) example = examples.get(startExample);
+        startExample = -1;
         search.setResponder(s -> {
             query = s;
             scroll = 0;
@@ -99,15 +133,26 @@ public final class WikiScreen extends Screen {
 
     private void open(ItemStack s) {
         if (s.isEmpty() || (!page.isEmpty() && ItemStack.isSameItem(s, page))) return;
-        history.push(page);
+        history.push(new Loc(page, example));
         page = s.copyWithCount(1);
+        example = null;
+        scroll = 0;
+        rebuild();
+    }
+
+    private void open(WikiExamples.Example e) {
+        history.push(new Loc(page, example));
+        page = ItemStack.EMPTY;
+        example = e;
         scroll = 0;
         rebuild();
     }
 
     private void goBack() {
-        if (page.isEmpty() && history.isEmpty()) return;
-        page = history.isEmpty() ? ItemStack.EMPTY : history.pop();
+        if (atIndex() && history.isEmpty()) return;
+        Loc l = history.isEmpty() ? new Loc(ItemStack.EMPTY, null) : history.pop();
+        page = l.item;
+        example = l.example;
         scroll = 0;
         rebuild();
     }
@@ -116,11 +161,11 @@ public final class WikiScreen extends Screen {
 
     private void rebuild() {
         els.clear();
-        boolean index = page.isEmpty();
+        boolean index = atIndex();
         search.visible = index;
         search.active = index;
         back.visible = !index || !history.isEmpty();
-        contentH = index ? buildIndex() : buildPage();
+        contentH = index ? buildIndex() : example != null ? buildExample() : buildPage();
         scroll = Math.max(0, Math.min(scroll, contentH - (viewBottom() - viewTop())));
     }
 
@@ -164,14 +209,87 @@ public final class WikiScreen extends Screen {
             List<ItemStack> hits = new ArrayList<>();
             for (List<ItemStack> l : groups.values())
                 for (ItemStack s : l) if (s.getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)) hits.add(s);
-            label(0, y, tr("Found: %1$", hits.size()), HEAD);
-            return grid(hits, y + 11);
+            List<WikiExamples.Example> ex = new ArrayList<>();
+            for (var e : examples) if (e.title().toLowerCase(Locale.ROOT).contains(q)) ex.add(e);
+            label(0, y, tr("Found: %1$", hits.size() + ex.size()), HEAD);
+            y = exampleList(ex, y + 11);
+            return grid(hits, y);
         }
+        label(0, y, tr("Example circuits"), HEAD);
+        y = exampleList(examples, y + 11) + 6;
         for (var g : groups.entrySet()) {
             label(0, y, g.getKey(), HEAD);
             y = grid(g.getValue(), y + 11) + 6;
         }
         return y;
+    }
+
+    /** One row per example: its icon and its title, both opening it. */
+    private int exampleList(List<WikiExamples.Example> list, int y) {
+        for (var e : list) {
+            els.add(new El(0, y, null, 0, new ItemStack[]{e.icon()}, e, 0, 0));
+            els.add(new El(SLOT + 6, y + 5, Component.literal(e.title()).withStyle(ChatFormatting.UNDERLINE).getVisualOrderText(),
+                TEXT, new ItemStack[0], e, 0, 0));
+            y += SLOT + 2;
+        }
+        return y;
+    }
+
+    /** An example: title, the diagram on its grid with a legend of its wires, the steps, the parts. */
+    private int buildExample() {
+        var e = example;
+        slot(0, 0, e.icon());
+        els.add(new El(SLOT + 4, 5, Component.literal(e.title()).getVisualOrderText(), TITLE, new ItemStack[0]));
+        int y = SLOT + 6;
+        label(0, y, e.view() + ":", DIM);
+        y += 12;
+        final int cell = 20;
+        int cols = 0;
+        for (String row : e.grid()) cols = Math.max(cols, row.length());
+        int x0 = Math.max(0, (W - 16 - cols * cell) / 2);
+        els.add(new El(x0 - 4, y - 4, null, 0, null, null, -1, cols * cell + 8 + ((e.grid().length * cell + 8) << 16)));
+        for (int r = 0; r < e.grid().length; r++) {
+            String row = e.grid()[r];
+            for (int c = 0; c < row.length(); c++) {
+                char ch = row.charAt(c);
+                int x = x0 + c * cell, cy = y + r * cell;
+                var dev = e.devs().get(ch);
+                if (dev != null) {
+                    slot(x + 1, cy + 1, dev.item());
+                    continue;
+                }
+                var wire = WikiExamples.WIRES.get(ch);
+                if (wire == null) continue;
+                int mask = 0;
+                int[][] d = {{0, -1, 1}, {1, 0, 2}, {0, 1, 4}, {-1, 0, 8}};
+                for (int[] k : d) {
+                    char n = cellAt(e.grid(), r + k[1], c + k[0]);
+                    var nd = e.devs().get(n);
+                    if (n == ch || (nd != null && nd.accepts().indexOf(ch) >= 0)) mask |= k[2];
+                }
+                els.add(new El(x, cy, null, wire.colour(), null, null, mask == 0 ? 16 : mask, wire.width()));
+            }
+        }
+        y += e.grid().length * cell + 8;
+        for (char ch : e.wiresUsed()) {
+            var wire = WikiExamples.WIRES.get(ch);
+            els.add(new El(0, y + 7, null, wire.colour(), null, null, 2 | 8, wire.width()));
+            slot(cell + 2, y, wire.item());
+            label(cell + SLOT + 6, y + 5, wire.item().getHoverName().getString(), TEXT);
+            y += SLOT + 1;
+        }
+        y += 6;
+        for (int i = 0; i < e.steps().length; i++) {
+            y = wrapped(0, y, Component.literal((i + 1) + ". " + e.steps()[i]), TEXT) + 3;
+        }
+        y += 4;
+        label(0, y, tr("Parts:"), HEAD);
+        return grid(e.parts(), y + 11);
+    }
+
+    private static char cellAt(String[] grid, int r, int c) {
+        if (r < 0 || r >= grid.length || c < 0 || c >= grid[r].length()) return ' ';
+        return grid[r].charAt(c);
     }
 
     private int grid(List<ItemStack> stacks, int y) {
@@ -346,7 +464,7 @@ public final class WikiScreen extends Screen {
         g.fill(left, top, left + W, top + h, BG);
         g.fill(left + 4, viewTop() - 3, left + W - 4, viewTop() - 2, EDGE);
         int tx = back.visible ? left + 26 : left + 8;
-        g.drawString(font, page.isEmpty() ? tr("Electrical Age wiki") : tr("Wiki"), tx, top + 9, TITLE, false);
+        g.drawString(font, atIndex() ? tr("Electrical Age wiki") : tr("Wiki"), tx, top + 9, TITLE, false);
     }
 
     @Override
@@ -357,9 +475,25 @@ public final class WikiScreen extends Screen {
         ItemStack hover = ItemStack.EMPTY;
         for (El e : els) {
             int x = x0 + e.x, y = y0 + e.y;
-            if (y > viewBottom() || y + SLOT < viewTop()) continue;
+            if (y > viewBottom() || y + (e.mask == -1 ? e.width >> 16 : SLOT) < viewTop()) continue;
             if (e.text != null) {
                 g.drawString(font, e.text, x, y, e.colour, false);
+                continue;
+            }
+            if (e.mask == -1) {   // the diagram's board
+                int bw = e.width & 0xFFFF, bh = e.width >> 16;
+                g.fill(x, y, x + bw, y + bh, 0xFF0F1216);
+                for (int gx = x + 4; gx <= x + bw - 4; gx += 20) g.fill(gx, y + 4, gx + 1, y + bh - 4, 0xFF1C2128);
+                for (int gy = y + 4; gy <= y + bh - 4; gy += 20) g.fill(x + 4, gy, x + bw - 4, gy + 1, 0xFF1C2128);
+                continue;
+            }
+            if (e.mask > 0) {   // a wire through a diagram cell, from its centre to the sides in its mask
+                int c = 10, a = e.width / 2, b = e.width - a, cx = x + c, cy = y + c;
+                g.fill(cx - a, cy - a, cx + b, cy + b, e.colour);
+                if ((e.mask & 1) != 0) g.fill(cx - a, y, cx + b, cy, e.colour);
+                if ((e.mask & 4) != 0) g.fill(cx - a, cy, cx + b, y + 20, e.colour);
+                if ((e.mask & 8) != 0) g.fill(x, cy - a, cx, cy + b, e.colour);
+                if ((e.mask & 2) != 0) g.fill(cx, cy - a, x + 20, cy + b, e.colour);
                 continue;
             }
             g.fill(x, y, x + SLOT, y + SLOT, SLOT_EDGE);
@@ -386,11 +520,23 @@ public final class WikiScreen extends Screen {
         if (my < viewTop() || my >= viewBottom()) return ItemStack.EMPTY;
         int x0 = left + 8, y0 = viewTop() - scroll;
         for (El e : els) {
-            if (e.text != null) continue;
+            if (!e.isSlot()) continue;
             int x = x0 + e.x, y = y0 + e.y;
             if (mx >= x && mx < x + SLOT && my >= y && my < y + SLOT) return e.shown();
         }
         return ItemStack.EMPTY;
+    }
+
+    /** The example a click on its row (icon or title) opens, else null. */
+    private WikiExamples.Example linkAt(double mx, double my) {
+        if (my < viewTop() || my >= viewBottom()) return null;
+        int x0 = left + 8, y0 = viewTop() - scroll;
+        for (El e : els) {
+            if (!(e.link instanceof WikiExamples.Example ex)) continue;
+            int x = x0 + e.x, y = y0 + e.y, w = e.text != null ? font.width(e.text) : SLOT, h = e.text != null ? 9 : SLOT;
+            if (mx >= x && mx < x + w && my >= y - 1 && my < y + h) return ex;
+        }
+        return null;
     }
 
     @Override
@@ -398,6 +544,11 @@ public final class WikiScreen extends Screen {
         if (super.mouseClicked(mx, my, button)) return true;
         if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT || button == GLFW.GLFW_MOUSE_BUTTON_4) {
             goBack();
+            return true;
+        }
+        var ex = button == GLFW.GLFW_MOUSE_BUTTON_LEFT ? linkAt(mx, my) : null;
+        if (ex != null) {
+            open(ex);
             return true;
         }
         ItemStack s = stackAt(mx, my);
@@ -418,7 +569,7 @@ public final class WikiScreen extends Screen {
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
         boolean typing = search.visible && search.isFocused();
-        if (!typing && key == GLFW.GLFW_KEY_BACKSPACE && (!page.isEmpty() || !history.isEmpty())) {
+        if (!typing && key == GLFW.GLFW_KEY_BACKSPACE && (!atIndex() || !history.isEmpty())) {
             goBack();
             return true;
         }

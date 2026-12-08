@@ -126,6 +126,14 @@ expression language), its crafting grids (shapeless ones marked ⇢), smelting a
 into. Recipes come from the client's recipe manager, so they work on servers too. Clicking a stack opens its page;
 Backspace, the right mouse button or the arrow go back. Shots `eln-wiki-*` in the visual check.
 
+Above the groups the index lists example circuits (`client/WikiExamples`, new): first light, a solar panel charging a
+battery, powering a machine through a fuse, stepping up to 200 V, a steam plant, a light that turns on at night, a
+gasoline generator, oil to gasoline. Each page has a diagram on a grid (devices as their icons; Low and Medium Voltage
+Cable, Signal Cable, iron pipe and fuel pipe as coloured lines, joined to the devices that take them), a legend,
+numbered steps and the parts, all clickable. The setups follow what the GameTests build (battery minus grounded, relay
+gate on its front, heater's back against what it heats, turbine under the boiler...). GameTest
+`wiki_examples_resolve` checks that every item an example names exists.
+
 ## GameTests
 
 The 26.x suite runs unchanged on its own harness (`TestCase`, `TestContext`); only the registration and the context

@@ -107,6 +107,9 @@ final class VisualCheck {
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-macerator", -1, true, () -> mc.setScreen(new WikiScreen(null, macerator))));
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-barrel", -1, true,
                         () -> mc.setScreen(new WikiScreen(null, mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL_ITEM.get().getDefaultInstance()))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-example-light", -1, true, () -> mc.setScreen(WikiScreen.atExample(0))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-example-steam", -1, true, () -> mc.setScreen(WikiScreen.atExample(4))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-example-night", -1, true, () -> mc.setScreen(WikiScreen.atExample(5))));
                     // a device's screen (a battery's), opened for the player as a click would
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-gui-battery", -1, true, null));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
