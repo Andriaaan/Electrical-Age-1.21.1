@@ -237,7 +237,7 @@ public final class MetallurgyCases {
 
     /**
      * An arc furnace on 200 V (a medium voltage cable on its left flank), 2 pig iron and an electrode, the first nearly
-     * melted: one steel ingot, the electrode worn by one, the arc at its 5 kW. With the electrode on its last use it is
+     * melted: one steel ingot, the electrode worn by one, the arc at its 2 kW. With the electrode on its last use it is
      * used up, and with no electrode the arc goes out.
      */
     static final class ArcFurnaceMelts implements TestCase {
@@ -284,7 +284,10 @@ public final class MetallurgyCases {
             ItemStack e = af.inventory.getItem(mods.eln.metallurgy.ArcFurnaceElement.ELECTRODE_SLOT);
             ctx.line("arc furnace: " + af.getWaila() + ", steel " + steel + ", electrode " + e + ", peak " + struckP + " W");
             ctx.check("arc furnace: one pig iron made one steel ingot", steel.is(Metallurgy.STEEL_INGOT.get()) && steel.getCount() >= 1, steel.toString());
-            ctx.check("arc furnace: the arc ran near 5 kW", struckP > 4000 && struckP < 5200, String.format("%.0f W", struckP));
+            ctx.check("arc furnace: the arc ran near 2 kW", struckP > 1600 && struckP < 2100, String.format("%.0f W", struckP));
+            // (at 5 kW it burnt its own medium voltage cable within half a minute)
+            ctx.check("arc furnace: within its cable's nominal power", af.desc.nominalP <= af.desc.cable.electricalNominalPower,
+                af.desc.nominalP + " W on a " + af.desc.cable.electricalNominalPower + " W cable");
             if (lastUse) {
                 ctx.check("arc furnace: the worn-out electrode is gone", e.isEmpty(), e.toString());
                 ctx.check("arc furnace: no electrode, no arc", af.arc.getP() < 1 && steel.getCount() == 1, String.format("%.1f W", af.arc.getP()));

@@ -54,7 +54,7 @@ public class Wp10aContent implements ElnContent {
         transparentNodeItem.addDescriptor(4 + (id << 6), new mods.eln.metallurgy.BlastFurnaceDescriptor(TR_NAME(Type.NONE, "Blast Furnace"),
             LVU, 500, lowVoltageCableDescriptor, "blastfurnace"));
         transparentNodeItem.addDescriptor(8 + (id << 6), new mods.eln.metallurgy.ArcFurnaceDescriptor(TR_NAME(Type.NONE, "Electric Arc Furnace"),
-            MVU, 5000, meduimVoltageCableDescriptor, "arcfurnace"));
+            MVU, MVP(), meduimVoltageCableDescriptor, "arcfurnace"));
     }
 
     /** 26.x oil: the fractionating column (base + segments) and the flare stack (placeholder models). */

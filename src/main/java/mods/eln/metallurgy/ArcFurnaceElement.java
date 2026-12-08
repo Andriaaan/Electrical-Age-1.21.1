@@ -34,7 +34,7 @@ import java.util.Map;
  */
 public class ArcFurnaceElement extends TransparentNodeElement {
     public static final int IRON_SLOT = 0, ELECTRODE_SLOT = 1, STEEL_SLOT = 2;
-    final ArcFurnaceDescriptor desc;
+    public final ArcFurnaceDescriptor desc;
     final NbtElectricalLoad load = new NbtElectricalLoad("load");
     public final Resistor arc = new Resistor(load, null);
     public final TransparentNodeElementInventory inventory = new Inventory(this);
