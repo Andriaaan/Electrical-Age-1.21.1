@@ -54,7 +54,7 @@ public final class TooltipCases {
                         if (c != ' ' && !e.devs().containsKey(c) && !mods.eln.client.WikiExamples.WIRES.containsKey(c))
                             missing.add(e.title() + ": unknown cell " + c);
             }
-            ctx.check("wiki examples: " + all.size() + " examples, every item found", missing.isEmpty() && all.size() == 8,
+            ctx.check("wiki examples: " + all.size() + " examples, every item found", missing.isEmpty() && all.size() == 14,
                 String.join("; ", missing));
         }
     }

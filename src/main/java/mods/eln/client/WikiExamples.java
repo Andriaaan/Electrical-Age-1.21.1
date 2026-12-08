@@ -213,6 +213,66 @@ public final class WikiExamples {
                 tr("The cuts collect in the segments: gas at the top, then gasoline, diesel and heavy oil; the residue "
                     + "stays in the base. Draw each off with a fuel pipe into fuel barrels or a storage tank."))
             .parts("eln:well_casing", "Fractionating Column Segment", "eln:storage_tank").build());
+
+        l.add(new B(tr("Wind turbine"), "Wind Turbine")
+            .grid(top, "W===Bg")
+            .dev('W', "Wind Turbine", "=").dev('B', "Cost Oriented Battery", "=").dev('g', "Ground Cable", "")
+            .steps(tr("Put a Wind Turbine where the air around it is open: blocks near its blades take power away. The "
+                    + "wind grows with height up to y 100 (none below y 0), and rain and storms add to it."),
+                tr("It has one connection side, on the ground: run Low Voltage Cable from it to the plus of a battery "
+                    + "(the battery's minus grounded, as in First light)."),
+                tr("It gives up to about 59 V and 160 W in a good wind, day and night; the battery evens out the "
+                    + "calm spells."))
+            .build());
+
+        l.add(new B(tr("Electric oven"), "Electrical Furnace")
+            .grid(top, "gB==E")
+            .dev('g', "Ground Cable", "").dev('B', "Cost Oriented Battery", "=").dev('E', "Electrical Furnace", "=")
+            .steps(tr("Put a heating element in the Electrical Furnace's slot: a Small 50V Copper Heating Corp for 50 V."),
+                tr("The furnace takes its power on its back only: bring the Low Voltage Cable there."),
+                tr("Put in what you want to smelt. In its window set the target temperature; with auto stop on, the "
+                    + "heater turns off when nothing is left to smelt."))
+            .parts("Small 50V Copper Heating Corp").build());
+
+        l.add(new B(tr("Charging portable tools"), "50V Battery Charger")
+            .grid(top, "gB==C")
+            .dev('g', "Ground Cable", "").dev('B', "Cost Oriented Battery", "=").dev('C', "50V Battery Charger", "=")
+            .steps(tr("Place a 50V Battery Charger (on a floor or a wall) and bring 50 V to its front side."),
+                tr("Put portable batteries, flashlights, drills or scanners in its slots."),
+                tr("In its window, switch it to Charging. It draws up to its nominal power until they are full."))
+            .parts("Portable Battery", "Small Flashlight").build());
+
+        l.add(new B(tr("Stair light on a timer"), "Electrical Timer")
+            .grid(top, "  K~T~", "     ~", "gB===R=L")
+            .dev('K', "Signal Button", "~").dev('T', "Electrical Timer", "~").dev('g', "Ground Cable", "")
+            .dev('B', "Cost Oriented Battery", "=").dev('R', "Low Voltage Relay", "=~").dev('L', "Lamp Socket A", "=")
+            .steps(tr("Wire a lamp through a Low Voltage Relay, as in Light that turns on at night."),
+                tr("Run Signal Cable from a Signal Button to the input of an Electrical Timer (its front), and from the "
+                    + "timer's output (its back) to the relay's control side."),
+                tr("Press the button: the timer holds its output high for the time set in its window, the relay closes "
+                    + "and the lamp lights; pressing again starts the time over."))
+            .parts("50V Incandescent Light Bulb").build());
+
+        l.add(new B(tr("Protecting a line with a breaker"), "Electrical Breaker")
+            .grid(top, "gB=K=M")
+            .dev('g', "Ground Cable", "").dev('B', "Cost Oriented Battery", "=").dev('K', "Electrical Breaker", "=")
+            .dev('M', "50V Macerator", "=")
+            .steps(tr("Put an Electrical Breaker in the line and a Low Voltage Cable in its slot: the cable sets the "
+                    + "current it allows."),
+                tr("In its window set the maximum (and minimum) voltage, then switch it on."),
+                tr("It opens when the voltage leaves that range or the current exceeds the cable's limit, and unlike a "
+                    + "fuse it is reset with the switch."))
+            .build());
+
+        l.add(new B(tr("Powering other mods' machines"), "50V Electrical Age to other energy exporter")
+            .grid(top, "gB==X")
+            .dev('g', "Ground Cable", "").dev('B', "Cost Oriented Battery", "=")
+            .dev('X', "50V Electrical Age to other energy exporter", "=")
+            .steps(tr("Bring 50 V to the front of a 50V Electrical Age to other energy exporter."),
+                tr("Its back gives Forge Energy (FE): put the other mod's machine or energy cable against it."),
+                tr("In its window, limit the power it takes, so it doesn't drain your batteries. 200 V and 800 V "
+                    + "versions take more power."))
+            .build());
         return l;
     }
 }
