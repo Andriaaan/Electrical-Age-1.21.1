@@ -83,16 +83,16 @@ public final class Oil {
      * residue is no fuel). Ordinary NeoForge fluids without a world block; all but the gas come in buckets.
      */
     public enum Cut {
-        NATURALGAS("naturalgas", "Natural Gas", -300, 10, false, 0xFFD8E4F0),
-        GASOLINE("gasoline", "Gasoline", 740, 600, true, 0xFFF4E27A),
-        DIESEL("diesel", "Diesel", 840, 3000, true, 0xFFC8862A),
-        HEAVYOIL("heavyoil", "Heavy Oil", 950, 20000, true, 0xFF6B3A1C),
-        RESIDUE("residue", "Residue", 1050, 100000, true, 0xFF2A2826);
+        NATURALGAS("naturalgas", "Natural Gas", -300, 10, false, 0xFFB8D6EC),
+        GASOLINE("gasoline", "Gasoline", 740, 600, true, 0xFFE8961C),
+        DIESEL("diesel", "Diesel", 840, 3000, true, 0xFFB2AC28),
+        HEAVYOIL("heavyoil", "Heavy Oil", 950, 20000, true, 0xFF4E1E0C),
+        RESIDUE("residue", "Residue", 1050, 100000, true, 0xFF1A1918);
 
         public final String id, display;
         final int density, viscosity;
         public final boolean bucket;
-        /** ARGB, for the fluid's texture tint (bucket, pipes). */
+        /** ARGB, the liquid's main colour (its textures, tools/textures/fluids.py, are drawn in it). */
         public final int color;
         public DeferredHolder<FluidType, FluidType> type;
         public DeferredHolder<Fluid, FlowingFluid> source, flowing;

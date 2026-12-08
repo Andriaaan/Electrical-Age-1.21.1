@@ -27,12 +27,13 @@ public final class ElnClient {
         UtilsClient.hooks = new ClientHooks();
         ClientRenders.registerAll();
         // oil: crude and lake oil in the oil textures, opaque (AdventurAgent: tinted water textures let the lake bed show
-        // through); the column's cuts and steam in water's (greyscale) textures, tinted
+        // through); each cut and steam in its own coloured textures (tools/textures/fluids.py): tinted water made them
+        // all look pale and see-through
         modBus.addListener(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent.class, e -> {
             e.registerFluidType(fluid("eln", "block/oil_still", "eln", "block/oil_flow", 0xFFFFFFFF), mods.eln.oil.Oil.CRUDE_TYPE.get());
             for (var c : mods.eln.oil.Oil.Cut.values())
-                e.registerFluidType(fluid("minecraft", "block/water_still", "minecraft", "block/water_flow", c.color), c.type.get());
-            e.registerFluidType(fluid("minecraft", "block/water_still", "minecraft", "block/water_flow", 0xFFE8ECF0), mods.eln.oil.Oil.STEAM_TYPE.get());
+                e.registerFluidType(fluid("eln", "block/" + c.id + "_still", "eln", "block/" + c.id + "_flow", 0xFFFFFFFF), c.type.get());
+            e.registerFluidType(fluid("eln", "block/steam_still", "eln", "block/steam_flow", 0xFFFFFFFF), mods.eln.oil.Oil.STEAM_TYPE.get());
             // the 3D device items (item models with a builtin/entity base: assets/eln/models/item/device_*.json)
             java.util.List<net.minecraft.world.item.Item> devices = new java.util.ArrayList<>();
             for (var h : ElnRegistry.ALL_ITEMS) if (h.get() instanceof mods.eln.generic.IDescriptorItem) devices.add(h.get());

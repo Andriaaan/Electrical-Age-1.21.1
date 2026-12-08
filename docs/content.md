@@ -49,7 +49,7 @@ architecture.md.
 
 The 26.x oil chain. Fluids in `oil/Oil.java`: crude oil (bucket), reservoir oil (the still fluid of underground lakes,
 a view of a `Reservoir`'s pooled volume), steam, and the fractions in `Oil.Cut` (natural gas, gasoline, diesel, heavy
-oil, residue). `oil/OilWorldgen.java` registers the oil lake structure and its piece (`OilLakeStructure`,
+oil, residue). Each has its own animated still and flowing textures (`textures/block/<name>_still|_flow`, from `tools/textures/fluids.py`): crude black-brown with a sheen, natural gas pale blue, gasoline amber, diesel yellow-green, heavy oil reddish brown, residue tar black, steam a white haze; the cuts' `color` (JEI and the gauges) matches them. `oil/OilWorldgen.java` registers the oil lake structure and its piece (`OilLakeStructure`,
 `OilLakePiece`; data `worldgen/structure/oil_lake.json`, `structure_set/oil_lakes.json`), tar sand (placed by the
 lakes) and well casing. Lake records are the saved data `eln:oil_reservoirs` (`ReservoirData`; codec fields
 `next_id`, `reservoirs`, `keys`), kept in step with the blocks by `Reservoirs`. Devices (oil pump, boiler,
