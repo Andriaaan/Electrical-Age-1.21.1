@@ -92,6 +92,7 @@ public final class TooltipCases {
                     badParts.add(name + ": no data or connection");
                 for (String l : lines) {
                     if (l.matches(".*%\\d\\$.*")) badParts.add(name + ": placeholder in " + l);
+                    if (l.startsWith("• Lifetime: 0 h")) badParts.add(name + ": no lifetime");   // (1.12: config sharing only)
                 }
             }
             ctx.check("wiki part guides: " + m + " lamps, relays and cables, each with data and connections", badParts.isEmpty() && m > 20,

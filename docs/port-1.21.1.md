@@ -151,7 +151,10 @@ fuel pipe, barrel and storage tank, the lamps (bulbs and tubes), lamp sockets, l
 relays and the electrical, signal, ground and thermal cables (cables: voltage, current, loss per block, the voltage and
 power they burn out at; relays: the gate's 0.7/0.3 x signal thresholds). Other six-node parts (sensors, chips, fuses...)
 do not have one yet. GameTest `wiki_machine_guides` checks each machine and each of those parts has a guide with data
-and connections and no placeholder left. Shots
+and connections and no placeholder left.
+
+Lamps showed a lifetime of 0 h: `serverNominalLife` was only set by config sharing, which this port never sends, and
+1.12 filled it with seconds under an "h" label. It now starts from the lamp's own life, in hours. Shots
 `eln-wiki-boiler`, `eln-wiki-boiler-guide`, `eln-wiki-pipe-guide`, `eln-wiki-cable-guide`, `eln-wiki-relay-guide`,
 `eln-wiki-lamp-guide`.
 

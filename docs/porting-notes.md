@@ -97,6 +97,8 @@ In the port:
 - Breaker: optional cable slot (empty = voltage trip only) instead of the required one?
 - Should open, unloaded cables still burn from overvoltage (`BurnChainCases`' 1000 V case burns two)?
 - Voxel cable conversion on load (`[cables] convertOnLoad`) is off until approved.
+- `LampDescriptor`: the lifetime in the tooltip came only from config sharing (never sent in this port, so 0 h) and
+  1.12 sent it in seconds under an "h" label. It now starts from the lamp's own life, in hours (`wiki_machine_guides`).
 - `LampSupplyElement` (`sixnode/lampsupply`): `setWirelessName` registers the wireless name as a power channel
   (1.7.10 behaviour, listed as a bug to fix, unchanged).
 

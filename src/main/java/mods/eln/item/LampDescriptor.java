@@ -31,6 +31,7 @@ public class LampDescriptor extends GenericItemUsingDamageDescriptorUpgrade impl
     public double nominalU, minimalU;
     public double stableU, stableUNormalised, stableTime, vegetableGrowRate;
 
+    /** The lifetime in hours (the server's nominalLife, s, when it shares its config; this one's until then). */
     double serverNominalLife;
 
     public LampDescriptor(
@@ -46,6 +47,7 @@ public class LampDescriptor extends GenericItemUsingDamageDescriptorUpgrade impl
         this.nominalP = nominalP;
         this.nominalLight = nominalLight;
         this.nominalLife = nominalLife;
+        this.serverNominalLife = nominalLife / 3600;
         this.vegetableGrowRate = vegetableGrowRate;
 
         switch (type) {
@@ -118,7 +120,7 @@ public class LampDescriptor extends GenericItemUsingDamageDescriptorUpgrade impl
         list.add(tr("Range: %1$ blocks", (int) (nominalLight * 15)));
         list.add(tr("Power: %1$W", Utils.plotValue(nominalP)));
         list.add(tr("Resistance: %1$\u2126", Utils.plotValue(getR())));
-        list.add(tr("Nominal lifetime: %1$h", serverNominalLife));
+        list.add(tr("Nominal lifetime: %1$h", String.format("%.0f", serverNominalLife)));
         if (!Utils.isEmpty(itemStack)) {
             if (!mods.eln.generic.ItemNbt.has(itemStack) || !mods.eln.generic.ItemNbt.get(itemStack).contains("life"))
                 list.add(tr("Condition:") + " " + tr("New"));
@@ -140,7 +142,7 @@ public class LampDescriptor extends GenericItemUsingDamageDescriptorUpgrade impl
 
     @Override
     public void deserialize(DataInputStream stream) throws IOException {
-        serverNominalLife = stream.readDouble();
+        serverNominalLife = stream.readDouble() / 3600;   // (sent in seconds; 1.12 showed the seconds as hours)
     }
 
     /** The mini-guide: ratings, the voltages it lights and burns at (LampSocketProcess), its socket. */

@@ -26,6 +26,9 @@ final class GoldenCase implements TestCase {
     /** 1.12-only or render-only fields: no meaning on 26.x. */
     static final Set<String> IGNORED = Set.of("iconName", "IconName", "parentItemDamage", "voltageLevelColor",
         "tileEntityMetaTag");
+    /** Fields changed on every descriptor that has them, and why. */
+    static final Map<String, String> CHANGED_FIELDS = Map.of(
+        "serverNominalLife", "lamps: 1.12 left it 0 until the server shared its config, then held seconds under an h label; now hours from the start");
 
     public String id() {
         return "golden_descriptors";
@@ -117,7 +120,7 @@ final class GoldenCase implements TestCase {
         StringBuilder diff = new StringBuilder();
         Map<String, String> changed = CHANGED.getOrDefault(name, Map.of());
         for (String f : was.keySet()) {
-            if (IGNORED.contains(f) || changed.containsKey(f)) continue;
+            if (IGNORED.contains(f) || changed.containsKey(f) || CHANGED_FIELDS.containsKey(f)) continue;
             JsonElement a = was.get(f), b = now.get(f);
             if (b == null) diff.append(f).append(" missing; ");
             else if (!same(a, b)) diff.append(f).append(": ").append(a).append(" -> ").append(b).append("; ");
