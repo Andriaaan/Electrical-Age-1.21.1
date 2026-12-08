@@ -33,7 +33,8 @@ import java.util.TreeMap;
  *   spacing and order), cameras written to eln-gallery-26.json in the server directory;
  * - `/elnlab burn r x y z`: burn out every device within r blocks (overvoltage), to look at burnt renders;
  * - `/elnlab cables n x y z`: n low-voltage cables in connected rows of 50, for frame-time measurement;
- * - `/elnlab machines n x y z`: n 50V macerators, 2 apart.
+ * - `/elnlab machines n x y z`: n 50V macerators, 2 apart;
+ * - `/elnlab fuel x y z`: fuel pipes, barrels and storage tanks with liquids in them (FuelScene).
  */
 public final class LabCommands {
     private LabCommands() {
@@ -86,6 +87,12 @@ public final class LabCommands {
                     })))
                 .then(Commands.literal("inspect").then(Commands.argument("pos", BlockPosArgument.blockPos())
                     .executes(c -> inspect(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+                .then(Commands.literal("fuel").then(Commands.argument("pos", BlockPosArgument.blockPos())
+                    .executes(c -> {
+                        FuelScene.build(c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "pos"));
+                        c.getSource().sendSuccess(() -> Component.literal("fuel scene built"), true);
+                        return 1;
+                    })))
                 .then(Commands.literal("machines").then(Commands.argument("n", IntegerArgumentType.integer(1, 500))
                     .then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .executes(c -> machines(c.getSource(), IntegerArgumentType.getInteger(c, "n"), BlockPosArgument.getLoadedBlockPos(c, "pos"))))))));

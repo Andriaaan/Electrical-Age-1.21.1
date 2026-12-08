@@ -172,6 +172,11 @@ public class StorageTankBlock extends Block implements EntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
+    /** The tank this block is part of drops nothing when it next goes (a lab scene clearing its ground). */
+    public static void dropNothing(BlockPos pos, BlockState s) {
+        NO_DROP.add(controllerOf(pos, s));
+    }
+
     /** The fluid capability of every block: the controller's tank. */
     public static IFluidHandler handler(Level level, BlockPos pos, BlockState state) {
         return level.getBlockEntity(controllerOf(pos, state)) instanceof StorageTankEntity be ? be.tank : null;

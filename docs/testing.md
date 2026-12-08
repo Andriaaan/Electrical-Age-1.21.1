@@ -98,7 +98,8 @@ currents agree to 0.1%), `PipeCases`, `OilCases`, `TurretCases`, `OreDropCases`,
 ### Tools that are not tests
 
 - `LabCommands` (`/elnlab`, op level 2, registered unconditionally): `gallery`, `burn`, `cables`, `machines`,
-  `devicevolts`, `voxelcables convert|dry|revert`, `oil`, `netdump`, `remove`, `reconnect`, `inspect`.
+  `devicevolts`, `voxelcables convert|dry|revert`, `oil`, `netdump`, `remove`, `reconnect`, `inspect`, `fuel`
+  (`FuelScene`: fuel pipes, barrels and storage tanks with liquids, as in the visual check).
 - `NetDump` (`/elnlab netdump [pos [r]]`): the solved network (after Line collapse) to `eln-netdump/<stamp>.json` and
   `.falstad.txt` in the server directory.
 - `bench/CableBench`: ~20k cable blocks; per-tick sim cost in steady, churn, fault and teardown phases, written as JSON.
