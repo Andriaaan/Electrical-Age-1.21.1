@@ -67,6 +67,9 @@ public final class ClientRenders {
         ElnRenders.transparent(mods.eln.transparentnode.energyconverter.EnergyConverterElnToOtherDescriptor.class,
             mods.eln.transparentnode.energyconverter.EnergyConverterElnToOtherRender::new);
         ElnRenders.transparent(mods.eln.oil.BoilerDescriptor.class, mods.eln.oil.BoilerRender::new);
+        ElnRenders.transparent(mods.eln.metallurgy.CokeOvenDescriptor.class, mods.eln.metallurgy.CokeOvenRender::new);
+        ElnRenders.transparent(mods.eln.metallurgy.BlastFurnaceDescriptor.class, mods.eln.metallurgy.BlastFurnaceRender::new);
+        ElnRenders.transparent(mods.eln.metallurgy.ArcFurnaceDescriptor.class, mods.eln.metallurgy.ArcFurnaceRender::new);
         ElnRenders.transparent(mods.eln.oil.SteamGeneratorDescriptor.class, mods.eln.oil.SteamGeneratorRender::new);
         ElnRenders.transparent(mods.eln.oil.ColumnDescriptor.class, mods.eln.oil.ColumnRender::new);
         ElnRenders.transparent(mods.eln.oil.FlareStackDescriptor.class, mods.eln.oil.FlareStackRender::new);

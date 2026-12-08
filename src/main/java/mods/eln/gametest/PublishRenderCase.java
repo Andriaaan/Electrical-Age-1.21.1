@@ -98,6 +98,10 @@ final class PublishRenderCase implements TestCase {
             }
             GoldenSlotsCase.clear(ctx);
         }
+        // a device without a render draws nothing in the world, and its screen gets none of the state it shows
+        var unrendered = new java.util.TreeSet<String>();
+        for (TransparentNodeDescriptor d : Eln.transparentNodeItem.all().values()) if (ElnRenders.transparent(d) == null) unrendered.add(d.name);
+        ctx.check("publish_render: every transparent device has a render", unrendered.isEmpty(), unrendered.toString());
         for (var e : Eln.transparentNodeItem.all().entrySet()) {
             TransparentNodeDescriptor d = e.getValue();
             if (ElnRenders.transparent(d) == null || seen.put(d, true) != null || NOT_HERE.contains(d.name)) continue;
