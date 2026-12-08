@@ -90,7 +90,7 @@ In the port:
 - Other languages: only the generated `en_us`; 1.12's 40+ `.lang` files to convert.
 - Config: the rest of the 1.12 balancing values.
 - Chunk baking of static device geometry (voxel nodes are already baked into the chunk mesh); only if playtests need it.
-- In-game wiki guide (`wiki/Data.java` only collects descriptor groups), ore regeneration.
+- Ore regeneration.
 
 ## Open questions
 

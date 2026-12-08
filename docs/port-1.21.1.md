@@ -115,6 +115,17 @@ storage tank built (capability, capacity, no room twice), a storage tank broken 
 The creative tab now also lists the oil items (tar sand, well casing, the buckets), which were in no tab, and well
 casing is in `mineable/pickaxe` (it needs the right tool, so it dropped nothing).
 
+## In-game wiki (new in this branch)
+
+The 1.12 wiki (key X, "Open Wiki") is back as `client/WikiScreen`, a plain 1.21.1 screen in place of 1.12's
+GuiScreenEln pages. X in the world opens the index: EA's items by `wiki.Data` group (now in registration order; items
+in no group, such as the oil and fuel items, under "Other") and a search box. X over a stack in an inventory opens that
+item's page: its tooltip, the descriptor's own lines (`wiki.WikiInfo`, 1.12's IPlugIn: the signal processor's
+expression language), its crafting grids (shapeless ones marked ⇢), smelting and blasting, the EA machines that make it
+("Created by") and take it ("Can create"), a machine's whole recipe list ("Processes"), and up to 30 recipes it goes
+into. Recipes come from the client's recipe manager, so they work on servers too. Clicking a stack opens its page;
+Backspace, the right mouse button or the arrow go back. Shots `eln-wiki-*` in the visual check.
+
 ## GameTests
 
 The 26.x suite runs unchanged on its own harness (`TestCase`, `TestContext`); only the registration and the context

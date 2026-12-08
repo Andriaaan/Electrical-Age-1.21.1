@@ -3,12 +3,13 @@ package mods.eln.wiki;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 import static mods.eln.i18n.I18N.tr;
 
 public class Data {
-    public static final HashMap<String, ArrayList<ItemStack>> groupes = new HashMap<String, ArrayList<ItemStack>>();
+    /** The wiki's groups, in the order devices register (1.12 kept them in a HashMap, so the order was random). */
+    public static final LinkedHashMap<String, ArrayList<ItemStack>> groupes = new LinkedHashMap<String, ArrayList<ItemStack>>();
 
     public static void add(String str, ItemStack stack) {
         ArrayList<ItemStack> groupe;

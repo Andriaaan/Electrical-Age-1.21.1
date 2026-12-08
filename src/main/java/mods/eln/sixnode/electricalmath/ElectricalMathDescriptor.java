@@ -20,7 +20,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalMathDescriptor extends SixNodeDescriptor {
+public class ElectricalMathDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public float[] pinDistance;
 
@@ -101,4 +101,21 @@ public class ElectricalMathDescriptor extends SixNodeDescriptor {
 
     // 26.x port: top() removed (client rendering; redone in P3)
     // 26.x port: bottom() removed (client rendering; redone in P3)
+
+    /** The expression language, as the 1.12 wiki listed it. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        lines.add(tr("Applicable mathematical operators:"));
+        lines.add("  + - * / > <");
+        lines.add(tr("Applicable boolean operators:"));
+        lines.add("  & | = ^");
+        lines.add(tr("Applicable functions:"));
+        // the functions Equation knows, with their argument counts
+        for (String f : new String[]{"if(condition,then,else)", "min(x,y)", "max(x,y)", "sin(alpha)", "cos(alpha)", "asin(x)",
+            "acos(x)", "abs(value)", "pow(x,y)", "ramp(period)", "rs(reset,set)", "rc(tau,value)", "integrate(value,resetTrigger)",
+            "integrate(value,minOutput,maxOutput)", "derivate(value)", "batteryCharge(normalizedBatVoltage)",
+            "pid(target,hit,p,i,d)", "pid(target,hit,p,i,d,minOut,maxOut)", "scale(x,inMin,inMax,outMin,outMax)"}) {
+            lines.add("  " + f);
+        }
+    }
 }

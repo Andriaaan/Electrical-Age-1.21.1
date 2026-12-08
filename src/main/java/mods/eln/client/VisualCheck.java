@@ -95,12 +95,18 @@ final class VisualCheck {
                             () -> mods.eln.compat.jei.ElnJeiPlugin.showRecipesFor(kit)));
                     }
                     // fuel pipes and barrels: barrel, an extracting pipe, a riser, barrel; Jade on the full barrel
-                    fuelScene(level);
+                    mods.eln.gametest.FuelScene.build(level, new BlockPos(-8, -60, -10));
                     shots.add(new Shot(-5.5, -58.0, -16.0, 0f, 22f, "eln-fuel-logistics", -1));
                     shots.add(new Shot(-7.5, -59.2, -12.2, 0f, 25f, "eln-fuel-jade", -1, true, null));
                     shots.add(new Shot(5.0, -58.6, -16.5, 45f, 18f, "eln-fuel-tanks", -1));
                     shots.add(new Shot(4.0, -59.4, -14.6, 0f, 28f, "eln-fuel-barrel-gauge", -1));
                     shots.add(new Shot(-3.6, -60.0, -11.0, -90f, 8f, "eln-fuel-tank-gauge", -1));
+                    // the wiki: the index, a machine's page, the fuel barrel's page
+                    var macerator = Eln.transparentNodeItem.all().get(mods.eln.gametest.LabCommands.transparentId("50V Macerator")).newItemStack();
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-index", -1, true, () -> mc.setScreen(new WikiScreen(null, null))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-macerator", -1, true, () -> mc.setScreen(new WikiScreen(null, macerator))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-barrel", -1, true,
+                        () -> mc.setScreen(new WikiScreen(null, mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL_ITEM.get().getDefaultInstance()))));
                     // a device's screen (a battery's), opened for the player as a click would
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-gui-battery", -1, true, null));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
@@ -128,39 +134,6 @@ final class VisualCheck {
             default -> {
             }
         }
-    }
-
-    /** Exactly amount of the liquid in the fluid store at pos (the world is kept between runs). */
-    private static void setLiquid(net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.world.level.material.Fluid fluid, int amount) {
-        if (!(level.getBlockEntity(pos) instanceof mods.eln.oil.logistics.FluidStoreEntity be)) return;
-        be.tank.drain(Integer.MAX_VALUE, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-        be.tank.fill(new net.neoforged.neoforge.fluids.FluidStack(fluid, amount), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-    }
-
-    /** Two fuel barrels joined by fuel pipes (the first pipe extracts), with a riser; a storage tank and two barrels. */
-    static void fuelScene(net.minecraft.server.level.ServerLevel level) {
-        var pipe = mods.eln.oil.logistics.FuelLogistics.FUEL_PIPE.get().defaultBlockState();
-        var barrel = mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL.get().defaultBlockState();
-        int y = -60, z = -10;
-        level.setBlock(new BlockPos(-8, y, z), barrel, 3);
-        level.setBlock(new BlockPos(-7, y, z), pipe.setValue(mods.eln.oil.logistics.FuelPipeBlock.WEST, mods.eln.oil.logistics.FuelPipeBlock.Side.EXTRACT), 3);
-        for (int x = -6; x <= -4; x++) level.setBlock(new BlockPos(x, y, z), pipe, 3);
-        level.setBlock(new BlockPos(-5, y + 1, z), pipe, 3);
-        level.setBlock(new BlockPos(-5, y + 2, z), pipe, 3);
-        level.setBlock(new BlockPos(-3, y, z), barrel, 3);
-        level.setBlock(new BlockPos(-5, y + 3, z), barrel, 3);
-        // a storage tank (along +x from x = -1) 60 % full of gasoline, and barrels of water and crude in front of it
-        var st = mods.eln.oil.logistics.FuelLogistics.STORAGE_TANK.get();
-        st.build(level, new BlockPos(1, y, z - 1), net.minecraft.core.Direction.WEST);
-        setLiquid(level, new BlockPos(0, y, z - 1), mods.eln.oil.Oil.Cut.GASOLINE.source.get(), 3000);
-        var south = barrel.setValue(mods.eln.oil.logistics.FuelBarrelBlock.FACING, net.minecraft.core.Direction.NORTH);
-        level.setBlock(new BlockPos(3, y, z - 3), south, 3);
-        level.setBlock(new BlockPos(4, y, z - 3), south, 3);
-        setLiquid(level, new BlockPos(3, y, z - 3), net.minecraft.world.level.material.Fluids.WATER, 160);
-        setLiquid(level, new BlockPos(4, y, z - 3), mods.eln.oil.Oil.CRUDE.get(), 80);
-        setLiquid(level, new BlockPos(-8, y, z), mods.eln.oil.Oil.CRUDE.get(), 256);
-        setLiquid(level, new BlockPos(-3, y, z), mods.eln.oil.Oil.CRUDE.get(), 0);
-        setLiquid(level, new BlockPos(-5, y + 3, z), mods.eln.oil.Oil.CRUDE.get(), 0);
     }
 
     private static void next(Minecraft mc) {

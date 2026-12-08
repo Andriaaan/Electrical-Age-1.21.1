@@ -482,5 +482,6 @@
   "jei.eln.tree_resin_collector.how": "On the side of a log under leaves. Right-click it to empty it.",
   "key.categories.eln": "Electrical Age",
   "key.category.eln.keys": "Electrical Age",
+  "key.eln.wiki": "Wiki (over an item in an inventory: its page)",
   "key.eln.wrench": "Wrench (hold: a switch's screen on click; the chisel's brush menu)"
 }

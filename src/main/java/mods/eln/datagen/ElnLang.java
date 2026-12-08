@@ -33,6 +33,7 @@ public class ElnLang extends LanguageProvider {
     @Override
     protected void addTranslations() {
         add("key.categories.eln", "Electrical Age");
+        add("key.eln.wiki", "Wiki (over an item in an inventory: its page)");
         add("key.eln.wrench", "Wrench (hold: a switch's screen on click; the chisel's brush menu)");
         add("item.eln.chisel.shape.cube", "cube");
         add("item.eln.chisel.shape.flat", "flat");

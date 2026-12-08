@@ -39,7 +39,7 @@ Tick data flow: `ServerTickEvent.Pre` -> `Simulator.tick()` (see simulation.md) 
 | `client`, `gl`, `cable`, `sound` | client setup, screens, render glue; GL11 facade; cable drawing; sounds (see rendering.md) |
 | `gui`, `network` | `ElnNodeMenu`, menu specs, layout; `ElnNet`, `ServerPacketHandler` (see networking-gui.md) |
 | `server`, `compat` | saves, tick listener, player keys; NeoForge shims (`WorldCompat`...) and `compat/jade` |
-| `misc`, `fsm`, `solver`, `i18n`, `wiki` | utilities (Coordonate, Direction, LRDU, Obj3D, Utils), state machines, signal-math expression parser, `I18N.tr`, wiki data |
+| `misc`, `fsm`, `solver`, `i18n`, `wiki` | utilities (Coordonate, Direction, LRDU, Obj3D, Utils), state machines, signal-math expression parser, `I18N.tr`, wiki groups (`client/WikiScreen` shows them) |
 | `datagen` | lang, tags, recipes, item models -> `src/generated/resources` (committed) |
 | `gametest` | in-game tests and `/elnlab` lab commands (see testing.md) |
 
