@@ -1858,5 +1858,23 @@
   "current_texture": null,
   "current_size": 16,
   "model_kind": "flat"
+ },
+ {
+  "item_id": "coke_oven",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat+3d"
+ },
+ {
+  "item_id": "blast_furnace",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat+3d"
+ },
+ {
+  "item_id": "electric_arc_furnace",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat+3d"
  }
 ]

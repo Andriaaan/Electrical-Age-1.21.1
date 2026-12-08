@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-08T19:48:58.90286234	Recipes
+// 1.21.1	2026-12-08T20:11:04.545380037	Recipes
 f7e7a229beb9033927a403118c24df0a08ec13aa data/eln/advancement/recipes/misc/10a_diode.json
 c0e0f374c8cf449ed8834a94f9779ca2e17b7c97 data/eln/advancement/recipes/misc/200v_active_thermal_dissipator.json
 dd78e98a84d67f1e79c9fcbe4d4e7c047fc89f9d data/eln/advancement/recipes/misc/200v_battery_charger.json
@@ -18,7 +18,7 @@ cc0734b445827a5d9ab3bba15be10417cd808517 data/eln/advancement/recipes/misc/200v_
 ca36d713eea86f87779a53f10cd514735cbc3053 data/eln/advancement/recipes/misc/200v_oil_pump.json
 88ca1b6a36a2ba42fce6ab35a6eae190e1f7534b data/eln/advancement/recipes/misc/200v_plate_machine.json
 210b75ab46d60c17bcffd9c06343d5f1836e4609 data/eln/advancement/recipes/misc/200v_power_socket.json
-0c2c22c0ffb2bb3419cd29b76e42d01d7623a774 data/eln/advancement/recipes/misc/200v_steam_turbine.json
+a1399c2802ece0fdfdebd3447e795ee469417e8c data/eln/advancement/recipes/misc/200v_steam_turbine.json
 549d5654f17417b956a7425b6889317a6640ca2f data/eln/advancement/recipes/misc/200v_tar_sand_separator.json
 b9ab81c7bddcd2cff98d230510e165fb48fa72db data/eln/advancement/recipes/misc/200v_tungsten_heating_corp.json
 1c52cdb2adbcdbf0a43b54de09d7afe8d0563e20 data/eln/advancement/recipes/misc/25a_diode.json
@@ -75,6 +75,7 @@ d80aaee0715b2ff921fcc36012087bbed5e208c1 data/eln/advancement/recipes/misc/avera
 8540e5af5deb1df612642fb0ffb05535e67817d2 data/eln/advancement/recipes/misc/average_ferromagnetic_core.json
 0b50b4e436761e5ba25af8b8064602ca0239efc9 data/eln/advancement/recipes/misc/big_fuel_burner.json
 84a418265de48a5c098a22e2176305726c69706b data/eln/advancement/recipes/misc/black_brush.json
+6600a9f2219c9854d64f4638793293a01ae7b695 data/eln/advancement/recipes/misc/blast_furnace.json
 611836993d24a7f7b991107a0ca35a6bafb80761 data/eln/advancement/recipes/misc/blasting_raw_lead_2.json
 7fdbb8d14af4ae3530cb251dc6e313d6c4e088bd data/eln/advancement/recipes/misc/blasting_raw_tungsten_2.json
 ea2fbf3fac56c9240c88a736b4e6dd850dd92612 data/eln/advancement/recipes/misc/blue_brush.json
@@ -85,6 +86,7 @@ ae3190e3e67ca08b5fd50e62a3990b1cd621dcd7 data/eln/advancement/recipes/misc/casin
 9b7e403b471149495c7666135c303da2cfa717a6 data/eln/advancement/recipes/misc/cheap_chip.json
 369f9c6bc77f9c02417cbc057cbbbc908b6e4a2f data/eln/advancement/recipes/misc/cheap_electrical_drill.json
 75a21557034ab20eb9ee1f413bc7db31fb12ef77 data/eln/advancement/recipes/misc/cheap_ferromagnetic_core.json
+d48d2efdf2976536e844dc8e6136fa07afb4ef9a data/eln/advancement/recipes/misc/coke_oven.json
 a7218771624381c03cf996ae8708dcf1c5cd51c9 data/eln/advancement/recipes/misc/combustion_chamber.json
 7ce3ca1b840b0203a630eb03cfe5420d7cd680f8 data/eln/advancement/recipes/misc/configurable_summing_unit.json
 3718947cf683a33037e82b9a937d8f498aeb3921 data/eln/advancement/recipes/misc/copper_cable.json
@@ -102,6 +104,7 @@ c0df49737915443ae8dcf9f21719f3bac7d139cf data/eln/advancement/recipes/misc/dc_dc
 a665febd3523914e7a5b1586ffc7bf8c10f570e9 data/eln/advancement/recipes/misc/e_coal_chestplate.json
 97d9375b43969ea8d236290bc9d95164411ea29c data/eln/advancement/recipes/misc/e_coal_helmet.json
 336c82ee9166447467aef50e26caba04f56ce96d data/eln/advancement/recipes/misc/e_coal_leggings.json
+96bae7ee0f950d068fb2a9fdee85917fd8d9b9c0 data/eln/advancement/recipes/misc/electric_arc_furnace.json
 bc3f4f60b8897fee5b943eac7615e31a88881d40 data/eln/advancement/recipes/misc/electrical_anemometer_sensor.json
 8b4bb6dcb0a3d0bf710a442fadf88f26ae371e5d data/eln/advancement/recipes/misc/electrical_breaker.json
 422739df37f23b464bf961ce44db2459170b0fa0 data/eln/advancement/recipes/misc/electrical_daylight_sensor.json
@@ -167,6 +170,7 @@ fa068d590e9339b77cc278657811c60f280b2716 data/eln/advancement/recipes/misc/light
 19abf0001da03240c8c4ad822777506eaad5c86a data/eln/advancement/recipes/misc/long_suspended_lamp_socket.json
 2b305733c561d8686553090bf8bd87f9f99f10c8 data/eln/advancement/recipes/misc/low_power_receiver_antenna.json
 7f78586dcfa8af1bde77eea942d862259c2ac8da data/eln/advancement/recipes/misc/low_power_transmitter_antenna.json
+7530daa81e23734116f1e14a789d4df92ed14ec4 data/eln/advancement/recipes/misc/low_pressure_boiler.json
 0b0295450092cdd127523c73111bce3bdbcc3897 data/eln/advancement/recipes/misc/low_voltage_cable.json
 0f22cf054063803dccc861c28263cce4c84abd90 data/eln/advancement/recipes/misc/low_voltage_cable_2.json
 89d4e104d40f983bef4346823b1ca0810f0355c5 data/eln/advancement/recipes/misc/low_voltage_relay.json
@@ -349,7 +353,7 @@ a530d78f5473a8da01a4dc272d1283f4a79fd308 data/eln/recipe/200v_macerator.json
 010be616436e7f78a1794ca44750ecf04dbd5c6d data/eln/recipe/200v_oil_pump.json
 349cf0dacbef678305bc9542b0be4c7f476f3e72 data/eln/recipe/200v_plate_machine.json
 6a7a96cc7ba2a17f81853861c6fa5557b2dc2e41 data/eln/recipe/200v_power_socket.json
-150fa50216bbfe7cb9288e0c2c0e9d3783490cf4 data/eln/recipe/200v_steam_turbine.json
+0db42d92b8610d39339a3fd00741d50a87d52701 data/eln/recipe/200v_steam_turbine.json
 82b40147ea41e19f3c6de341ca987a89325551d4 data/eln/recipe/200v_tar_sand_separator.json
 bc1d91deae660a09caac6355291b83891c1d1591 data/eln/recipe/200v_tungsten_heating_corp.json
 81cff1052accad299eafc59aa45d9a7c9f7ec90b data/eln/recipe/25a_diode.json
@@ -406,16 +410,18 @@ f95df5ed226f227987be867d5efb6ff99b833633 data/eln/recipe/average_electrical_dril
 b867f7af6cc239aa75d2d7ff2ef7b88060f98bd3 data/eln/recipe/average_ferromagnetic_core.json
 2cc8ac4735578f48076d708836bd12433237116f data/eln/recipe/big_fuel_burner.json
 4a4dbf74926b91e607c19a88601d4baa0b41f259 data/eln/recipe/black_brush.json
+5ee9afc82bb31f9fa75a7917ccce05f8c904e88f data/eln/recipe/blast_furnace.json
 f29e1f79c95bab5c23eb718c4dbae4698ed23ac1 data/eln/recipe/blasting_raw_lead_2.json
 4f7185f6b47fb9fe08a93d7a271481013abdf518 data/eln/recipe/blasting_raw_tungsten_2.json
 8553dd0b960ddf112561d7dfc90fd054bf6bf930 data/eln/recipe/blue_brush.json
-5fa2748476cd0e079cd630b067ecb42842e1b82a data/eln/recipe/boiler.json
+c5f0666bff220b7fcf0e881da32ac0d9552d6232 data/eln/recipe/boiler.json
 a3421fcb0175d1295884dcb6218f79f171cf644e data/eln/recipe/brown_brush.json
 c51e5de01af6d1f814ba9691c44de16b13101fd2 data/eln/recipe/capacity_oriented_battery.json
 18f90d574f3f795bf14040b06f8caaeb6e4c814c data/eln/recipe/casing.json
 481d0bfd0eab458cf03cba2ab2ca5bc301471679 data/eln/recipe/cheap_chip.json
 9436a5a4390a5071862acd104a53970fd237853e data/eln/recipe/cheap_electrical_drill.json
 fec51808cd328371f070fa148de78f13ad036092 data/eln/recipe/cheap_ferromagnetic_core.json
+c459154cf6810fa6d121f68e606e3476d9ecfcfe data/eln/recipe/coke_oven.json
 33f8a7fd33f941626431a03a6a9d236bfb73b5d3 data/eln/recipe/combustion_chamber.json
 b5073e4c56e15939804bf507ec7df3c29773b5fd data/eln/recipe/configurable_summing_unit.json
 b81772e0fb83266fc63b568f825e61c767feb83e data/eln/recipe/copper_cable.json
@@ -433,6 +439,7 @@ ba7f06295e596460b3a947da0e85303d19bb5ad2 data/eln/recipe/e_coal_boots.json
 e88ea91aa044c64cbecba13dcffe471d5251ac1e data/eln/recipe/e_coal_chestplate.json
 c73a730c7568b502c18f7e4006d3d0a65c80bec7 data/eln/recipe/e_coal_helmet.json
 69f4eccd74873903b45d293753ecdf0229113424 data/eln/recipe/e_coal_leggings.json
+7752c787722616b82a0a33f0cc013078694bf62a data/eln/recipe/electric_arc_furnace.json
 6aeadd5d8730d403f539c204d77a7479619a6885 data/eln/recipe/electrical_anemometer_sensor.json
 2c07e30cfd3712978f80f6a97a759674a4ea7f3c data/eln/recipe/electrical_breaker.json
 04ed2dc838703779a7fa105479fd966cb48ae1bf data/eln/recipe/electrical_daylight_sensor.json
@@ -498,6 +505,7 @@ f0dcd9138ecbddd25c6c1e4905cc8c834d182a22 data/eln/recipe/lime_brush.json
 9339a37bb5b5f4c7bd29108b156e0b3830a23d94 data/eln/recipe/long_suspended_lamp_socket.json
 555023f17ef1b3d1d3da5865158e2ef6cfe2596f data/eln/recipe/low_power_receiver_antenna.json
 b7956698ac286e08c8bbe56dbd51eed92f0b8a36 data/eln/recipe/low_power_transmitter_antenna.json
+bdf4737bc49ad572d99f482cb9840e7001a23af1 data/eln/recipe/low_pressure_boiler.json
 e15cbb6e01c70f3f00a3464d8c9bd7cb1b8ceeec data/eln/recipe/low_voltage_cable.json
 54f55ec9e1124b4cccfd2e1fb5d4cfc2074177bd data/eln/recipe/low_voltage_cable_2.json
 3ee3cb46727ca6c138c32406c6c117394fc400f4 data/eln/recipe/low_voltage_relay.json

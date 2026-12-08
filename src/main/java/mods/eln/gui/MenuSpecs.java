@@ -189,6 +189,19 @@ public final class MenuSpecs {
             regulator(mods.eln.oil.ElectricHeaterElement.REGULATOR_SLOT, 8, 24, 1,
                 new RegulatorType[]{RegulatorType.OnOff, RegulatorType.Analog}, MEDIUM, tr("Regulator slot"))).publishing(1));
         put(mods.eln.transparentnode.LargeRheostatDescriptor.class, d -> resistor());
+        put(mods.eln.metallurgy.CokeOvenDescriptor.class, d -> MenuSpec.of(
+            filter(mods.eln.metallurgy.CokeOvenElement.COAL_SLOT, 8, 24, 64, item(Items.COAL), MEDIUM, tr("Coal")),
+            SlotSpec.output(mods.eln.metallurgy.CokeOvenElement.COKE_SLOT, 62, 24, MEDIUM)).publishing(1));
+        put(mods.eln.metallurgy.BlastFurnaceDescriptor.class, d -> MenuSpec.of(
+            filter(mods.eln.metallurgy.BlastFurnaceElement.ORE_SLOT, 8, 24, 64, mods.eln.metallurgy.BlastFurnaceElement::isOre, MEDIUM, tr("Iron ore")),
+            filter(mods.eln.metallurgy.BlastFurnaceElement.COKE_SLOT, 26, 24, 64, item(mods.eln.metallurgy.Metallurgy.COKE.get()), MEDIUM, tr("Coke")),
+            filter(mods.eln.metallurgy.BlastFurnaceElement.FLUX_SLOT, 44, 24, 64, mods.eln.metallurgy.BlastFurnaceElement::isFlux, MEDIUM, tr("Flux: calcite or diorite")),
+            SlotSpec.output(mods.eln.metallurgy.BlastFurnaceElement.IRON_SLOT, 98, 24, MEDIUM),
+            SlotSpec.output(mods.eln.metallurgy.BlastFurnaceElement.SLAG_SLOT, 116, 24, MEDIUM)).publishing(1));
+        put(mods.eln.metallurgy.ArcFurnaceDescriptor.class, d -> MenuSpec.of(
+            filter(mods.eln.metallurgy.ArcFurnaceElement.IRON_SLOT, 8, 24, 64, item(mods.eln.metallurgy.Metallurgy.PIG_IRON.get()), MEDIUM, tr("Pig iron")),
+            filter(mods.eln.metallurgy.ArcFurnaceElement.ELECTRODE_SLOT, 26, 24, 1, item(mods.eln.metallurgy.Metallurgy.GRAPHITE_ELECTRODE.get()), MEDIUM, tr("Electrode")),
+            SlotSpec.output(mods.eln.metallurgy.ArcFurnaceElement.STEEL_SLOT, 80, 24, MEDIUM)).publishing(1));
     }
 
     /** 1.12 ResistorContainer (resistor and large rheostat): coal dust sets the resistance. */

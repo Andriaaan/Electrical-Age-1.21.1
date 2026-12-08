@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "eln:refractory_brick"
+    },
+    "F": {
+      "item": "minecraft:blast_furnace"
+    },
+    "M": {
+      "item": "eln:electrical_motor"
+    },
+    "c": {
+      "item": "eln:low_voltage_cable"
+    }
+  },
+  "pattern": [
+    "BMB",
+    "BFB",
+    "BcB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "eln:blast_furnace"
+  }
+}

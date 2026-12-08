@@ -1960,5 +1960,23 @@
   "display": "800V Electrical Age to other energy exporter",
   "kind": "transparent_node",
   "name": "energy_converter_eln_to_other_hvublock"
+ },
+ "eln:transparent_node@5440": {
+  "descriptor": "CokeOvenDescriptor",
+  "display": "Coke Oven",
+  "kind": "transparent_node",
+  "name": "coke_oven"
+ },
+ "eln:transparent_node@5444": {
+  "descriptor": "BlastFurnaceDescriptor",
+  "display": "Blast Furnace",
+  "kind": "transparent_node",
+  "name": "blast_furnace"
+ },
+ "eln:transparent_node@5448": {
+  "descriptor": "ArcFurnaceDescriptor",
+  "display": "Electric Arc Furnace",
+  "kind": "transparent_node",
+  "name": "electric_arc_furnace"
  }
 }

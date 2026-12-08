@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-08T17:54:48.719271729	EA models
+// 1.21.1	2026-12-08T20:11:04.550984621	EA models
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/200v_active_thermal_dissipator.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/200v_compressor.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/200v_electric_heater.json
@@ -25,13 +25,16 @@
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/50v_turbine.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/800v_defence_turret.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/auto_miner.json
+6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/blast_furnace.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/boiler.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/capacity_oriented_battery.json
 f129897addd25f967e19a97a4f915b341261ab7a assets/eln/blockstates/cinnabar_ore.json
+6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/coke_oven.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/cost_oriented_battery.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/current_oriented_battery.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/dc_dc_converter.json
 18a289fab3462a60a4549341ddffcafd418d5077 assets/eln/blockstates/deepslate_lead_ore.json
+6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/electric_arc_furnace.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/electrical_furnace.json
 4a42da1e82c1939cf3a66afa4c1ecd3700d3e92a assets/eln/blockstates/energy_converter_eln_to_other_hvublock.json
 9709513d5760ab267fc435e7fbf1f37d4815c53b assets/eln/blockstates/energy_converter_eln_to_other_lvublock.json
@@ -55,6 +58,7 @@ c2bee1c6fc75056694c923c1c2dcff8af9479337 assets/eln/blockstates/lead_ore.json
 f0ed42296ed8f581741e53ea14400c53a04c1ba2 assets/eln/blockstates/light_block.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/low_power_receiver_antenna.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/low_power_transmitter_antenna.json
+6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/low_pressure_boiler.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/medium_power_receiver_antenna.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/medium_power_transmitter_antenna.json
 6719e14649cd80daf80c1cbbe11a89ab2dc4f395 assets/eln/blockstates/power_capacitor_block.json
@@ -215,6 +219,7 @@ afb974bdfa9b0bd1730e8e9b6e699824338ca1c0 assets/eln/models/item/average_ferromag
 cb0c60ca6903ab2e88fabeca47d89b57cf34c990 assets/eln/models/item/basic_magnet.json
 cc01262a7072282f9a8e435c335e9705c390a999 assets/eln/models/item/big_fuel_burner.json
 d7d836ec1eddb214839388b90698ac9053b7e8b9 assets/eln/models/item/black_brush.json
+12983cb4a5a2054a874f66c5e8367522487f391e assets/eln/models/item/blast_furnace.json
 a156b4526875a4a67867cba5f6306a8bfde04fb7 assets/eln/models/item/blown_lead_fuse.json
 0b32ee436dbf7cfb34aef91f60ec27be6269e26e assets/eln/models/item/blue_brush.json
 5eca7634d5089f96ad0bb4b99e1c4544f5ec94ab assets/eln/models/item/boiler.json
@@ -237,6 +242,7 @@ bf73432e1181339472b745af9693c30e46be8c6d assets/eln/models/item/cheap_chip.json
 9e6e685a8d8015ff477a218ef7ff1dc4157f4718 assets/eln/models/item/cinnabar_ore.json
 a9953e6a49c74c057dac9d99d58d72189660a69d assets/eln/models/item/coal_dust.json
 1a3ffec747ee0cb6fefbabbee0ea304386be4ba8 assets/eln/models/item/coal_plate.json
+957ec85f130e3c72c441a24bbe958e9d467e039d assets/eln/models/item/coke_oven.json
 f16f7b5d2c22adfcaf93131b9f4f2f6466a8a3c1 assets/eln/models/item/combustion_chamber.json
 47a2913f7468cb5cfee087d0ab7b140c88061cf4 assets/eln/models/item/configurable_summing_unit.json
 6f64b32d806b6b88065d6a746cebd3f504de1c8c assets/eln/models/item/configurable_summing_unit_3d.json
@@ -274,6 +280,7 @@ eb4d39eba7a938dcc40b838e6caff91f646239b1 assets/eln/models/item/e_coal_boots.jso
 d85d53158285965ca93fd0d3377faf4113e14abe assets/eln/models/item/e_coal_chestplate.json
 2a158be780ed5ec520b9fc12881aa9a16d4059b0 assets/eln/models/item/e_coal_helmet.json
 0cc163329de91bae9d50eaa74060f0630cfbe1ee assets/eln/models/item/e_coal_leggings.json
+44ede255eb764f51d99a5bfee06f2dbb05567878 assets/eln/models/item/electric_arc_furnace.json
 c8e34497c8335ded05ca49cfb85557a92dbc0e32 assets/eln/models/item/electrical_anemometer_sensor.json
 2a447b95487f0b9d0fcf75592f82cc9485789299 assets/eln/models/item/electrical_anemometer_sensor_3d.json
 9ab7adf080b729d531498f341e3a09d63e6fb9df assets/eln/models/item/electrical_anemometer_sensor_icon.json
@@ -419,6 +426,7 @@ a000af636925cbbad0800d288451a7f430849ad8 assets/eln/models/item/low_power_receiv
 352c94b50163394b995f97deca6df207b2055739 assets/eln/models/item/low_power_transmitter_antenna.json
 f8688c26337128b93def436f4499bd3492b47fa5 assets/eln/models/item/low_power_transmitter_antenna_3d.json
 0ecc5b3a4588d767421b78614237eb8ca995d264 assets/eln/models/item/low_power_transmitter_antenna_icon.json
+508bbd44e341b30ee5d660f827139ecc47a6a498 assets/eln/models/item/low_pressure_boiler.json
 4bd78e2d118266b5dee760a194e098ea8a480bf8 assets/eln/models/item/low_voltage_cable.json
 394bc8fb2f77561b981267b957940ae723fd049f assets/eln/models/item/low_voltage_relay.json
 d5f5b56a747fccab29d7819e0cea3ad5f7818ed5 assets/eln/models/item/low_voltage_relay_3d.json

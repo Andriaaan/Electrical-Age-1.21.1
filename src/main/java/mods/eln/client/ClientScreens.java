@@ -51,6 +51,9 @@ final class ClientScreens {
         layout("transparentnode.heatfurnace.HeatFurnaceDescriptor", "heat_furnace");
         layout("transparentnode.FuelHeatFurnaceDescriptor", "fuel_heat_furnace");
         layout("oil.ElectricHeaterDescriptor", "electric_heater");
+        layout("metallurgy.CokeOvenDescriptor", "coke_oven");
+        layout("metallurgy.BlastFurnaceDescriptor", "blast_furnace");
+        layout("metallurgy.ArcFurnaceDescriptor", "arc_furnace");
         mods.eln.client.gui.ElnLayouts.register(mods.eln.sixnode.lampsocket.LampSocketDescriptor.class,
             d -> mods.eln.sixnode.lampsocket.LampSocketScreen.fixedLayout(d) ? "lamp_socket_fixed" : "lamp_socket");
         mods.eln.client.gui.ElnLayouts.register(mods.eln.sixnode.electricalsensor.ElectricalSensorDescriptor.class,
@@ -89,6 +92,9 @@ final class ClientScreens {
         reg(mods.eln.transparentnode.heatfurnace.HeatFurnaceDescriptor.class, mods.eln.transparentnode.heatfurnace.HeatFurnaceScreen::new);
         reg(mods.eln.transparentnode.FuelHeatFurnaceDescriptor.class, mods.eln.transparentnode.FuelHeatFurnaceScreen::new);
         reg(mods.eln.oil.ElectricHeaterDescriptor.class, mods.eln.oil.ElectricHeaterScreen::new);
+        reg(mods.eln.metallurgy.CokeOvenDescriptor.class, mods.eln.metallurgy.CokeOvenScreen::new);
+        reg(mods.eln.metallurgy.BlastFurnaceDescriptor.class, mods.eln.metallurgy.BlastFurnaceScreen::new);
+        reg(mods.eln.metallurgy.ArcFurnaceDescriptor.class, mods.eln.metallurgy.ArcFurnaceScreen::new);
         // S1e
         reg(mods.eln.sixnode.energymeter.EnergyMeterDescriptor.class, mods.eln.sixnode.energymeter.EnergyMeterScreen::new);
         reg(mods.eln.sixnode.electricaldatalogger.ElectricalDataLoggerDescriptor.class,

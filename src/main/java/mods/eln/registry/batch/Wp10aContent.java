@@ -45,6 +45,16 @@ public class Wp10aContent implements ElnContent {
         registerOilPump(81);
         registerSteam(82);
         registerColumn(83);
+        registerMetallurgy(85);
+    }
+
+    /** Metallurgy: the brick furnaces' controllers and the arc furnace (models: tools/models/metallurgy.py). */
+    public static void registerMetallurgy(int id) {
+        transparentNodeItem.addDescriptor(0 + (id << 6), new mods.eln.metallurgy.CokeOvenDescriptor(TR_NAME(Type.NONE, "Coke Oven"), "cokeoven"));
+        transparentNodeItem.addDescriptor(4 + (id << 6), new mods.eln.metallurgy.BlastFurnaceDescriptor(TR_NAME(Type.NONE, "Blast Furnace"),
+            LVU, 500, lowVoltageCableDescriptor, "blastfurnace"));
+        transparentNodeItem.addDescriptor(8 + (id << 6), new mods.eln.metallurgy.ArcFurnaceDescriptor(TR_NAME(Type.NONE, "Electric Arc Furnace"),
+            MVU, 5000, meduimVoltageCableDescriptor, "arcfurnace"));
     }
 
     /** 26.x oil: the fractionating column (base + segments) and the flare stack (placeholder models). */

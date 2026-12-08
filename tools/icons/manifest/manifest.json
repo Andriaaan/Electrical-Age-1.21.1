@@ -6877,5 +6877,71 @@
   "shares_texture_with": [],
   "notes": "Metallurgy item, drawn in families/metallurgy.py.",
   "redraw": true
+ },
+ {
+  "item_id": "coke_oven",
+  "display_name": "Coke Oven",
+  "family": "metallurgy",
+  "placeable": true,
+  "node_kind": "transparent_node",
+  "tier": null,
+  "vanilla_size": 16,
+  "schematic_scope": false,
+  "tier_cue": null,
+  "model": "cokeoven/cokeoven.obj",
+  "parts": [
+   "main"
+  ],
+  "model_texture_notes": "tools/models/metallurgy.py.",
+  "appearance": "Buff fire brick with a cast-iron door, two latch bars and a glowing peep hole.",
+  "function": "Bakes coal into coke in a refractory brick shell.",
+  "current_texture": null,
+  "shares_texture_with": [],
+  "notes": "Metallurgy controller, drawn in families/metallurgy.py.",
+  "redraw": true
+ },
+ {
+  "item_id": "blast_furnace",
+  "display_name": "Blast Furnace",
+  "family": "metallurgy",
+  "placeable": true,
+  "node_kind": "transparent_node",
+  "tier": "lv",
+  "vanilla_size": 16,
+  "schematic_scope": false,
+  "tier_cue": null,
+  "model": "blastfurnace/blastfurnace.obj",
+  "parts": [
+   "main"
+  ],
+  "model_texture_notes": "tools/models/metallurgy.py.",
+  "appearance": "Buff fire brick with a glowing tap hole, a green electric blower and the bustle pipe.",
+  "function": "Smelts iron ore into pig iron in a refractory brick shell.",
+  "current_texture": null,
+  "shares_texture_with": [],
+  "notes": "Metallurgy controller, drawn in families/metallurgy.py.",
+  "redraw": true
+ },
+ {
+  "item_id": "electric_arc_furnace",
+  "display_name": "Electric Arc Furnace",
+  "family": "metallurgy",
+  "placeable": true,
+  "node_kind": "transparent_node",
+  "tier": "mv",
+  "vanilla_size": 16,
+  "schematic_scope": false,
+  "tier_cue": null,
+  "model": "arcfurnace/arcfurnace.obj",
+  "parts": [
+   "main"
+  ],
+  "model_texture_notes": "tools/models/metallurgy.py.",
+  "appearance": "A steel shell under a refractory roof with three graphite electrodes in copper clamps, a glowing tapping spout.",
+  "function": "Turns pig iron into steel on 200 V, wearing a graphite electrode.",
+  "current_texture": null,
+  "shares_texture_with": [],
+  "notes": "Metallurgy machine, drawn in families/metallurgy.py.",
+  "redraw": true
  }
 ]

@@ -69,6 +69,28 @@ the plate machine presses steel ingots into steel plate. Models, the blockstate 
 `src/main/resources`; icons in `tools/icons/vanilla/families/metallurgy.py`, the block texture by
 `tools/textures/refractory_bricks.py`. Tests: `gametest/cases/MetallurgyCases`.
 
+The furnaces are EA transparent nodes registered in `Wp10aContent.registerMetallurgy(85)`; the coke oven and blast
+furnace are controllers of a player-built refractory brick shell (`BrickShell`: a 3x3 box behind the controller, which
+stands in the middle of its front wall; every block bricks except the hollow middle, which must be air). They check
+it once a second and stop while it is broken (GUI and Jade show how many blocks are wrong). Models:
+`tools/models/metallurgy.py` (its own atlas).
+
+- Coke oven (`eln:coke_oven`, damage 5440; 7 refractory bricks, a furnace, an iron ingot): a 3x3x3 shell with one
+  hollow block, the door in the middle of a face. Bakes one coal into one coke every 30 s, no fuel or power. Coal in
+  and coke out through the item capability on its face (`CokeOvenElement`; NBT `progress`).
+- Blast furnace (`eln:blast_furnace`, 5444; 6 refractory bricks, a blast furnace, a motor, a low voltage cable): a
+  3x3, 4 high shell, the middle column hollow and open at the top, the hearth in the middle of a face's bottom row.
+  Coke burns in the hearth (`BlastFurnaceElement`: a thermal load, 1.5 min time constant) at the rate its built-in
+  50 V, 500 W blower sets (power on the front terminal plate; 10% natural draft unpowered): 8 kW at full blast, which
+  holds the hearth near 1500 °C; a coke is 75 s of it. From 1000 °C iron ore, raw iron or iron dust melts into pig iron
+  (one every 20 s at 1400 °C, faster hotter); a calcite or diorite takes the slag of 4 and makes one slag. Above
+  1700 °C (an over-volted blower) the shell loses a brick every 20 s. NBT `progress`, `burnLeft`, `ironOnFlux`.
+- Electric arc furnace (`eln:electric_arc_furnace`, 5448; alloy, an electrode, refractory bricks, an advanced machine
+  block, a medium voltage cable): one block on 200 V, 5 kW, power on its flanks. The arc (a resistor, open when idle)
+  turns a pig iron into a steel ingot for 100 kJ (20 s), wearing the graphite electrode by one of its 64 uses. Pig iron
+  and electrodes in from the top and sides, steel out of the bottom (`ArcFurnaceElement`; NBT `progress`).
+
+
 ## Entities
 
 `entity/ReplicatorEntity` (`ElnRegistry.REPLICATOR`, spawn egg `REPLICATOR_SPAWN_EGG`), plus its AI classes in

@@ -104,7 +104,9 @@ public final class ElnRecipes extends ElnRecipesBase {
 
     /**
      * Metallurgy materials: fire clay smelts into refractory bricks for the furnace shells, coke (from the coke oven)
-     * presses into graphite electrodes, and pig iron (from the blast furnace) remelts into iron.
+     * presses into graphite electrodes, and pig iron (from the blast furnace) remelts into iron. The coke oven's door
+     * is a furnace in refractory brick, the blast furnace's hearth a blast furnace with an electric blower;
+     * the arc furnace is a 200 V machine, so alloy (as the other 200 V machines).
      */
     public static void recipeMetallurgy() {
         addShapelessRecipe(stack(mods.eln.metallurgy.Metallurgy.FIRE_CLAY.get(), 4),
@@ -120,6 +122,30 @@ public final class ElnRecipes extends ElnRecipesBase {
             "C",
             'C', stack(mods.eln.metallurgy.Metallurgy.COKE.get()));
         addSmelting(mods.eln.metallurgy.Metallurgy.PIG_IRON.get(), 0, stack(Items.IRON_INGOT));
+        addRecipe(findItemStack("Coke Oven", 1),
+            "BBB",
+            "BFB",
+            "BIB",
+            'B', stack(mods.eln.metallurgy.Metallurgy.REFRACTORY_BRICK.get()),
+            'F', stack(Blocks.FURNACE),
+            'I', stack(Items.IRON_INGOT));
+        addRecipe(findItemStack("Blast Furnace", 1),
+            "BMB",
+            "BFB",
+            "BcB",
+            'B', stack(mods.eln.metallurgy.Metallurgy.REFRACTORY_BRICK.get()),
+            'M', findItemStack("Electrical Motor"),
+            'F', stack(Blocks.BLAST_FURNACE),
+            'c', findItemStack("Low Voltage Cable"));
+        addRecipe(findItemStack("Electric Arc Furnace", 1),
+            "AEA",
+            "BMB",
+            "BcB",
+            'A', "ingotAlloy",
+            'E', stack(mods.eln.metallurgy.Metallurgy.GRAPHITE_ELECTRODE.get()),
+            'B', stack(mods.eln.metallurgy.Metallurgy.REFRACTORY_BRICK.get()),
+            'M', findItemStack("Advanced Machine Block"),
+            'c', findItemStack("Medium Voltage Cable"));
     }
 
     // ------------------------------------------------------------------ recipes (1.7.10)

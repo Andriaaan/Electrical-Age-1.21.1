@@ -123,6 +123,14 @@ The creative tab now also lists the oil items (tar sand, well casing, the bucket
 casing is in `mineable/pickaxe` (it needs the right tool, so it dropped nothing).
 The boiler, the fractionating column base and segment and the flare stack have their own 16 px inventory icons (they borrowed the electric furnace's and the fuel heat furnace's): `tools/icons/vanilla/families/oil.py`, built with `python3 build.py boiler fractionating_column_base fractionating_column_segment flare_stack` in `tools/icons/vanilla` and copied into `textures/item` (the visual check's `eln-inventory-oil` shot shows them with the oil buckets).
 
+## Metallurgy (new in this branch)
+
+Steel from ore: a coke oven (coal to coke) and a blast furnace (ore, coke and flux to pig iron and slag), both built
+by the player from refractory bricks around their controller, then an electric arc furnace on 200 V (pig iron to
+steel, wearing a graphite electrode). Details, numbers and NBT keys: docs/content.md, "Metallurgy".
+GameTests `MetallurgyCases` (materials, coke oven with and without its shell, blast furnace smelting and its blower on
+50 V, arc furnace and a used-up electrode).
+
 ## In-game wiki (new in this branch)
 
 The 1.12 wiki (key X, "Open Wiki") is back as `client/WikiScreen`, a plain 1.21.1 screen in place of 1.12's

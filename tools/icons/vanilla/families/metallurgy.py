@@ -83,3 +83,74 @@ def graphite_electrode():
     for xx in (12, 14):
         cv.vline(xx, 10, 12, CARBON[1])
     return cv
+
+
+DOOR = _r('#1c1c1e', '#2c2c2f', '#3c3c40', '#505055', '#68686e', '#86868c')
+GLOW = _r('#7a2a08', '#c0520e', '#f08a1c', '#ffc040')
+
+
+def _brick_block(cv):
+    """The refractory bricks block in oblique, filling the body box, with mortar courses on its front face."""
+    box(cv, 1, 4, 11, 11, 3, BUFF)
+    for y in (7, 10, 13):
+        cv.hline(2, 10, y, BUFF[2])
+    for y0, xs in ((5, (6,)), (8, (3, 9)), (11, (6,))):
+        for x in xs:
+            cv.vline(x, y0, y0 + 1, BUFF[2])
+
+
+def coke_oven():
+    """The oven's front: buff fire brick with a cast-iron door, two latch bars and the glowing peep hole."""
+    cv = Canvas(16)
+    _brick_block(cv)
+    for y in range(5, 14):
+        for x in range(3, 10):
+            edge = x in (3, 9) or y in (5, 13)
+            cv.set(x, y, DOOR[3] if edge else DOOR[1])
+    for y in (7, 11):
+        cv.hline(2, 10, y, DOOR[4])
+    cv.set(6, 9, GLOW[3]); cv.set(5, 9, GLOW[2]); cv.set(7, 9, GLOW[2])
+    return cv
+
+
+BLOWER = _r('#183a22', '#245a32', '#2f7a42', '#389c54', '#5cbc74', '#8cd8a0')
+
+
+def blast_furnace():
+    """The hearth: buff fire brick, the glowing tap hole low on the left with its trough, the tier-green blower on the
+    right and the bustle pipe across the top."""
+    cv = Canvas(16)
+    _brick_block(cv)
+    for y in range(10, 14):
+        for x in range(2, 6):
+            cv.set(x, y, DOOR[2] if x in (2, 5) or y == 10 else GLOW[2 if y < 12 else 3])
+    cv.hline(1, 6, 14, DOOR[3])
+    for y in range(8, 13):
+        for x in range(7, 11):
+            cv.set(x, y, BLOWER[3] if y > 8 else BLOWER[4])
+    cv.set(8, 10, DOOR[1]); cv.set(9, 10, DOOR[1]); cv.set(8, 11, DOOR[1]); cv.set(9, 11, DOOR[2])
+    cv.hline(2, 10, 5, STEELM[4]); cv.hline(2, 10, 6, STEELM[2])
+    cv.vline(9, 7, 7, STEELM[3])
+    return cv
+
+
+SHELL = _r('#24262b', '#3a3d44', '#555962', '#6f747d', '#8d929a', '#adb1b7')
+HV = _r('#18284a', '#22386a', '#2e4a8a', '#3c60aa', '#5c80c8', '#8ca8e0')
+
+
+def electric_arc_furnace():
+    """The steel shell under its buff refractory roof, three graphite electrodes through it in their copper clamps, the
+    arc glowing at the tapping spout, the tier-blue terminal plate."""
+    from kit import VCOPPER
+    cv = Canvas(16)
+    cylinder(cv, 2, 7, 8, 12, SHELL, axis='y', round_ends=False)
+    for x in range(2, 14):
+        cv.set(x, 7, BUFF[3]); cv.set(x, 8, BUFF[2])
+    for x in (4, 7, 10):
+        cv.vline(x, 1, 7, CARBON[3]); cv.vline(x + 1, 1, 7, CARBON[1])
+        cv.set(x, 3, VCOPPER[3]); cv.set(x + 1, 3, VCOPPER[2])
+    cv.hline(3, 12, 3, VCOPPER[2])
+    cv.hline(1, 4, 11, GLOW[3]); cv.hline(1, 2, 12, GLOW[2])
+    for x in range(9, 14):
+        cv.set(x, 13, HV[3])
+    return cv

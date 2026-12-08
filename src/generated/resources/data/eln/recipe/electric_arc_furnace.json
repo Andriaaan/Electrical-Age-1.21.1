@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/alloy"
+    },
+    "B": {
+      "item": "eln:refractory_brick"
+    },
+    "E": {
+      "item": "eln:graphite_electrode"
+    },
+    "M": {
+      "item": "eln:advanced_machine_block"
+    },
+    "c": {
+      "item": "eln:medium_voltage_cable"
+    }
+  },
+  "pattern": [
+    "AEA",
+    "BMB",
+    "BcB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "eln:electric_arc_furnace"
+  }
+}
