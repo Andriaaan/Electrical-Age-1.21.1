@@ -1,6 +1,7 @@
 package mods.eln.sixnode.lampsupply;
 
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.*;
 import mods.eln.misc.Obj3D.Obj3DPart;
 import mods.eln.node.six.SixNodeDescriptor;
@@ -13,7 +14,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class LampSupplyDescriptor extends SixNodeDescriptor {
+public class LampSupplyDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     Obj3DPart base;
@@ -87,5 +88,19 @@ public class LampSupplyDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    /** The mini-guide: range, channels, the cable side (LampSupplyElement). */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Range"), tr("%1$ blocks, one more for each cable in its slot", range))
+            .row(tr("Channels"), tr("%1$, each with its own name", channelCount))
+            .connection()
+            .text(tr("Power: one cable on its front side (the side it was placed facing)."))
+            .text(tr("Lamps: every lamp socket within range set to one of its channels."))
+            .works()
+            .text(tr("It feeds the lamps on its channels with the voltage of its cable, so one cable lights a whole room."))
+            .text(tr("Each channel can also follow a wireless signal channel (from a wireless signal transmitter), to switch its lamps from afar."));
     }
 }

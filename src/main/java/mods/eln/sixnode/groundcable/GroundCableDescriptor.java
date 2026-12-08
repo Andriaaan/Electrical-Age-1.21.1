@@ -1,6 +1,7 @@
 package mods.eln.sixnode.groundcable;
 
 
+import mods.eln.wiki.Guide;
 import mods.eln.registry.ElnDeviceRegistry;
 import mods.eln.Eln;
 import mods.eln.misc.*;
@@ -16,7 +17,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class GroundCableDescriptor extends SixNodeDescriptor {
+public class GroundCableDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
     Obj3DPart main;
@@ -51,5 +52,19 @@ public class GroundCableDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).left();
+    }
+
+    /** The mini-guide: what grounding does, where it goes. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Voltage"), Utils.plotVolt(0))
+            .row(tr("Resistance"), Utils.plotOhm(ElnDeviceRegistry.getSmallRs()))
+            .connection()
+            .text(tr("Place it on a block face next to a battery's or a solar panel's minus, or join a cable to it."))
+            .works()
+            .text(tr("EA's lines are single wire: a lamp or machine returns its current through ground."))
+            .text(tr("Ground a source's minus once; every load on its plus line then works."))
+            .text(tr("Never ground a plus line: that is a short circuit."));
     }
 }

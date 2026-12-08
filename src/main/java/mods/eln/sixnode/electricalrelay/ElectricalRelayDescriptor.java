@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalrelay;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -20,7 +21,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalRelayDescriptor extends SixNodeDescriptor {
+public class ElectricalRelayDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3DPart relay1;
     private Obj3DPart relay0;
@@ -112,5 +113,22 @@ public class ElectricalRelayDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).left();
+    }
+
+    /** The mini-guide: ratings, the gate's thresholds (NodeElectricalGateInputHysteresisProcess), sides. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(cable.electricalNominalVoltage)
+            .row(tr("Highest current"), Utils.plotAmpere(cable.electricalNominalPower / cable.electricalNominalVoltage))
+            .burnsOut(cable.electricalNominalVoltage)
+            .row(tr("Switches on"), tr("when the gate rises above %1$", Utils.plotVolt(mods.eln.Eln.SVU * 0.7).trim()))
+            .row(tr("Switches off"), tr("when the gate falls below %1$", Utils.plotVolt(mods.eln.Eln.SVU * 0.3).trim()))
+            .connection()
+            .text(tr("Power contacts: the left and right sides (seen from the front of the relay); the line goes in one and out the other."))
+            .text(tr("Gate: a signal cable on its front."))
+            .works()
+            .text(tr("A signal on the gate closes the contacts; in its window you can make it closed by default, so the signal opens it."))
+            .text(tr("Use a relay of the line's voltage: a low voltage relay on a 200 V line burns out."));
     }
 }

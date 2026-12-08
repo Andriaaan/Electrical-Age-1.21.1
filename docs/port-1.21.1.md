@@ -147,9 +147,13 @@ Every machine page also carries a mini-guide (`wiki.Guide`, written by each mach
 breaks at, shown in °C from the thermal limit over the 20 °C ambient, pressures, flows, tanks), "Connection" (which
 side takes power, heat, signals, fluids) and "How it works". The values are read from the descriptors and the
 elements' constants, so they follow the balance. All 64 machine (transparent node) descriptors have one, as do the
-fuel pipe, barrel and storage tank; six-node parts (lamps, relays, cables...) do not yet. GameTest
-`wiki_machine_guides` checks each machine has a guide with data and connections and no placeholder left. Shots
-`eln-wiki-boiler`, `eln-wiki-boiler-guide`, `eln-wiki-pipe-guide`.
+fuel pipe, barrel and storage tank, the lamps (bulbs and tubes), lamp sockets, lamp supplies, emergency lamps,
+relays and the electrical, signal, ground and thermal cables (cables: voltage, current, loss per block, the voltage and
+power they burn out at; relays: the gate's 0.7/0.3 x signal thresholds). Other six-node parts (sensors, chips, fuses...)
+do not have one yet. GameTest `wiki_machine_guides` checks each machine and each of those parts has a guide with data
+and connections and no placeholder left. Shots
+`eln-wiki-boiler`, `eln-wiki-boiler-guide`, `eln-wiki-pipe-guide`, `eln-wiki-cable-guide`, `eln-wiki-relay-guide`,
+`eln-wiki-lamp-guide`.
 
 ## GameTests
 

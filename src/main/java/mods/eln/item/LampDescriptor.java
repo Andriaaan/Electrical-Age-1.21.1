@@ -1,5 +1,6 @@
 package mods.eln.item;
 
+import mods.eln.wiki.Guide;
 import mods.eln.Eln;
 import mods.eln.misc.IConfigSharing;
 import mods.eln.misc.Utils;
@@ -19,7 +20,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class LampDescriptor extends GenericItemUsingDamageDescriptorUpgrade implements IConfigSharing {
+public class LampDescriptor extends GenericItemUsingDamageDescriptorUpgrade implements IConfigSharing, mods.eln.wiki.WikiInfo {
 
     public enum Type {Incandescent, eco, LED}
 
@@ -140,5 +141,27 @@ public class LampDescriptor extends GenericItemUsingDamageDescriptorUpgrade impl
     @Override
     public void deserialize(DataInputStream stream) throws IOException {
         serverNominalLife = stream.readDouble();
+    }
+
+    /** The mini-guide: ratings, the voltages it lights and burns at (LampSocketProcess), its socket. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .voltage(nominalU)
+            .power(nominalP)
+            .row(tr("Lights from"), Utils.plotVolt(minimalU))
+            .row(tr("Light range"), tr("%1$ blocks", (int) (nominalLight * 15)))
+            .row(tr("Lifetime"), type == Type.LED && Eln.ledLampInfiniteLife ? tr("unlimited")
+                : tr("%1$ h at nominal voltage", String.format("%.0f", serverNominalLife)))
+            .row(tr("Wears fast above"), Utils.plotVolt(nominalU * Math.sqrt(1.21)))
+            .row(tr("Blows at once above"), Utils.plotVolt(nominalU * Math.sqrt(3)))
+            .row(tr("Socket"), socket == mods.eln.sixnode.lampsocket.LampSocketType.Tube ? tr("tube socket") : tr("bulb socket"));
+        if (type == Type.eco) g.row(tr("Warm-up"), tr("%1$ s to full light", String.format("%.0f", stableTime)));
+        g.connection()
+            .text(tr("Put it in a lamp socket of its kind; the socket takes the power."))
+            .works()
+            .text(tr("Below its nominal voltage it gives less light; above it, more light but a shorter life."));
+        if (type == Type.LED) g.text(tr("An LED lamp lasts the longest and needs the most even voltage."));
+        if (vegetableGrowRate > 0) g.text(tr("Its light makes crops grow."));
     }
 }

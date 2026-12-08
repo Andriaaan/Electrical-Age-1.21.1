@@ -1,5 +1,7 @@
 package mods.eln.sixnode
 
+import mods.eln.i18n.I18N
+
 import mods.eln.compat.getDoubleOr
 import mods.eln.compat.getBooleanOr
 import mods.eln.compat.getStringOr
@@ -28,7 +30,7 @@ import java.io.DataOutputStream
 
 class EmergencyLampDescriptor(name: String, val cable: ElectricalCableDescriptor, val batteryCapacity: Double,
                               val chargePower: Double, val consumption: Double, val lightLevel: Int, model: Obj3D)
-    : SixNodeDescriptor(name, EmergencyLampElement::class.java, null) {
+    : SixNodeDescriptor(name, EmergencyLampElement::class.java, null), mods.eln.wiki.WikiInfo {
 
     val mainCeiling: Obj3D.Obj3DPart = model.getPart("coreCeil")
     val panelCeiling: Obj3D.Obj3DPart = model.getPart("panelCeil")
@@ -79,12 +81,27 @@ class EmergencyLampDescriptor(name: String, val cable: ElectricalCableDescriptor
     override fun addInformation(itemStack: ItemStack?, entityPlayer: Player?, list: MutableList<String>,
                                 par4: Boolean) {
         with(list) {
-            add("As long as power is provided, the internal battery")
-            add("is charged and the lamp is off. On a power failure,")
-            add("the lamp turns on and runs on batteries.")
-            add(Utils.plotVolt("Nominal voltage:", cable.electricalNominalVoltage))
-            add(Utils.plotEnergy("Battery capacity:", batteryCapacity))
+            add(I18N.tr("As long as power is provided, the internal battery"))
+            add(I18N.tr("is charged and the lamp is off. On a power failure,"))
+            add(I18N.tr("the lamp turns on and runs on batteries."))
+            add(Utils.plotVolt(I18N.tr("Nominal voltage:"), cable.electricalNominalVoltage))
+            add(Utils.plotEnergy(I18N.tr("Battery capacity:"), batteryCapacity))
         }
+    }
+
+    /** The mini-guide: battery, charge, how long it lights, its two ways of getting power. */
+    override fun wikiLines(lines: MutableList<String>) {
+        mods.eln.wiki.Guide(lines).data()
+            .voltage(cable.electricalNominalVoltage)
+            .row(I18N.tr("Battery"), Utils.plotEnergy(batteryCapacity))
+            .row(I18N.tr("Charging power"), Utils.plotPower(chargePower))
+            .row(I18N.tr("Lights for"), I18N.tr("about %1$ on a full battery", Utils.plotTime(batteryCapacity / consumption).trim()))
+            .row(I18N.tr("Light level"), lightLevel.toString())
+            .burnsOut(cable.electricalNominalVoltage)
+            .connection()
+            .text(I18N.tr("By a lamp supply's channel (the default), or by cable: switch it to cable in its window and wire it from its left or right side."))
+            .works()
+            .text(I18N.tr("While its line is above half the nominal voltage it charges and stays dark; when the power fails it lights up from its battery."))
     }
 }
 

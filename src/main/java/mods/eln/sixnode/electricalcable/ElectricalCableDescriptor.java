@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalcable;
 
+import mods.eln.wiki.Guide;
 import mods.eln.Eln;
 import mods.eln.cable.CableRenderDescriptor;
 import mods.eln.generic.GenericItemBlockUsingDamageDescriptor;
@@ -21,7 +22,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalCableDescriptor extends SixNodeDescriptor {
+public class ElectricalCableDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     double electricalNominalRs;
     public double electricalNominalVoltage, electricalNominalPower, electricalNominalPowerDropFactor;
@@ -185,4 +186,36 @@ public class ElectricalCableDescriptor extends SixNodeDescriptor {
         }
     }
 
+    /** The mini-guide: ratings from setPhysicalConstantLikeNormalCable and the element's watchdogs. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data();
+        if (signalWire) {
+            g.row(tr("Signal range"), tr("%1$ to %2$", Utils.plotVolt(0).trim(), Utils.plotVolt(Eln.SVU).trim()))
+                .burnsOut(electricalNominalVoltage)
+                .connection()
+                .text(tr("It joins signal outputs to signal inputs: sensors, buttons, timers, relays' gates, chips."))
+                .text(tr("Place it on any face of a block; cables on the same block face join, and so do cables on neighbouring blocks."))
+                .works()
+                .text(tr("A signal is information, not power: 0 V is off, %1$ is fully on, anything between is a level.", Utils.plotVolt(Eln.SVU).trim()))
+                .text(tr("Never join it to a power line: it burns out at once."));
+            return;
+        }
+        double i = electricalNominalPower / electricalNominalVoltage;
+        g.voltage(electricalNominalVoltage)
+            .row(tr("Nominal current"), Utils.plotAmpere(i))
+            .power(electricalNominalPower)
+            .row(tr("Loss at nominal power"), tr("%1$% per block", String.format("%.1f", electricalNominalPowerDropFactor * 100)))
+            .row(tr("Resistance per block"), Utils.plotOhm(electricalNominalRs * 2))
+            .burnsOut(electricalNominalVoltage)
+            .row(tr("Overheats"), tr("above about %1$ for a while (it breaks at %2$)", Utils.plotPower(electricalMaximalI * electricalNominalVoltage).trim(),
+                Guide.tc(thermalWarmLimit)))
+            .connection()
+            .text(tr("Place it on any face of a block; it joins devices and cables on the same face and on neighbouring blocks."))
+            .text(tr("One cable is one wire: the return goes through ground (a Ground Cable at the source's minus)."))
+            .works()
+            .text(tr("Use it up to its nominal voltage. A long line loses voltage: carry big power at a higher voltage and step it down near the load."))
+            .text(tr("Power cables of every voltage join each other, so a weaker cable on a stronger line burns out: put a transformer between voltages."))
+            .text(tr("Paint cables with a brush to keep two lines apart: cables of different colours do not join."));
+    }
 }

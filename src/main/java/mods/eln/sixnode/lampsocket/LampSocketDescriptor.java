@@ -1,5 +1,6 @@
 package mods.eln.sixnode.lampsocket;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.VoltageLevelColor;
@@ -12,7 +13,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class LampSocketDescriptor extends SixNodeDescriptor {
+public class LampSocketDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public LampSocketType socketType;
     LampSocketObjRender render;
@@ -103,5 +104,19 @@ public class LampSocketDescriptor extends SixNodeDescriptor {
                 list.add(tr("Angle: %1$° to %2$°", ((int) alphaZMin), ((int) alphaZMax)));
             }
         }
+    }
+
+    /** The mini-guide: the lamps it takes and its two ways of getting power (LampSocketElement). */
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .row(tr("Takes"), socketType == LampSocketType.Tube ? tr("tube lamps") : tr("bulb lamps (incandescent, eco, LED)"));
+        if (range != 0) g.row(tr("Spot range"), tr("%1$ blocks", range));
+        g.connection()
+            .text(tr("By a lamp supply: set it to the supply's channel in its window; no cable needed (the default)."))
+            .text(tr("By cable: switch it to cable in its window. Grounded (the default), any side takes the plus; not grounded, plus and minus go to its two opposite sides."))
+            .works()
+            .text(tr("Put a lamp in it. The lamp's voltage must match the line: a 50 V lamp on a 200 V line blows."));
+        if (paintable) g.text(tr("Paint it with a brush."));
     }
 }

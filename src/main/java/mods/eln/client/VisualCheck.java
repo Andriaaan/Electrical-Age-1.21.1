@@ -109,6 +109,18 @@ final class VisualCheck {
                     var boiler = Eln.transparentNodeItem.all().get(mods.eln.gametest.LabCommands.transparentId("Boiler")).newItemStack();
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-boiler", -1, true, () -> mc.setScreen(WikiScreen.scrolled(boiler, 0))));
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-boiler-guide", -1, true, () -> mc.setScreen(WikiScreen.scrolled(boiler, 120))));
+                    // lamps, relays and cables have guides too
+                    net.minecraft.world.item.ItemStack lvCable = net.minecraft.world.item.ItemStack.EMPTY, relay = lvCable, lamp = lvCable;
+                    for (var d : Eln.sixNodeItem.all().values()) {
+                        if (lvCable.isEmpty() && d instanceof mods.eln.sixnode.electricalcable.ElectricalCableDescriptor c && !c.signalWire) lvCable = d.newItemStack();
+                        if (relay.isEmpty() && d instanceof mods.eln.sixnode.electricalrelay.ElectricalRelayDescriptor) relay = d.newItemStack();
+                    }
+                    for (var d : Eln.sharedItem.all().values())
+                        if (lamp.isEmpty() && d instanceof mods.eln.item.LampDescriptor l) lamp = l.newItemStack(1);
+                    final net.minecraft.world.item.ItemStack cableShot = lvCable, relayShot = relay, lampShot = lamp;
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-cable-guide", -1, true, () -> mc.setScreen(WikiScreen.scrolled(cableShot, 40))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-relay-guide", -1, true, () -> mc.setScreen(WikiScreen.scrolled(relayShot, 20))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-lamp-guide", -1, true, () -> mc.setScreen(WikiScreen.scrolled(lampShot, 60))));
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-pipe-guide", -1, true,
                         () -> mc.setScreen(WikiScreen.scrolled(mods.eln.oil.logistics.FuelLogistics.FUEL_PIPE_ITEM.get().getDefaultInstance(), 90))));
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-barrel", -1, true,

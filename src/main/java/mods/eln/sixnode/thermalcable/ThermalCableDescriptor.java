@@ -1,5 +1,6 @@
 package mods.eln.sixnode.thermalcable;
 
+import mods.eln.wiki.Guide;
 import mods.eln.Eln;
 import mods.eln.cable.CableRenderDescriptor;
 import mods.eln.misc.Utils;
@@ -16,7 +17,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ThermalCableDescriptor extends SixNodeDescriptor {
+public class ThermalCableDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     boolean addToDataEnabled = true;
 
@@ -130,5 +131,18 @@ public class ThermalCableDescriptor extends SixNodeDescriptor {
         list.add("");
         Collections.addAll(list, tr("Low serialized resistance\n => High conductivity.").split("\n"));
         Collections.addAll(list, tr("High parallel resistance\n => Low power dissipation.").split("\n"));
+    }
+
+    /** The mini-guide: limits, conduction, where it goes. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .overheats(thermalWarmLimit)
+            .row(tr("Carries"), tr("about %1$ at a difference of %2$", Utils.plotPower(thermalStdPower).trim(), Guide.celsius(thermalStdT)))
+            .row(tr("Thermal resistance per block"), tr("%1$ K/W", Utils.plotValue(thermalRs * 2)))
+            .connection()
+            .text(tr("It joins thermal sides: a heater's or furnace's back, a turbine's sides, a dissipator, a boiler."))
+            .works()
+            .text(tr("Heat flows from hot to cold along it; it loses a little to the air on the way."));
     }
 }

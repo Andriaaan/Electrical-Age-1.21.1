@@ -61,6 +61,41 @@ public final class TooltipCases {
             }
             ctx.check("wiki machine guides: " + n + " machines, each with data and connections", bad.isEmpty() && n > 40,
                 String.join("; ", bad));
+            // lamps, lamp sockets and supplies, relays and cables (six-node parts and the lamp items)
+            List<Object> parts = new ArrayList<>();
+            for (var e : mods.eln.Eln.sixNodeItem.all().entrySet())
+                if (!mods.eln.Eln.sixNodeItem.isHidden(e.getKey())) parts.add(e.getValue());
+            for (var e : mods.eln.Eln.sharedItem.all().entrySet())
+                if (!mods.eln.Eln.sharedItem.isHidden(e.getKey())) parts.add(e.getValue());
+            List<String> badParts = new ArrayList<>();
+            int m = 0;
+            for (Object d : parts) {
+                boolean wanted = d instanceof mods.eln.sixnode.electricalcable.ElectricalCableDescriptor
+                    || d instanceof mods.eln.sixnode.thermalcable.ThermalCableDescriptor
+                    || d instanceof mods.eln.sixnode.groundcable.GroundCableDescriptor
+                    || d instanceof mods.eln.sixnode.electricalrelay.ElectricalRelayDescriptor
+                    || d instanceof mods.eln.sixnode.lampsocket.LampSocketDescriptor
+                    || d instanceof mods.eln.sixnode.lampsupply.LampSupplyDescriptor
+                    || d instanceof mods.eln.sixnode.EmergencyLampDescriptor
+                    || d instanceof mods.eln.item.LampDescriptor;
+                if (!wanted) continue;
+                String name = d instanceof mods.eln.generic.GenericItemBlockUsingDamageDescriptor g ? g.name
+                    : ((mods.eln.generic.GenericItemUsingDamageDescriptor) d).name;
+                if (!(d instanceof mods.eln.wiki.WikiInfo w)) {
+                    badParts.add(name + ": no guide");
+                    continue;
+                }
+                List<String> lines = new ArrayList<>();
+                w.wikiLines(lines);
+                m++;
+                if (!lines.contains(mods.eln.wiki.Guide.HEAD + "Data") || !lines.contains(mods.eln.wiki.Guide.HEAD + "Connection"))
+                    badParts.add(name + ": no data or connection");
+                for (String l : lines) {
+                    if (l.matches(".*%\\d\\$.*")) badParts.add(name + ": placeholder in " + l);
+                }
+            }
+            ctx.check("wiki part guides: " + m + " lamps, relays and cables, each with data and connections", badParts.isEmpty() && m > 20,
+                String.join("; ", badParts));
         }
     }
 
