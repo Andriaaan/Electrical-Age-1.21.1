@@ -1786,5 +1786,29 @@
   "current_texture": "eln:items/yellowbrush",
   "current_size": 16,
   "model_kind": "flat"
+ },
+ {
+  "item_id": "boiler",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat+3d"
+ },
+ {
+  "item_id": "fractionating_column_base",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat+3d"
+ },
+ {
+  "item_id": "fractionating_column_segment",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat+3d"
+ },
+ {
+  "item_id": "flare_stack",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat+3d"
  }
 ]

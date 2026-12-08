@@ -121,6 +121,7 @@ GameTests `FuelLogisticsCases`: barrel to barrel, pump to column base, a side tu
 storage tank built (capability, capacity, no room twice), a storage tank broken whole.
 The creative tab now also lists the oil items (tar sand, well casing, the buckets), which were in no tab, and well
 casing is in `mineable/pickaxe` (it needs the right tool, so it dropped nothing).
+The boiler, the fractionating column base and segment and the flare stack have their own 16 px inventory icons (they borrowed the electric furnace's and the fuel heat furnace's): `tools/icons/vanilla/families/oil.py`, built with `python3 build.py boiler fractionating_column_base fractionating_column_segment flare_stack` in `tools/icons/vanilla` and copied into `textures/item` (the visual check's `eln-inventory-oil` shot shows them with the oil buckets).
 
 ## In-game wiki (new in this branch)
 

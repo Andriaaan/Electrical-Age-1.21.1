@@ -129,6 +129,12 @@ final class VisualCheck {
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-example-steam", -1, true, () -> mc.setScreen(WikiScreen.atExample(4))));
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-example-night", -1, true, () -> mc.setScreen(WikiScreen.atExample(5))));
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-example-timer", -1, true, () -> mc.setScreen(WikiScreen.atExample(11))));
+                    // the inventory: every oil liquid's bucket and the oil machines' icons
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-inventory-oil", -1, true,
+                        () -> {
+                            mc.getToasts().clear();   // (the movement tutorial covers the top right)
+                            mc.setScreen(new IconSheet(mc.player.getInventory()));
+                        }));
                     // a device's screen (a battery's), opened for the player as a click would
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-gui-battery", -1, true, null));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
@@ -142,6 +148,14 @@ final class VisualCheck {
                     sp.getInventory().setItem(1, six.newItemStack());
                     sp.getInventory().setItem(2, mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL_ITEM.get().getDefaultInstance());
                     sp.getInventory().setItem(3, mods.eln.oil.logistics.FuelLogistics.STORAGE_TANK_ITEM.get().getDefaultInstance());
+                    int slot = 9;
+                    sp.getInventory().setItem(slot++, mods.eln.oil.Oil.CRUDE_BUCKET.get().getDefaultInstance());
+                    for (var c : mods.eln.oil.Oil.Cut.values())
+                        if (c.bucket) sp.getInventory().setItem(slot++, c.bucketItem.get().getDefaultInstance());
+                    slot = 18;
+                    for (String n : new String[]{"Boiler", "Fractionating Column Base", "Fractionating Column Segment", "Flare Stack",
+                        "50V Oil Pump", "50V Electric Heater", "50V Steam Turbine"})
+                        sp.getInventory().setItem(slot++, Eln.transparentNodeItem.all().get(mods.eln.gametest.LabCommands.transparentId(n)).newItemStack());
                     step = 2;
                 });
             }
@@ -190,5 +204,35 @@ final class VisualCheck {
         if (s.action() != null) mc.execute(s.action());
         step = 3;
         wait = 60;   // chunks, meshes and renders settle
+    }
+
+    /** The items in the player's inventory slots 9..35, drawn three times their size with their names (icons check). */
+    static final class IconSheet extends net.minecraft.client.gui.screens.Screen {
+        final net.minecraft.world.entity.player.Inventory inv;
+
+        IconSheet(net.minecraft.world.entity.player.Inventory inv) {
+            super(net.minecraft.network.chat.Component.literal("icons"));
+            this.inv = inv;
+        }
+
+        @Override
+        public void render(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float pt) {
+            g.fill(0, 0, width, height, 0xFF8B8B8B);
+            int per = Math.max(1, (width - 6) / 84), n = 0;
+            for (int i = 9; i < 36; i++) {
+                var st = inv.getItem(i);
+                if (st.isEmpty()) continue;
+                if (i == 18 && n % per != 0) n += per - n % per;   // the machines on a row of their own
+                int x = 6 + (n % per) * 84, y = 4 + (n / per) * 78;
+                g.pose().pushPose();
+                g.pose().translate(x + 18, y, 0);
+                g.pose().scale(3, 3, 1);
+                g.renderItem(st, 0, 0);
+                g.pose().popPose();
+                var lines = font.split(st.getHoverName(), 82);
+                for (int l = 0; l < lines.size() && l < 3; l++) g.drawString(font, lines.get(l), x, y + 50 + l * 9, 0xFFFFFF);
+                n++;
+            }
+        }
     }
 }
