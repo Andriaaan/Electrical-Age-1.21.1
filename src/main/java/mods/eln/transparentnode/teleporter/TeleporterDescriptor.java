@@ -1,5 +1,8 @@
 package mods.eln.transparentnode.teleporter;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.ghost.GhostGroup;
 import mods.eln.misc.*;
 import mods.eln.misc.Obj3D.Obj3DPart;
@@ -11,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.Level;
 
-public class TeleporterDescriptor extends TransparentNodeDescriptor {
+public class TeleporterDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     public Obj3DPart main, ext_control, ext_power;
@@ -157,5 +160,18 @@ public class TeleporterDescriptor extends TransparentNodeDescriptor {
         UtilsClient.enableCulling();
         indoor_open.draw();
 
+    }
+
+    /** The mini-guide: ratings and power. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(cable.electricalNominalVoltage)
+            .burnsOut(cable.electricalNominalVoltage)
+            .connection()
+            .text(tr("Power: any of its four sides, low on the block."))
+            .works()
+            .text(tr("Name it and give it a target teleporter's name; it charges, then moves everything standing in it."))
+            .text(tr("The farther the target, the more energy it takes."));
     }
 }

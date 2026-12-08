@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.autominer;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -20,7 +21,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class AutoMinerDescriptor extends TransparentNodeDescriptor {
+public class AutoMinerDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     private final Coordonate[] powerCoord;
     final Coordonate lightCoord;
     private final Obj3DPart core;
@@ -194,5 +195,19 @@ public class AutoMinerDescriptor extends TransparentNodeDescriptor {
 
     public int getSpawnDeltaZ() {
         return deltaZ;
+    }
+
+    /** The mini-guide: ratings, power, what it needs. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(nominalVoltage)
+            .row(tr("Energy per pipe step"), Utils.plotEnergy(pipeOperationEnergy))
+            .burnsOut(nominalVoltage)
+            .connection()
+            .text(tr("Power: any side, low on the block."))
+            .text(tr("Put mining pipes and a drill in its window; a chest or pipe next to it takes the ore."))
+            .works()
+            .text(tr("It digs a shaft down with its pipes and takes the ore around it: 10 blocks around, after the first 10 blocks of depth."));
     }
 }

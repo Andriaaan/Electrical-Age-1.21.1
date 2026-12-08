@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.thermaldissipatorpassive;
 
+import mods.eln.wiki.Guide;
 import mods.eln.Eln;
 import mods.eln.misc.Obj3D;
 import mods.eln.misc.Obj3D.Obj3DPart;
@@ -15,7 +16,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ThermalDissipatorPassiveDescriptor extends TransparentNodeDescriptor {
+public class ThermalDissipatorPassiveDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     public double thermalRs, thermalRp, thermalC;
     public Obj3D obj;
     Obj3DPart main;
@@ -85,5 +86,17 @@ public class ThermalDissipatorPassiveDescriptor extends TransparentNodeDescripto
     public void drawItem(boolean entity) {
         draw();
 
+    }
+
+    /** The mini-guide: cooling and limits, faces. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Cooling power"), tr("%1$ at %2$", Utils.plotPower(nominalP).trim(), Guide.tc(nominalT)))
+            .overheats(warmLimit)
+            .connection()
+            .text(tr("Heat: any of its four sides; put it against a turbine's cold side or anything that runs hot."))
+            .works()
+            .text(tr("It gives heat to the air; the hotter it is, the more it gives. Above its highest temperature it breaks."));
     }
 }

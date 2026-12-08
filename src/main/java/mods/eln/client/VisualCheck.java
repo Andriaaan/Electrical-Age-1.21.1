@@ -105,6 +105,11 @@ final class VisualCheck {
                     var macerator = Eln.transparentNodeItem.all().get(mods.eln.gametest.LabCommands.transparentId("50V Macerator")).newItemStack();
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-index", -1, true, () -> mc.setScreen(new WikiScreen(null, null))));
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-macerator", -1, true, () -> mc.setScreen(new WikiScreen(null, macerator))));
+                    var boiler = Eln.transparentNodeItem.all().get(mods.eln.gametest.LabCommands.transparentId("Boiler")).newItemStack();
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-boiler", -1, true, () -> mc.setScreen(WikiScreen.scrolled(boiler, 0))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-boiler-guide", -1, true, () -> mc.setScreen(WikiScreen.scrolled(boiler, 120))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-pipe-guide", -1, true,
+                        () -> mc.setScreen(WikiScreen.scrolled(mods.eln.oil.logistics.FuelLogistics.FUEL_PIPE_ITEM.get().getDefaultInstance(), 90))));
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-barrel", -1, true,
                         () -> mc.setScreen(new WikiScreen(null, mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL_ITEM.get().getDefaultInstance()))));
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-example-light", -1, true, () -> mc.setScreen(WikiScreen.atExample(0))));

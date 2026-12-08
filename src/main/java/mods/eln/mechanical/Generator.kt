@@ -91,6 +91,23 @@ class GeneratorDescriptor(
         list.add(Utils.plotRads("  " + tr("Rads:") + " ", nominalRads.toDouble()))
         list.add(Utils.plotRads(tr("Max rads:") + "  ", absoluteMaximumShaftSpeed))
     }
+
+    override fun wikiOwn(g: mods.eln.wiki.Guide) {
+        g.data()
+            .voltage(nominalU.toDouble())
+            .power(nominalP.toDouble())
+            .row(tr("At speed"), Utils.plotRads("", nominalRads.toDouble()))
+            .row(tr("Efficiency"), String.format("%.0f%%", generationEfficiency * 100))
+            .overheats(thermalLoadInitializer.warmLimit)
+    }
+
+    override fun wikiConnection(g: mods.eln.wiki.Guide) {
+        g.text(tr("Power: the front and the back, low on the block."))
+    }
+
+    override fun wikiWorks(g: mods.eln.wiki.Guide) {
+        g.text(tr("Its voltage follows the shaft's speed; the load brakes the shaft. Overloaded it heats up and breaks."))
+    }
 }
 
 class GeneratorRender(entity: TransparentNodeEntity, desc_: TransparentNodeDescriptor) : ShaftRender(entity, desc_) {

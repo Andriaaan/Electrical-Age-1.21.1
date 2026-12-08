@@ -215,7 +215,7 @@ public class FuelPipeBlock extends Block implements EntityBlock {
     }
 
     /** The pipe's item: how to use it in the tooltip. */
-    public static class Item extends BlockItem {
+    public static class Item extends BlockItem implements mods.eln.wiki.WikiInfo {
         public Item(Block block, Properties p) {
             super(block, p);
         }
@@ -226,6 +226,21 @@ public class FuelPipeBlock extends Block implements EntityBlock {
             lines.add(Component.literal(I18N.tr("Moves any liquid: crude, fuels, water")));
             lines.add(Component.literal(I18N.tr("Empty hand on a side: connected, extract, off")));
             lines.add(Component.literal(I18N.tr("Up to %1$ L/s from each extracting side", RATE * 20 / FluidStoreEntity.MB_PER_L)));
+        }
+
+        /** The mini-guide: flow, side modes, what it connects to. */
+        @Override
+        public void wikiLines(List<String> out) {
+            new mods.eln.wiki.Guide(out).data()
+                .row(I18N.tr("Flow"), I18N.tr("%1$ mB per tick (%2$ L/s) from each extracting side", RATE, RATE * 20 / FluidStoreEntity.MB_PER_L))
+                .row(I18N.tr("Holds"), I18N.tr("nothing: what it pulls goes straight on"))
+                .row(I18N.tr("Liquids"), I18N.tr("any: crude, fuels, water, other mods' liquids"))
+                .connection()
+                .text(I18N.tr("It joins other fuel pipes and anything with a fluid tank: EA machines, barrels, tanks, other mods' tanks."))
+                .text(I18N.tr("Each side has three modes; click it with an empty hand to step: connected, extract, off."))
+                .works()
+                .text(I18N.tr("A side set to extract pulls from the tank on that side and pushes into the connected tanks of the network."))
+                .text(I18N.tr("Set extract only on the side of the source, for example the pump or the column segment."));
         }
     }
 }

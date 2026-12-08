@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.electricalmachine;
 
+import mods.eln.wiki.Guide;
 import mods.eln.cable.CableRenderDescriptor;
 import mods.eln.misc.*;
 import mods.eln.node.transparent.TransparentNodeDescriptor;
@@ -20,7 +21,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalMachineDescriptor extends TransparentNodeDescriptor {
+public class ElectricalMachineDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     public RecipesList recipe = new RecipesList();
 
     final double nominalU;
@@ -81,7 +82,7 @@ public class ElectricalMachineDescriptor extends TransparentNodeDescriptor {
     @Override
     public void addInformation(ItemStack itemStack, Player entityPlayer, List list, boolean par4) {
         super.addInformation(itemStack, entityPlayer, list, par4);
-        list.add(tr("Nominal voltage: %1V$", Utils.plotValue(nominalU)));
+        list.add(tr("Nominal voltage: %1$V", Utils.plotValue(nominalU)));
         list.add(tr("Nominal power: %1$W", Utils.plotValue(nominalP)));
     }
 
@@ -146,4 +147,23 @@ public class ElectricalMachineDescriptor extends TransparentNodeDescriptor {
     }
     // 26.x port: top() removed (client rendering; redone in P3)
     // 26.x port: bottom() removed (client rendering; redone in P3)
+
+    /** The mini-guide: ratings, the sides that take power, boosters. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .voltage(nominalU)
+            .power(nominalP)
+            .row(tr("Resistance"), Utils.plotOhm(resistorR))
+            .burnsOut(nominalU)
+            .row(tr("Machine boosters"), tr("up to 5; each one: %1$ times faster, %2$% efficiency",
+                String.format("%.2f", boosterSpeedUp), String.format("%.0f", boosterEfficiency * 100)))
+            .connection();
+        if (powerLrdu(Direction.XN, Direction.XN)) g.text(tr("Power: any side, low on the block."));
+        else g.text(tr("Power: the left and right sides (not the front or the back), low on the block."));
+        g.text(tr("Use %1$ cable for it; it does not care about polarity.", Utils.plotVolt(nominalU).trim()))
+            .text(tr("Hoppers and pipes can feed its input and take its output."))
+            .works()
+            .text(tr("At nominal voltage it draws its nominal power; at half the voltage, a quarter of the power, and works slower."));
+    }
 }

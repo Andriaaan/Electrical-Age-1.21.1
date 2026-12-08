@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.solarpanel;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.cable.CableRenderDescriptor;
@@ -21,7 +22,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class SolarPanelDescriptor extends TransparentNodeDescriptor {
+public class SolarPanelDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     final Coordonate groundCoordinate;
     boolean basicModel;
@@ -149,5 +150,23 @@ public class SolarPanelDescriptor extends TransparentNodeDescriptor {
         AABB bb = new AABB(x, y, z, x + 1, y + 1, z + 1);
         bb = bb.setMaxY(bb.maxY - 0.5);
         if (par5AxisAlignedBB.intersects(bb)) list.add(bb);
+    }
+
+    /** The mini-guide: ratings and terminals (a single panel has two, a large one one plus its own ground). */
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .row(tr("Highest voltage"), Utils.plotVolt(electricalUmax))
+            .row(tr("Highest power"), Utils.plotPower(electricalPmax))
+            .row(tr("Best load"), tr("about %1$ at about %2$", Utils.plotPower(electricalPmax).trim(), Utils.plotVolt(electricalUmax / 2).trim()))
+            .connection();
+        if (groundCoordinate == null)
+            g.text(tr("Plus: the left side, minus: the right side (seen from the front). Ground the minus with a Ground Cable."));
+        else
+            g.text(tr("One terminal, at its front, low on the block; it grounds itself."));
+        g.text(tr("Charge a battery of about half its highest voltage, or use a voltage regulator."))
+            .works()
+            .text(tr("It makes power in daylight only; less at dawn and dusk, in rain, and when anything shades it."));
+        if (canRotate) g.text(tr("It turns to follow the sun; a signal on it can also set its angle."));
     }
 }

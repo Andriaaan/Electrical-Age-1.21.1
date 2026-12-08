@@ -22,6 +22,46 @@ public final class TooltipCases {
     public static void addTo(List<TestCase> cases) {
         cases.add(new TooltipCase());
         cases.add(new WikiExamplesCase());
+        cases.add(new MachineGuidesCase());
+    }
+
+    /** Every machine (transparent node) has a wiki mini-guide with its data and connections, and no placeholder is left. */
+    static final class MachineGuidesCase implements TestCase {
+        public String name() {
+            return "machine guides";
+        }
+
+        public String id() {
+            return "wiki_machine_guides";
+        }
+
+        public int width() {
+            return 1;
+        }
+
+        public void build(TestContext ctx) {
+        }
+
+        public void measure(TestContext ctx) {
+            List<String> bad = new ArrayList<>();
+            int n = 0;
+            for (var e : mods.eln.Eln.transparentNodeItem.all().entrySet()) {
+                var d = e.getValue();
+                if (mods.eln.Eln.transparentNodeItem.isHidden(e.getKey()) || d instanceof mods.eln.gridnode.GridDescriptor) continue;
+                if (!(d instanceof mods.eln.wiki.WikiInfo w)) {
+                    bad.add(d.name + ": no guide");
+                    continue;
+                }
+                List<String> lines = new ArrayList<>();
+                w.wikiLines(lines);
+                n++;
+                if (!lines.contains(mods.eln.wiki.Guide.HEAD + "Data") || !lines.contains(mods.eln.wiki.Guide.HEAD + "Connection"))
+                    bad.add(d.name + ": no data or connection");
+                for (String l : lines) if (l.matches(".*%\\d\\$.*")) bad.add(d.name + ": placeholder in " + l);
+            }
+            ctx.check("wiki machine guides: " + n + " machines, each with data and connections", bad.isEmpty() && n > 40,
+                String.join("; ", bad));
+        }
     }
 
     /** The wiki's example circuits name only items that exist: every icon, device and part resolves. */

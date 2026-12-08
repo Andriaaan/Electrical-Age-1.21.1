@@ -1,5 +1,7 @@
 package mods.eln.oil;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
 import mods.eln.Eln;
 import mods.eln.misc.Obj3D;
 import mods.eln.node.transparent.TransparentNodeDescriptor;
@@ -14,7 +16,7 @@ import java.util.List;
  * power while its tank has room; the flow is power / energy per mB: lift (m g h at EA's fuel scale, tiny) plus 5% of
  * crude's heat value (the overhead), or a flat 20 J/mB for water. Water also leaves by EA pipe (OilPumpElement's outlet).
  */
-public class OilPumpDescriptor extends TransparentNodeDescriptor {
+public class OilPumpDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     /** Real litres per game mB (design v2's litresPerMilliBucket, = Eln.fuelHeatValueFactor). */
     public static final double LITRES_PER_MB = 6.75e-5;
     public static final double CRUDE_KG_PER_L = 0.85, WATER_KG_PER_L = 1.0;
@@ -65,5 +67,23 @@ public class OilPumpDescriptor extends TransparentNodeDescriptor {
             String.format("%.0f", nominalP), String.format("%.0f", nominalP / energyPerMb(false, 40) * 3.6)));
         list.add(mods.eln.i18n.I18N.tr("Place on well casing that reaches an oil lake or water"));
         list.add(mods.eln.i18n.I18N.tr("Water leaves by pipe (sides or top); crude by fuel pipe or bucket"));
+    }
+
+    /** The mini-guide: ratings, flow, terminals. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(nominalU)
+            .power(nominalP)
+            .burnsOut(nominalU)
+            .row(tr("Crude"), tr("about %1$ mB/s from 40 blocks down", String.format("%.1f", nominalP / energyPerMb(false, 40))))
+            .row(tr("Water"), tr("about %1$ mB/s", String.format("%.0f", nominalP / energyPerMb(true, 40))))
+            .row(tr("Tank"), Guide.mb(TANK_MB))
+            .connection()
+            .text(tr("Power: any of its four sides."))
+            .text(tr("It stands on well casing; the casing must reach an oil lake or water."))
+            .text(tr("Out: crude by fuel pipe or bucket, water by iron pipe (sides or top)."))
+            .works()
+            .text(tr("It runs at nominal power while its tank has room and stops when the tank is full."));
     }
 }

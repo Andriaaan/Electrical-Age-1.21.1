@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.thermaldissipatoractive;
 
+import mods.eln.wiki.Guide;
 import mods.eln.Eln;
 import mods.eln.misc.Obj3D;
 import mods.eln.misc.Obj3D.Obj3DPart;
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ThermalDissipatorActiveDescriptor extends TransparentNodeDescriptor {
+public class ThermalDissipatorActiveDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     double nominalP, nominalT;
     private Obj3D obj;
@@ -119,5 +120,21 @@ public class ThermalDissipatorActiveDescriptor extends TransparentNodeDescriptor
         list.add("  " + tr("Fan power consumption: %1$W", Utils.plotValue(electricalNominalP)));
         list.add("  " + tr("Fan cooling power: %1$W", Utils.plotValue(nominalElectricalCoolingPower)));
 
+    }
+
+    /** The mini-guide: cooling, the fan, limits, faces. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Cooling power"), tr("%1$ at %2$, %3$ more with the fan on", Utils.plotPower(nominalP).trim(), Guide.tc(nominalT),
+                Utils.plotPower(nominalElectricalCoolingPower).trim()))
+            .row(tr("Fan"), tr("%1$, %2$", Utils.plotVolt(nominalElectricalU).trim(), Utils.plotPower(electricalNominalP).trim()))
+            .overheats(warmLimit)
+            .burnsOut(nominalElectricalU)
+            .connection()
+            .text(tr("Fan power: the front and the back."))
+            .text(tr("Heat: the left and right sides."))
+            .works()
+            .text(tr("Without power it still cools like a passive dissipator; the fan adds to it."));
     }
 }

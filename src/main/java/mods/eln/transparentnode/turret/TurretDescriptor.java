@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.turret;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 
@@ -21,7 +22,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class TurretDescriptor extends TransparentNodeDescriptor {
+public class TurretDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     class Properties {
         public final float actionAngle;
         public final float detectionDistance;
@@ -157,5 +158,20 @@ public class TurretDescriptor extends TransparentNodeDescriptor {
         GL11.glTranslatef(0f, 0f, -gunPosition / 2f);
         if (rightGun != null) rightGun.draw();
         GL11.glPopMatrix();
+    }
+
+    /** The mini-guide: ratings from its properties, power. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        Properties p = getProperties();
+        new Guide(lines).data()
+            .row(tr("Works from"), tr("%1$ to %2$", Utils.plotVolt(p.minimalVoltage).trim(), Utils.plotVolt(p.maximalVoltage).trim()))
+            .row(tr("Standby power"), Utils.plotPower(p.basePower))
+            .row(tr("Laser charge power"), Utils.plotPower(p.chargePower))
+            .row(tr("Range"), tr("%1$ blocks", String.format("%.0f", p.detectionDistance)))
+            .connection()
+            .text(tr("Power: the back only, low on the block; use very high voltage cable."))
+            .works()
+            .text(tr("Set in its window who it shoots at (players, monsters, animals); below its lowest voltage it stays off."));
     }
 }

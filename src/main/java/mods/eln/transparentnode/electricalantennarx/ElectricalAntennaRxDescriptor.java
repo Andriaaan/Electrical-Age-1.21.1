@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.electricalantennarx;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.Obj3D;
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalAntennaRxDescriptor extends TransparentNodeDescriptor {
+public class ElectricalAntennaRxDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
     Obj3DPart main;
@@ -94,5 +95,19 @@ public class ElectricalAntennaRxDescriptor extends TransparentNodeDescriptor {
         list.add(tr("Nominal usage:"));
         list.add("  " + tr("Voltage: %1$V", Utils.plotValue(electricalNominalVoltage)));
         list.add("  " + tr("Power: %1$W", Utils.plotValue(electricalNominalPower)));
+    }
+
+    /** The mini-guide: ratings, its cables. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(electricalNominalVoltage)
+            .power(electricalNominalPower)
+            .row(tr("Highest voltage"), Utils.plotVolt(electricalMaximalVoltage))
+            .connection()
+            .text(tr("Its cables go on its base: power out, and a signal in that turns it off."))
+            .text(tr("Point it straight at a transmitter antenna, with nothing in between."))
+            .works()
+            .text(tr("It gives out the power its transmitter sends."));
     }
 }

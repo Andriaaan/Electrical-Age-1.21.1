@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.turbine;
 
+import mods.eln.wiki.Guide;
 import mods.eln.Eln;
 import mods.eln.cable.CableRenderDescriptor;
 import mods.eln.misc.FunctionTable;
@@ -20,7 +21,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class TurbineDescriptor extends TransparentNodeDescriptor {
+public class TurbineDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     final CableRenderDescriptor eRender;
 
     public TurbineDescriptor(String name, String modelName, CableRenderDescriptor eRender,
@@ -110,5 +111,24 @@ public class TurbineDescriptor extends TransparentNodeDescriptor {
         list.add("  " + tr("Temperature difference: %1$°C", Utils.plotValue(nominalDeltaT)));
         list.add("  " + tr("Voltage: %1$V", Utils.plotValue(nominalU)));
         list.add("  " + tr("Power: %1$W", Utils.plotValue(nominalP)));
+    }
+
+    /** The mini-guide: ratings from TurbineElement's watchdogs, the hot and cold faces. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        double eff = 1 - PhysicalConstant.Tref / (nominalDeltaT + PhysicalConstant.Tref);
+        new Guide(lines).data()
+            .voltage(nominalU)
+            .power(nominalP)
+            .row(tr("Working temperature difference"), Guide.celsius(nominalDeltaT))
+            .row(tr("Breaks above a difference of"), Guide.celsius(nominalDeltaT * 2))
+            .row(tr("Carnot efficiency at nominal"), String.format("%.0f%%", eff * 100))
+            .burnsOut(nominalU)
+            .connection()
+            .text(tr("Hot side: the left (seen from the front), against a heat source such as a furnace's back."))
+            .text(tr("Cold side: the right, against a thermal dissipator."))
+            .text(tr("Power: front and back, low on the block."))
+            .works()
+            .text(tr("The voltage follows the temperature difference between its two sides; cool the cold side or it stops."));
     }
 }

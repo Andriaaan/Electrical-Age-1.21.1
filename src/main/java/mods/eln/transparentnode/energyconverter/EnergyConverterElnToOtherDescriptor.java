@@ -1,5 +1,9 @@
 package mods.eln.transparentnode.energyconverter;
 
+import mods.eln.wiki.Guide;
+import java.util.List;
+import mods.eln.misc.Utils;
+import static mods.eln.i18n.I18N.tr;
 import mods.eln.node.transparent.TransparentNode.FrontType;
 import mods.eln.node.transparent.TransparentNodeBlock;
 import mods.eln.node.transparent.TransparentNodeDescriptor;
@@ -12,7 +16,7 @@ import net.minecraft.world.level.material.MapColor;
  * block entity; now a transparent-node device like the other machines (it burns out in place and is repaired), with
  * its 1.12 block names and its baked block model (FRONT state) kept.
  */
-public class EnergyConverterElnToOtherDescriptor extends TransparentNodeDescriptor {
+public class EnergyConverterElnToOtherDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     /** The 1.12 descriptor key (EnergyConverterElnToOtherLVU...), as saved by the simple-node exporter. */
     public final String legacyKey;
@@ -74,5 +78,19 @@ public class EnergyConverterElnToOtherDescriptor extends TransparentNodeDescript
             this.outMax = outMax;
             this.tier = tier;
         }
+    }
+
+    /** The mini-guide: ratings and faces. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(eln.nominalU)
+            .row(tr("Highest power"), Utils.plotPower(eln.maxP))
+            .burnsOut(eln.nominalU)
+            .connection()
+            .text(tr("EA power in: the front. Forge Energy (FE) out: the back, into another mod's machine, cable or battery."))
+            .works()
+            .text(tr("It turns EA power into FE as fast as the machine behind it takes it, up to its highest power."))
+            .text(tr("It does not work the other way: other mods' energy cannot come in."));
     }
 }

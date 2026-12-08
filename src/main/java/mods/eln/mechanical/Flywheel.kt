@@ -10,6 +10,10 @@ class FlywheelDescriptor(baseName: String, obj: Obj3D) : SimpleShaftDescriptor(b
     override val obj = obj
     override val static = arrayOf(obj.getPart("Stand"), obj.getPart("Cowl"))
     override val rotating = arrayOf(obj.getPart("Flywheel"), obj.getPart("Shaft"))
+
+    override fun wikiWorks(g: mods.eln.wiki.Guide) {
+        g.text(mods.eln.i18n.I18N.tr("Its heavy wheel stores energy and keeps the shaft's speed steady when the load changes."))
+    }
 }
 
 class FlyWheelElement(node: TransparentNode, desc_: TransparentNodeDescriptor) : StraightJointElement(node, desc_) {

@@ -98,6 +98,15 @@ public final class WikiScreen extends Screen {
         return w;
     }
 
+    private int startScroll;
+
+    /** The wiki open at an item's page, scrolled down by `scroll` pixels (the visual check). */
+    static WikiScreen scrolled(ItemStack page, int scroll) {
+        WikiScreen w = new WikiScreen(null, page);
+        w.startScroll = scroll;
+        return w;
+    }
+
     private boolean atIndex() {
         return page.isEmpty() && example == null;
     }
@@ -120,6 +129,8 @@ public final class WikiScreen extends Screen {
         });
         addRenderableWidget(search);
         back = addRenderableWidget(Button.builder(Component.literal("<"), b -> goBack()).bounds(left + 5, top + 4, 16, 16).build());
+        scroll = startScroll;
+        startScroll = 0;
         rebuild();
     }
 
@@ -314,7 +325,13 @@ public final class WikiScreen extends Screen {
             List<String> lines = new ArrayList<>();
             info.wikiLines(lines);
             y += 4;
-            for (String l : lines) y = wrapped(0, y, Component.literal(l), l.startsWith(" ") ? DIM : TEXT);
+            for (String l : lines) {
+                if (l.startsWith(mods.eln.wiki.Guide.HEAD)) {   // a mini-guide heading
+                    y += 4;
+                    label(0, y, l.substring(1), HEAD);
+                    y += 11;
+                } else y = wrapped(0, y, Component.literal(l), l.startsWith(" ") ? DIM : TEXT);
+            }
         }
         y += 6;
 

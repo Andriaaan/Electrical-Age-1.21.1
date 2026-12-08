@@ -71,6 +71,24 @@ abstract class TurbineDescriptor(baseName: String, obj: Obj3D) :
         list.add(Utils.plotRads("  " + tr("Optimal rads:") + " ", optimalRads))
         list.add(Utils.plotRads(tr("Max rads:") + "  ", absoluteMaximumShaftSpeed))
     }
+
+    override fun wikiOwn(g: mods.eln.wiki.Guide) {
+        g.data()
+            .row(tr("Fluid"), tr(fluidDescription))
+            .row(tr("Fluid at nominal power"), mods.eln.wiki.Guide.mbs(fluidConsumption.toDouble()))
+            .row(tr("Power"), if (power.size == 1) Utils.plotPower(power[0]) else Utils.plotPower(minFluidPower) + "- " + Utils.plotPower(maxFluidPower))
+            .row(tr("Best speed"), Utils.plotRads("", optimalRads))
+    }
+
+    override fun wikiConnection(g: mods.eln.wiki.Guide) {
+        g.text(tr("Fluid: by pipe, from any side."))
+            .text(tr("Throttle: a signal cable on the front or the back; without one it runs wide open."))
+    }
+
+    override fun wikiWorks(g: mods.eln.wiki.Guide) {
+        g.text(tr("It drives the shaft; put a generator on the same shaft. Away from its best speed it wastes fuel."))
+        if (efficiencyCutoff > 0) g.text(tr("It must be spun up (by another turbine or a motor) before it starts."))
+    }
 }
 
 class SteamTurbineDescriptor(baseName: String, obj: Obj3D) :

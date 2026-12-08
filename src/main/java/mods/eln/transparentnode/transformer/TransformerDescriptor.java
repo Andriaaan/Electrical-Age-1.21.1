@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.transformer;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.Obj3D;
@@ -16,7 +17,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class TransformerDescriptor extends TransparentNodeDescriptor {
+public class TransformerDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     public final float minimalLoadToHum;
 
     public TransformerDescriptor(String name, Obj3D obj, Obj3D defaultFeroObj, Obj3D casing, float minimalLoadToHum) {
@@ -107,5 +108,19 @@ public class TransformerDescriptor extends TransparentNodeDescriptor {
             if (casingDoorR != null) casingDoorR.draw(doorOpen * 90, 0f, 1f, 0f);
             if (casingDoorL != null) casingDoorL.draw(-doorOpen * 90, 0f, 1f, 0f);
         }
+    }
+
+    /** The mini-guide: ratio, ratings set by the cables, sides. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Voltage ratio"), tr("secondary cable count / primary cable count (1 to 4 each)"))
+            .row(tr("Ratings"), tr("each side burns out above 1.3 times its cable's nominal voltage"))
+            .row(tr("Losses"), tr("set by the core: a better core loses less"))
+            .connection()
+            .text(tr("Primary (in): the left side, seen from the front. Secondary (out): the right side."))
+            .text(tr("Put the cables of each side and a ferromagnetic core in its window; without a core it does nothing."))
+            .works()
+            .text(tr("Example: 1 cable on the primary and 4 on the secondary turn 50 V into 200 V; swap them to step down."));
     }
 }

@@ -2,6 +2,9 @@ package mods.eln.transparentnode.powerinductor;
 
 
 
+import mods.eln.wiki.Guide;
+import java.util.List;
+import static mods.eln.i18n.I18N.tr;
 import mods.eln.registry.ElnDeviceRegistry;
 import mods.eln.misc.Utils;
 import mods.eln.Eln;
@@ -13,7 +16,7 @@ import mods.eln.sim.mna.misc.MnaConst;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
-public class PowerInductorDescriptor extends TransparentNodeDescriptor {
+public class PowerInductorDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
 
@@ -79,5 +82,17 @@ public class PowerInductorDescriptor extends TransparentNodeDescriptor {
     @Override
     public void drawItem(boolean entity) {
         draw();
+    }
+
+    /** The mini-guide: what sets its value, terminals. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Inductance"), tr("set by the number of cables in its window"))
+            .row(tr("Resistance"), tr("set by the cable and the ferromagnetic core"))
+            .connection()
+            .text(tr("Two terminals: the left and the right side, seen from the front."))
+            .works()
+            .text(tr("It resists changes of current: use it to smooth a current or with a capacitor in a filter."));
     }
 }

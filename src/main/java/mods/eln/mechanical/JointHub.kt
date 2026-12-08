@@ -59,6 +59,10 @@ class JointHubDescriptor(baseName: String, obj: Obj3D) : SimpleShaftDescriptor(b
 
 
     override fun getFrontFromPlace(side: Direction?, entityLiving: LivingEntity?): Direction? = Direction.XP
+
+    override fun wikiConnection(g: mods.eln.wiki.Guide) {
+        g.text(mods.eln.i18n.I18N.tr("A hub joins shafts on all four of its sides."))
+    }
 }
 
 class JointHubElement(node: TransparentNode, desc_: TransparentNodeDescriptor) : SimpleShaftElement(node, desc_) {

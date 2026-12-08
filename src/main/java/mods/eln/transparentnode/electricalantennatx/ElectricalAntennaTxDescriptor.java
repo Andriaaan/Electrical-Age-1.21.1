@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.electricalantennatx;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.Obj3D;
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalAntennaTxDescriptor extends TransparentNodeDescriptor {
+public class ElectricalAntennaTxDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
     Obj3DPart main;
@@ -110,5 +111,22 @@ public class ElectricalAntennaTxDescriptor extends TransparentNodeDescriptor {
         list.add("  " + tr("Range: %1$ blocks", rangeMax));
         list.add("  " + tr("Efficiency: %1$% up to %2$%", Utils.plotValue(electricalPowerRatioEffEnd * 100),
             Utils.plotValue(electricalPowerRatioEffStart * 100)));
+    }
+
+    /** The mini-guide: ratings, range, its three cables. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(electricalNominalVoltage)
+            .power(electricalNominalPower)
+            .row(tr("Highest voltage"), Utils.plotVolt(electricalMaximalVoltage))
+            .row(tr("Range"), tr("%1$ blocks", rangeMax))
+            .row(tr("Efficiency"), tr("%1$% near, %2$% at the end of its range", String.format("%.0f", electricalPowerRatioEffStart * 100),
+                String.format("%.0f", electricalPowerRatioEffEnd * 100)))
+            .connection()
+            .text(tr("All its cables go on its base: power in, a signal in that sets how much it sends, and a signal out."))
+            .text(tr("Point it straight at a receiver antenna, with nothing in between."))
+            .works()
+            .text(tr("It sends power through the air to the receiver it faces; the farther, the more is lost."));
     }
 }

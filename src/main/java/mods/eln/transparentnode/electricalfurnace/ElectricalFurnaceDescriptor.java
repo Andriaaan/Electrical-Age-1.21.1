@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.electricalfurnace;
 
+import mods.eln.wiki.Guide;
 import mods.eln.Eln;
 import mods.eln.misc.IFunction;
 import mods.eln.misc.VoltageLevelColor;
@@ -15,7 +16,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalFurnaceDescriptor extends TransparentNodeDescriptor {
+public class ElectricalFurnaceDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public IFunction PfT, thermalPlostfT;
     public double thermalC;
@@ -66,5 +67,18 @@ public class ElectricalFurnaceDescriptor extends TransparentNodeDescriptor {
     public void addInformation(ItemStack itemStack, Player entityPlayer, List list, boolean par4) {
         super.addInformation(itemStack, entityPlayer, list, par4);
         Collections.addAll(list, tr("Similar to a vanilla furnace,\nbut heats with electricity.").split("\n"));
+    }
+
+    /** The mini-guide: what sets its voltage, its terminal. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Voltage and power"), tr("set by the heating corp in its slot (50 V or 200 V, copper or iron...)"))
+            .row(tr("Rating"), tr("it burns out above 1.3 times the heating corp's voltage"))
+            .connection()
+            .text(tr("Power: the back only, low on the block."))
+            .text(tr("Hoppers and pipes can feed its input and take its output."))
+            .works()
+            .text(tr("Without a heating corp it does nothing. It smelts like a vanilla furnace; you can set the temperature in its window."));
     }
 }

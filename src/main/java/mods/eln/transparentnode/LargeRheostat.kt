@@ -31,7 +31,7 @@ import java.io.DataOutputStream
 // TODO: Make the whole thing brighter when it heats up, not just redder.
 
 class LargeRheostatDescriptor(name: String, val dissipator: ThermalDissipatorPassiveDescriptor, val cable: ElectricalCableDescriptor, val series: SerieEE) :
-    TransparentNodeDescriptor(name, LargeRheostatElement::class.java, null) {
+    TransparentNodeDescriptor(name, LargeRheostatElement::class.java, null), mods.eln.wiki.WikiInfo {
 
     init {
         voltageLevelColor = VoltageLevelColor.Neutral
@@ -57,6 +57,17 @@ class LargeRheostatDescriptor(name: String, val dissipator: ThermalDissipatorPas
     override fun hasItemDraw() = true
 
     override fun drawItem(entity: Boolean) = draw()
+
+    /** The mini-guide: range, limit, faces. */
+    override fun wikiLines(lines: MutableList<String>) {
+        mods.eln.wiki.Guide(lines).data()
+            .row(I18N.tr("Resistance"), I18N.tr("set by the resistor cores in its window, turned by a signal"))
+            .overheats(dissipator.warmLimit)
+            .connection()
+            .text(I18N.tr("The resistor: the left and right sides. Control signal: the front. Heat: the back (put a dissipator there)."))
+            .works()
+            .text(I18N.tr("A 0 V signal gives its lowest resistance, a full signal its highest. The power it takes becomes heat."))
+    }
 }
 
 class LargeRheostatElement(node: TransparentNode, desc_: TransparentNodeDescriptor) :

@@ -139,6 +139,15 @@ numbered steps and the parts, all clickable. The setups follow what the GameTest
 gate on its front, heater's back against what it heats, turbine under the boiler...). GameTest
 `wiki_examples_resolve` checks that every item an example names exists.
 
+Every machine page also carries a mini-guide (`wiki.Guide`, written by each machine descriptor's `WikiInfo`, new):
+"Data" (nominal voltage and power, the voltage it burns out at — 1.3 x nominal, its watchdog — the temperature it
+breaks at, shown in °C from the thermal limit over the 20 °C ambient, pressures, flows, tanks), "Connection" (which
+side takes power, heat, signals, fluids) and "How it works". The values are read from the descriptors and the
+elements' constants, so they follow the balance. All 64 machine (transparent node) descriptors have one, as do the
+fuel pipe, barrel and storage tank; six-node parts (lamps, relays, cables...) do not yet. GameTest
+`wiki_machine_guides` checks each machine has a guide with data and connections and no placeholder left. Shots
+`eln-wiki-boiler`, `eln-wiki-boiler-guide`, `eln-wiki-pipe-guide`.
+
 ## GameTests
 
 The 26.x suite runs unchanged on its own harness (`TestCase`, `TestContext`); only the registration and the context

@@ -1,5 +1,7 @@
 package mods.eln.oil;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
 import mods.eln.Eln;
 import mods.eln.misc.Obj3D;
 import mods.eln.node.transparent.TransparentNodeDescriptor;
@@ -14,7 +16,7 @@ import java.util.List;
  * what steam it gets into electricity at {@link #EFFICIENCY} of steam's heat value (2.257 J/mB), up to its nominal
  * power; the stock shaft Steam Turbine (7,200 mB/s) stays for big plants. Model: tools/models/steamturbine.py.
  */
-public class SteamGeneratorDescriptor extends TransparentNodeDescriptor {
+public class SteamGeneratorDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     /** Electric out per steam heat in: low-pressure steam at ~100 C, generous for the game (Carnot ~21%). */
     public static final double EFFICIENCY = 0.40;
     /** The tank holds this many seconds of nominal steam; the output follows the tank with this time constant. */
@@ -67,5 +69,23 @@ public class SteamGeneratorDescriptor extends TransparentNodeDescriptor {
         list.add(mods.eln.i18n.I18N.tr("Steam in (any side), %1$ V out (front and back)", String.format("%.0f", nominalU)));
         list.add(mods.eln.i18n.I18N.tr("Up to %1$ W from %2$ mB/s of steam", String.format("%.0f", nominalP), String.format("%.0f", nominalSteam())));
         list.add(mods.eln.i18n.I18N.tr("Might want a boiler with that."));   // (Baughn: the heat turbine gave way to steam, with no hint)
+    }
+
+    /** The mini-guide: ratings, terminals, steam needed. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(nominalU)
+            .power(nominalP)
+            .row(tr("Steam at nominal power"), Guide.mbs(nominalSteam()))
+            .row(tr("Efficiency"), String.format("%.0f%%", EFFICIENCY * 100))
+            .row(tr("Highest voltage"), mods.eln.misc.Utils.plotVolt(maxU))
+            .row(tr("Breaks"), tr("above %1$% of its nominal speed (overspeed), when the load is lost", String.format("%.0f", SteamGeneratorElement.TRIP * 100)))
+            .connection()
+            .text(tr("Power: front and back, low on the block (the terminal plates), %1$ cable.", mods.eln.misc.Utils.plotVolt(nominalU)))
+            .text(tr("Steam: by pipe on any side, or a boiler placed right on top of it."))
+            .works()
+            .text(tr("The governor holds the voltage; the steam it lets in follows the load."))
+            .text(tr("Keep a load on it: with no load and a full boiler it speeds up and can fly apart."));
     }
 }

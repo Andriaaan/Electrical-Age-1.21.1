@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.waterturbine;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.*;
 import mods.eln.misc.Obj3D.Obj3DPart;
 import mods.eln.node.transparent.TransparentNodeDescriptor;
@@ -15,7 +16,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class WaterTurbineDescriptor extends TransparentNodeDescriptor {
+public class WaterTurbineDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     public WaterTurbineDescriptor(
         String name, Obj3D obj,
         ElectricalCableDescriptor cable,
@@ -137,5 +138,17 @@ public class WaterTurbineDescriptor extends TransparentNodeDescriptor {
         if (Utils.isAirBlock(water.getBlock()) || Utils.isWater(water)) return true;
         return false;
     }
-}
 
+    /** The mini-guide: ratings, the water it needs, its terminal. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Highest voltage"), Utils.plotVolt(maxVoltage))
+            .power(nominalPower)
+            .connection()
+            .text(tr("One terminal, on its front, low on the block. It grounds itself."))
+            .text(tr("Flowing water must run under the wheel, one block down in front of it; still water gives nothing."))
+            .works()
+            .text(tr("The faster the water flows past the wheel, the more power; it works day and night."));
+    }
+}

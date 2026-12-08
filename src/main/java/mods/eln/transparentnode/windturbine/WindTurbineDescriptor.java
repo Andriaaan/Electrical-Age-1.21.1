@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.windturbine;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class WindTurbineDescriptor extends TransparentNodeDescriptor {
+public class WindTurbineDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     private final Obj3D obj;
     private final Obj3DPart main;
     private final Obj3DPart rot;
@@ -138,5 +139,21 @@ public class WindTurbineDescriptor extends TransparentNodeDescriptor {
         list.add("  " + tr("Front: %1$", rayX));
         list.add("  " + tr("Up/Down: %1$", rayY));
         list.add("  " + tr("Left/Right: %1$", rayZ));
+    }
+
+    /** The mini-guide: ratings, the free air it needs, its terminal. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Highest voltage"), Utils.plotVolt(maxVoltage))
+            .power(nominalPower)
+            .row(tr("Free air it needs"), tr("%1$ blocks in front, %2$ up and down, %3$ to each side", rayX, rayY, rayZ))
+            .row(tr("Loss per block in the way"), String.format("%.0f%%", blockMalus * 100))
+            .connection()
+            .text(tr("One terminal, low on a side; hit it with a wrench to move it to the next side. It grounds itself."))
+            .text(tr("Use %1$ cable and charge a battery with it.", Utils.plotVolt(maxVoltage).trim()))
+            .works()
+            .text(tr("The wind grows with height up to y 100 (none below y 0); rain and storms add to it."))
+            .text(tr("It works day and night, but the wind comes and goes: keep a battery on it."));
     }
 }

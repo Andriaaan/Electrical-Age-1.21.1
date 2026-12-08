@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.battery;
 
+import mods.eln.wiki.Guide;
 import mods.eln.generic.GenericItemBlockUsingDamageDescriptor;
 
 import mods.eln.Eln;
@@ -23,7 +24,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class BatteryDescriptor extends TransparentNodeDescriptor {
+public class BatteryDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public double electricalU, electricalDischargeRate;
     public double electricalStdP, electricalStdDischargeTime, electricalStdHalfLife, electricalStdEfficiency, electricalPMax;
@@ -286,5 +287,25 @@ public class BatteryDescriptor extends TransparentNodeDescriptor {
     public void setCurrentDrop(double currentDropVoltage, double currentDropFactor) {
         this.currentDropFactor = currentDropFactor;
         this.currentDropVoltage = currentDropVoltage;
+    }
+
+    /** The mini-guide: ratings, terminals, what wears it out. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .voltage(electricalU)
+            .power(electricalStdP)
+            .row(tr("Highest power"), Utils.plotPower(electricalPMax))
+            .row(tr("Energy"), Utils.plotEnergy(electricalStdDischargeTime * electricalStdP))
+            .row(tr("Nominal current"), Utils.plotAmpere(electricalStdI))
+            .overheats(thermalWarmLimit);
+        if (lifeEnable) g.row(tr("Life"), tr("it wears with use: half its capacity after about %1$ of nominal use", Utils.plotTime(electricalStdHalfLife)));
+        g.connection()
+            .text(tr("Plus: the left side, minus: the right side (seen from the front), low on the block."))
+            .text(tr("EA's network is single wire: ground the minus with a Ground Cable, or join it to the load's return."))
+            .text(tr("Use %1$ cable.", Utils.plotVolt(electricalU).trim()))
+            .works()
+            .text(tr("It charges when the voltage on it is above its own and gives power back when it is below."))
+            .text(tr("Drawing much more than its nominal power heats it up; above its limit it breaks."));
     }
 }

@@ -1,5 +1,7 @@
 package mods.eln.transparentnode.eggincubator;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -23,7 +25,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-public class EggIncubatorDescriptor extends TransparentNodeDescriptor {
+public class EggIncubatorDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
     Obj3D defaultFeroObj;
@@ -114,5 +116,18 @@ public class EggIncubatorDescriptor extends TransparentNodeDescriptor {
         AABB bb = new AABB(x, y, z, x + 1, y + 1, z + 1);
         bb = bb.setMaxY(bb.maxY - 0.5);
         if (par5AxisAlignedBB.intersects(bb)) list.add(bb);
+    }
+
+    /** The mini-guide: ratings and power. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(nominalVoltage)
+            .power(nominalPower)
+            .burnsOut(nominalVoltage)
+            .connection()
+            .text(tr("Power: any side, low on the block; polarity does not matter."))
+            .works()
+            .text(tr("Put eggs in it: it keeps them warm and hatches them one after the other."));
     }
 }

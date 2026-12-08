@@ -18,7 +18,7 @@ import java.io.DataOutputStream
 import kotlin.reflect.KClass
 
 abstract class SimpleShaftDescriptor(name: String, elm: KClass<out TransparentNodeElement>, render: KClass<*>?) :
-    TransparentNodeDescriptor(name, elm.java, render?.java) {
+    TransparentNodeDescriptor(name, elm.java, render?.java), mods.eln.wiki.WikiInfo {
 
     abstract val obj: Obj3D
     abstract val static: Array<out Obj3D.Obj3DPart>
@@ -66,6 +66,28 @@ abstract class SimpleShaftDescriptor(name: String, elm: KClass<out TransparentNo
 
     // 26.x port: handleRenderType() removed (client rendering; redone in P3)
     // 26.x port: shouldUseRenderHelper() removed (client rendering; redone in P3)
+
+    /** The mini-guide every shaft part shares: its own lines, then the shaft rules. */
+    override fun wikiLines(lines: MutableList<String>) {
+        val g = mods.eln.wiki.Guide(lines)
+        wikiOwn(g)
+        g.row(mods.eln.i18n.I18N.tr("Shaft breaks above"), Utils.plotRads("", absoluteMaximumShaftSpeed))
+            .connection()
+            .text(mods.eln.i18n.I18N.tr("Shaft: the left and right sides, seen from the front; line shaft parts up end to end."))
+        wikiConnection(g)
+        g.works()
+            .text(mods.eln.i18n.I18N.tr("Every part on one shaft turns at the same speed. Above the limit the whole shaft flies apart."))
+        wikiWorks(g)
+    }
+
+    /** This part's data rows (after the "Data" heading). */
+    open fun wikiOwn(g: mods.eln.wiki.Guide) {
+        g.data()
+    }
+
+    open fun wikiConnection(g: mods.eln.wiki.Guide) {}
+
+    open fun wikiWorks(g: mods.eln.wiki.Guide) {}
 }
 
 open class ShaftRender(entity: TransparentNodeEntity, desc: TransparentNodeDescriptor) : TransparentNodeElementRender(entity, desc) {

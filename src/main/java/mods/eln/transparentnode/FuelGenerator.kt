@@ -34,7 +34,7 @@ import java.io.DataOutputStream
 class FuelGeneratorDescriptor(name: String, internal val obj: Obj3D?, internal val cable: ElectricalCableDescriptor,
                               internal val nominalPower: Double, internal val maxVoltage: Double,
                               tankCapacityInSecondsAtNominalPower: Double)
-    : TransparentNodeDescriptor(name, FuelGeneratorElement::class.java, null) {
+    : TransparentNodeDescriptor(name, FuelGeneratorElement::class.java, null), mods.eln.wiki.WikiInfo {
     companion object {
         internal fun EfficiencyFactorVsLoadFactor(loadFactor: Double) = when (Utils.limit(loadFactor, 0.0, 1.5)) {
             in 0.0..0.1 -> 1.375
@@ -106,6 +106,23 @@ class FuelGeneratorDescriptor(name: String, internal val obj: Obj3D?, internal v
         list.add(tr("Produces electricity using gasoline."))
         list.add("  " + tr("Nominal voltage: %1$ V", Utils.plotValue(cable.electricalNominalVoltage)))
         list.add("  " + tr("Nominal power: %1$ W", Utils.plotValue(nominalPower)))
+    }
+
+    /** The mini-guide: ratings, fuel, terminals. */
+    override fun wikiLines(lines: MutableList<String>) {
+        mods.eln.wiki.Guide(lines).data()
+            .voltage(cable.electricalNominalVoltage)
+            .power(nominalPower)
+            .row(tr("Highest voltage"), Utils.plotVolt(maxVoltage))
+            .row(tr("Fuel"), tr("gasoline-type fuels only: gasoline, kerosene, LPG, bioethanol"))
+            .row(tr("Tank"), tr("%1$ buckets", TankCapacityInBuckets))
+            .row(tr("Best load"), tr("%1$% to %2$% of its nominal power", 50, 110))
+            .connection()
+            .text(tr("Power: front and back, low on the block; use %1$ cable.", Utils.plotVolt(cable.electricalNominalVoltage).trim()))
+            .text(tr("Fuel: by fuel pipe or bucket, from any side."))
+            .works()
+            .text(tr("Turn it on in its window. Below %1$% of its nominal power it burns more fuel for each joule.", (MinimalLoadFractionOfNominalPower * 100).toInt()))
+            .text(tr("If the line pulls its voltage under half, it shuts down to protect itself."))
     }
 }
 

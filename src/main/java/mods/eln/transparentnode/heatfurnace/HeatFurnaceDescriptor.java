@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.heatfurnace;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.Eln;
@@ -20,7 +21,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class HeatFurnaceDescriptor extends TransparentNodeDescriptor {
+public class HeatFurnaceDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
     Obj3DPart tiroir, main;
@@ -124,5 +125,21 @@ public class HeatFurnaceDescriptor extends TransparentNodeDescriptor {
         list.add(tr("Generates heat when supplied with fuel."));
         list.add("  " + tr("Nominal power: %1$W", Utils.plotValue(nominalPower)));
         list.add("  " + tr("Max. temperature: %1$°C", Utils.plotValue(thermal.warmLimit)));
+    }
+
+    /** The mini-guide: heat, combustion chambers, limits, faces. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .power(nominalPower)
+            .row(tr("Combustion chambers"), tr("up to %1$, each one +%2$", combustionChamberMax, Utils.plotPower(combustionChamberPower).trim()))
+            .overheats(thermal.warmLimit)
+            .row(tr("Fuel"), tr("anything that burns in a furnace: coal, charcoal, wood..."))
+            .connection()
+            .text(tr("Heat: out of its back only, against a boiler, a column base or a turbine's hot side."))
+            .text(tr("Control: a signal cable on the left or right side, when it is set to external control."))
+            .text(tr("Fuel: by hand or by hopper."))
+            .works()
+            .text(tr("It holds the temperature you set in its window; above its highest temperature it breaks."));
     }
 }

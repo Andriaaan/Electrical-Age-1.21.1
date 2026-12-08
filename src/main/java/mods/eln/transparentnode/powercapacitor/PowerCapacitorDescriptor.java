@@ -1,6 +1,9 @@
 package mods.eln.transparentnode.powercapacitor;
 
 
+import mods.eln.wiki.Guide;
+import java.util.List;
+import static mods.eln.i18n.I18N.tr;
 import mods.eln.misc.Utils;
 import mods.eln.Eln;
 import mods.eln.item.DielectricItem;
@@ -10,7 +13,7 @@ import mods.eln.node.transparent.TransparentNodeDescriptor;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
-public class PowerCapacitorDescriptor extends TransparentNodeDescriptor {
+public class PowerCapacitorDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
 
@@ -81,5 +84,17 @@ public class PowerCapacitorDescriptor extends TransparentNodeDescriptor {
     @Override
     public void drawItem(boolean entity) {
         draw();
+    }
+
+    /** The mini-guide: what sets its value and rating, terminals. */
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Capacitance"), tr("set by the redstone and the dielectric in its window"))
+            .row(tr("Rating"), tr("the dielectric's voltage; it burns out above 1.3 times that"))
+            .connection()
+            .text(tr("Two terminals: the left and the right side, seen from the front."))
+            .works()
+            .text(tr("It stores charge and smooths the voltage of a line; it discharges slowly on its own."));
     }
 }

@@ -34,7 +34,7 @@ import java.io.DataOutputStream
 import java.util.*
 
 class FuelHeatFurnaceDescriptor(name: String, model: Obj3D, val thermal: ThermalLoadInitializerByPowerDrop) :
-    TransparentNodeDescriptor(name, FuelHeatFurnaceElement::class.java, null) {
+    TransparentNodeDescriptor(name, FuelHeatFurnaceElement::class.java, null), mods.eln.wiki.WikiInfo {
     private val main = model.getPart("Main")
     private val burners = arrayOf(model.getPart("BurnerA"), model.getPart("BurnerB"), model.getPart("BurnerC"))
     private val powerLED = model.getPart("PowerLED")
@@ -85,6 +85,20 @@ class FuelHeatFurnaceDescriptor(name: String, model: Obj3D, val thermal: Thermal
         super.addInformation(itemStack, entityPlayer, list, par4)
         list.add(I18N.tr("Generates heat when supplied with fuel."))
         list.add(Utils.plotCelsius(I18N.tr("  Max. temperature: "), thermal.warmLimit))
+    }
+
+    /** The mini-guide: heat, limits, fuel, faces. */
+    override fun wikiLines(lines: MutableList<String>) {
+        mods.eln.wiki.Guide(lines).data()
+            .row(I18N.tr("Heat"), I18N.tr("set by the burner in its slot"))
+            .overheats(thermal.warmLimit)
+            .row(I18N.tr("Fuel"), I18N.tr("gasoline or diesel-type fuels"))
+            .connection()
+            .text(I18N.tr("Heat: out of its back only, against a boiler, a column base or a turbine's hot side."))
+            .text(I18N.tr("Control: a signal cable on the left or right side, when it is set to external control."))
+            .text(I18N.tr("Fuel: by fuel pipe or bucket."))
+            .works()
+            .text(I18N.tr("Put a burner in its slot and switch it on. It holds the temperature you set, or follows the signal."))
     }
 }
 
