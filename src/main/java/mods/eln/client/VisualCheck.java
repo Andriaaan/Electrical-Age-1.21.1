@@ -43,6 +43,8 @@ final class VisualCheck {
 
     private static int step, wait;
     private static final List<Shot> shots = new ArrayList<>();
+    /** Shots that open a device's screen, as a click would: the device by shot name. */
+    private static final java.util.Map<String, java.util.function.Supplier<mods.eln.node.transparent.TransparentNodeElement>> guis = new java.util.HashMap<>();
 
     static void tick() {
         Minecraft mc = Minecraft.getInstance();
@@ -141,6 +143,27 @@ final class VisualCheck {
                         }));
                     // a device's screen (a battery's), opened for the player as a click would
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-gui-battery", -1, true, null));
+                    // metallurgy: the furnaces in their brick shells, Jade on the blast furnace, their screens, the wiki
+                    BlockPos mo = new BlockPos(-40, -60, -20);
+                    mods.eln.gametest.MetallurgyScene.build(level, mo);
+                    shots.add(new Shot(mo.getX() + 8.5, mo.getY() + 4.5, mo.getZ() - 11, 0f, 18f, "eln-metallurgy", -1));
+                    shots.add(new Shot(mo.getX() + 3.5, mo.getY() + 2.6, mo.getZ() - 4.5, -15f, 22f, "eln-metallurgy-ovens", -1));
+                    shots.add(new Shot(mo.getX() + 13.0, mo.getY() + 1.2, mo.getZ() - 3.2, 15f, 20f, "eln-metallurgy-arc", -1));
+                    shots.add(new Shot(mo.getX() + 6.5, mo.getY() + 0.2, mo.getZ() - 2.4, 0f, 18f, "eln-metallurgy-jade", -1, true, null));
+                    var bf = Eln.transparentNodeItem.all().get(mods.eln.gametest.LabCommands.transparentId("Blast Furnace")).newItemStack();
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-blast-furnace", -1, true, () -> mc.setScreen(WikiScreen.scrolled(bf, 0))));
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-blast-furnace-guide", -1, true, () -> mc.setScreen(WikiScreen.scrolled(bf, 110))));
+                    guis.put("eln-gui-coke-oven", () -> mods.eln.gametest.MetallurgyScene.oven);
+                    guis.put("eln-gui-blast-furnace", () -> mods.eln.gametest.MetallurgyScene.blast);
+                    guis.put("eln-gui-arc-furnace", () -> mods.eln.gametest.MetallurgyScene.arc);
+                    for (String g : new String[]{"eln-gui-coke-oven", "eln-gui-blast-furnace", "eln-gui-arc-furnace"})
+                        shots.add(new Shot(0, 0, 0, 0f, 0f, g, -1, true, null));
+                    List<net.minecraft.world.item.ItemStack> metal = new ArrayList<>();
+                    mods.eln.metallurgy.Metallurgy.items().forEach(i -> metal.add(i.get().getDefaultInstance()));
+                    for (String n : new String[]{"Coke Oven", "Blast Furnace", "Electric Arc Furnace", "Low Pressure Boiler", "Boiler"})
+                        metal.add(Eln.transparentNodeItem.all().get(mods.eln.gametest.LabCommands.transparentId(n)).newItemStack());
+                    shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-inventory-metallurgy", -1, true,
+                        () -> mc.setScreen(new IconSheet(metal))));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-six", 1));
                     ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
@@ -186,6 +209,13 @@ final class VisualCheck {
         var server = mc.getSingleplayerServer();
         server.execute(() -> {
             ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+            if (guis.containsKey(s.name())) {
+                var t = guis.get(s.name()).get().node;
+                var c = t.coordonate;
+                sp.teleportTo(server.overworld(), c.x + 0.5, c.y, c.z - 2.5, 0f, 30f);
+                mods.eln.node.NodeMenus.open(t, sp, mods.eln.misc.Direction.YP);
+                return;
+            }
             if (s.name().equals("eln-gui-battery")) {
                 for (var n : new java.util.ArrayList<>(mods.eln.node.NodeManager.instance.getNodes()))
                     if (n instanceof mods.eln.node.transparent.TransparentNode t
@@ -204,29 +234,43 @@ final class VisualCheck {
             } else sp.teleportTo(server.overworld(), s.x(), s.y(), s.z(), s.yaw(), s.pitch());
         });
         mc.options.hideGui = !s.gui();
-        if (mc.screen != null && !s.name().equals("eln-gui-battery")) mc.setScreen(null);
+        // a device's screen closes through the player, so the server closes its menu too (left open there, the server
+        // closes it later, and with it whatever screen is up then)
+        if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> && !s.name().startsWith("eln-gui-"))
+            mc.player.closeContainer();
+        if (mc.screen != null && !s.name().startsWith("eln-gui-")) mc.setScreen(null);
         if (s.action() != null) mc.execute(s.action());
         step = 3;
         wait = 60;   // chunks, meshes and renders settle
     }
 
-    /** The items in the player's inventory slots 9..35, drawn three times their size with their names (icons check). */
+    /** The items in the player's inventory slots 9..35, or a given list, drawn three times their size with their names (icons check). */
     static final class IconSheet extends net.minecraft.client.gui.screens.Screen {
         final net.minecraft.world.entity.player.Inventory inv;
+        final List<net.minecraft.world.item.ItemStack> list;
 
         IconSheet(net.minecraft.world.entity.player.Inventory inv) {
             super(net.minecraft.network.chat.Component.literal("icons"));
             this.inv = inv;
+            this.list = null;
+        }
+
+        /** These items instead of the inventory's. */
+        IconSheet(List<net.minecraft.world.item.ItemStack> list) {
+            super(net.minecraft.network.chat.Component.literal("icons"));
+            this.inv = null;
+            this.list = list;
         }
 
         @Override
         public void render(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float pt) {
             g.fill(0, 0, width, height, 0xFF8B8B8B);
             int per = Math.max(1, (width - 6) / 84), n = 0;
-            for (int i = 9; i < 36; i++) {
-                var st = inv.getItem(i);
+            int end = list != null ? list.size() : 36;
+            for (int i = list != null ? 0 : 9; i < end; i++) {
+                var st = list != null ? list.get(i) : inv.getItem(i);
                 if (st.isEmpty()) continue;
-                if (i == 18 && n % per != 0) n += per - n % per;   // the machines on a row of their own
+                if (list == null && i == 18 && n % per != 0) n += per - n % per;   // the machines on a row of their own
                 int x = 6 + (n % per) * 84, y = 4 + (n / per) * 78;
                 g.pose().pushPose();
                 g.pose().translate(x + 18, y, 0);
