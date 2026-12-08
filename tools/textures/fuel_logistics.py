@@ -1,4 +1,4 @@
-"""Textures of the fuel pipe and the fuel barrel (16x16), into src/main/resources/assets/eln/textures/block.
+"""Textures of the fuel pipe, the fuel barrel and the fuel tank (16x16), into src/main/resources/assets/eln/textures/block.
 
 Run from the repository root: python3 tools/textures/fuel_logistics.py
 """
@@ -85,6 +85,55 @@ def barrel_side():
         for x in range(16):
             px[x, y] = shade((222, 180, 50), 1.15 - 0.5 * (abs(x - 7.5) / 8) ** 2) + (255,)
     noise(img, 6, 3)
+    # the sight gauge (FluidStoreRender draws the liquid over pixels x 7-8, rows 2-12): dark glass in a steel frame
+    for y in range(1, 14):
+        for x in (6, 9):
+            px[x, y] = (178, 178, 172, 255)
+    for x in range(6, 10):
+        px[x, 1] = (178, 178, 172, 255)
+        px[x, 13] = (178, 178, 172, 255)
+    for y in range(2, 13):
+        for x in (7, 8):
+            px[x, y] = (34, 36, 40, 255) if x == 7 else (52, 56, 62, 255)
+    return img
+
+
+def tank_side(top, bottom):
+    """The tank's glass in a steel frame; no rail where it joins the tank above (top=False) or below (bottom=False)."""
+    frame = (120, 124, 128)
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(16):
+        for x in (0, 1, 14, 15):
+            px[x, y] = shade(frame, 0.8 if x in (0, 15) else 1.05) + (255,)
+    for x in range(16):
+        if top:
+            px[x, 0] = shade(frame, 0.8) + (255,)
+            px[x, 1] = shade(frame, 1.05) + (255,)
+        if bottom:
+            px[x, 15] = shade(frame, 0.8) + (255,)
+            px[x, 14] = shade(frame, 1.05) + (255,)
+    for i in range(3):   # a glint on the glass
+        px[4 + i, 5 - i] = (235, 240, 245, 255)
+    px[4, 7] = (235, 240, 245, 255)
+    px[5, 6] = (235, 240, 245, 255)
+    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+        if (y == 1 and top) or (y == 14 and bottom):
+            px[x, y] = (200, 200, 195, 255)   # bolts
+    return img
+
+
+def tank_end():
+    """Top and bottom: the frame round a glass lid."""
+    frame = (120, 124, 128)
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 1, 14, 15) or y in (0, 1, 14, 15):
+                px[x, y] = shade(frame, 0.8 if x in (0, 15) or y in (0, 15) else 1.05) + (255,)
+    for i in range(4):
+        px[4 + i, 7 - i] = (235, 240, 245, 255)
     return img
 
 
@@ -117,6 +166,9 @@ def main():
     barrel_side().save(os.path.join(OUT, "fuel_barrel_side.png"))
     barrel_end(True).save(os.path.join(OUT, "fuel_barrel_top.png"))
     barrel_end(False).save(os.path.join(OUT, "fuel_barrel_bottom.png"))
+    for name, top, bottom in (("", True, True), ("_up", False, True), ("_down", True, False), ("_updown", False, False)):
+        tank_side(top, bottom).save(os.path.join(OUT, "fuel_tank_side" + name + ".png"))
+    tank_end().save(os.path.join(OUT, "fuel_tank_end.png"))
 
 
 if __name__ == "__main__":

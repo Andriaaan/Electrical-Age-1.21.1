@@ -985,7 +985,6 @@
   "Fuel Pipe": "Паливна труба",
   "Fuel barrel: %s / %s mB of %s": "Паливна бочка: %s / %s mB, %s",
   "Fuel barrel: empty": "Паливна бочка: порожня",
-  "Holds %1$ buckets of one liquid; keeps it when broken": "Вміщує %1$ відер однієї рідини; зберігає її, коли ламаєш",
   "Max rads:": "Макс. оберти:",
   "Might want a boiler with that.": "До неї не завадить котел.",
   "Moves any liquid: crude, fuels, water": "Переносить будь-яку рідину: нафту, пальне, воду",
@@ -1008,5 +1007,11 @@
   "Water leaves by pipe (sides or top); crude by fuel pipe or bucket": "Вода йде трубою (боки або верх); нафта — паливною трубою чи відром",
   "natural gas, gasoline, diesel, heavy oil (fewer: the lighter cuts fold down)": "природний газ, бензин, дизель, мазут (менше секцій: легкі фракції йдуть нижче)",
   "steam": "пару",
-  "gasoline": "бензин"
+  "gasoline": "бензин",
+  "Fuel Tank": "Паливна цистерна",
+  "Holds 32 buckets of one liquid; keeps it when broken": "Вміщує 32 відра однієї рідини; зберігає її, коли ламаєш",
+  "Holds 64 buckets of one liquid; keeps it when broken": "Вміщує 64 відра однієї рідини; зберігає її, коли ламаєш",
+  "Stack tanks into one big tank (up to 32 high)": "Став цистерни одна на одну — вийде одна велика (до 32 у висоту)",
+  "Fuel tank (%s blocks): empty": "Паливна цистерна (блоків: %s): порожня",
+  "Fuel tank (%s blocks): %s / %s mB of %s": "Паливна цистерна (блоків: %s): %s / %s mB, %s"
 }

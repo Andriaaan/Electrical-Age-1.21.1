@@ -16,7 +16,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Fuel pipes and fuel barrels: plain blocks (not EA nodes) that move and store any liquid through the fluid
+ * Fuel pipes, fuel barrels and fuel tanks: plain blocks (not EA nodes) that move and store any liquid through the fluid
  * capability. EA's own pipes carry water and steam in the fluid core; crude and its cuts go by these.
  */
 public final class FuelLogistics {
@@ -33,7 +33,10 @@ public final class FuelLogistics {
     public static DeferredBlock<FuelPipeBlock> FUEL_PIPE;
     public static DeferredItem<FuelPipeBlock.Item> FUEL_PIPE_ITEM;
     public static DeferredBlock<FuelBarrelBlock> FUEL_BARREL;
-    public static DeferredItem<FuelBarrelBlock.Item> FUEL_BARREL_ITEM;
+    public static DeferredItem<FluidStoreItem> FUEL_BARREL_ITEM;
+    public static DeferredBlock<FuelTankBlock> FUEL_TANK;
+    public static DeferredItem<FluidStoreItem> FUEL_TANK_ITEM;
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelTankEntity>> FUEL_TANK_ENTITY;
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelPipeEntity>> FUEL_PIPE_ENTITY;
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelBarrelEntity>> FUEL_BARREL_ENTITY;
 
@@ -44,12 +47,20 @@ public final class FuelLogistics {
         FUEL_PIPE_ITEM = items.registerItem("fuel_pipe", p -> new FuelPipeBlock.Item(FUEL_PIPE.get(), p), p -> p);
         FUEL_BARREL = blocks.registerBlock("fuel_barrel", FuelBarrelBlock::new, p -> p.mapColor(MapColor.COLOR_RED).strength(2.5f, 6f)
             .sound(SoundType.METAL).noOcclusion());
-        FUEL_BARREL_ITEM = items.registerItem("fuel_barrel", p -> new FuelBarrelBlock.Item(FUEL_BARREL.get(), p), p -> p.stacksTo(16));
+        FUEL_BARREL_ITEM = items.registerItem("fuel_barrel", p -> new FluidStoreItem(FUEL_BARREL.get(), p,
+            "Holds 32 buckets of one liquid; keeps it when broken"), p -> p.stacksTo(16));
+        FUEL_TANK = blocks.registerBlock("fuel_tank", FuelTankBlock::new, p -> p.mapColor(MapColor.METAL).strength(3f, 6f)
+            .sound(SoundType.METAL).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
+        FUEL_TANK_ITEM = items.registerItem("fuel_tank", p -> new FluidStoreItem(FUEL_TANK.get(), p,
+            "Holds 64 buckets of one liquid; keeps it when broken", "Stack tanks into one big tank (up to 32 high)"), p -> p.stacksTo(16));
         FUEL_PIPE_ENTITY = BLOCK_ENTITIES.register("fuel_pipe", () -> BlockEntityType.Builder.of(FuelPipeEntity::new, FUEL_PIPE.get()).build(null));
         FUEL_BARREL_ENTITY = BLOCK_ENTITIES.register("fuel_barrel", () -> BlockEntityType.Builder.of(FuelBarrelEntity::new, FUEL_BARREL.get()).build(null));
+        FUEL_TANK_ENTITY = BLOCK_ENTITIES.register("fuel_tank", () -> BlockEntityType.Builder.of(FuelTankEntity::new, FUEL_TANK.get()).build(null));
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener(RegisterCapabilitiesEvent.class, e ->
             e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_BARREL_ENTITY.get(), (be, side) -> be.tank));
+        modBus.addListener(RegisterCapabilitiesEvent.class, e ->
+            e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_TANK_ENTITY.get(), (be, side) -> new FuelTankColumn(be.getLevel(), be.getBlockPos())));
     }
 }

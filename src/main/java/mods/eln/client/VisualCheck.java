@@ -98,6 +98,8 @@ final class VisualCheck {
                     fuelScene(level);
                     shots.add(new Shot(-5.5, -58.0, -16.0, 0f, 22f, "eln-fuel-logistics", -1));
                     shots.add(new Shot(-7.5, -59.2, -12.2, 0f, 25f, "eln-fuel-jade", -1, true, null));
+                    shots.add(new Shot(-0.5, -58.6, -14.5, 0f, 18f, "eln-fuel-tanks", -1));
+                    shots.add(new Shot(1.5, -59.3, -11.9, 0f, 25f, "eln-fuel-barrel-gauge", -1));
                     // a device's screen (a battery's), opened for the player as a click would
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-gui-battery", -1, true, null));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
@@ -137,6 +139,16 @@ final class VisualCheck {
         level.setBlock(new BlockPos(-5, y + 2, z), pipe, 3);
         level.setBlock(new BlockPos(-3, y, z), barrel, 3);
         level.setBlock(new BlockPos(-5, y + 3, z), barrel, 3);
+        // a column of three tanks, half full of gasoline; a barrel of water beside it (the gauge)
+        var tank = mods.eln.oil.logistics.FuelLogistics.FUEL_TANK.get().defaultBlockState();
+        for (int i = 0; i < 3; i++) level.setBlock(new BlockPos(-1, y + i, z), tank, 3);
+        var col = new mods.eln.oil.logistics.FuelTankColumn(level, new BlockPos(-1, y, z));
+        col.fill(new net.neoforged.neoforge.fluids.FluidStack(mods.eln.oil.Oil.Cut.GASOLINE.source.get(), 100000),
+            net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        level.setBlock(new BlockPos(1, y, z), barrel, 3);
+        if (level.getBlockEntity(new BlockPos(1, y, z)) instanceof mods.eln.oil.logistics.FuelBarrelEntity w)
+            w.tank.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 20000),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
         if (level.getBlockEntity(new BlockPos(-8, y, z)) instanceof mods.eln.oil.logistics.FuelBarrelEntity be)
             be.tank.fill(new net.neoforged.neoforge.fluids.FluidStack(mods.eln.oil.Oil.CRUDE.get(), 32000),
                 net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);

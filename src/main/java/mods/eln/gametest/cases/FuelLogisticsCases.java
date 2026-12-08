@@ -28,6 +28,8 @@ public final class FuelLogisticsCases {
         cases.add(new PumpToColumn());
         cases.add(new BarrelKeepsContents());
         cases.add(new OffSide());
+        cases.add(new TankColumn());
+        cases.add(new TankSettles());
     }
 
     static FuelBarrelEntity barrel(TestContext ctx, BlockPos p, FluidStack fill) {
@@ -162,6 +164,77 @@ public final class FuelLogisticsCases {
 
         public void measure(TestContext ctx) {
             ctx.check("fuel pipe: nothing past a side turned off", b.tank.isEmpty(), b.tank.getFluidAmount() + " mB");
+        }
+    }
+
+    static mods.eln.oil.logistics.FuelTankEntity tank(TestContext ctx, BlockPos p) {
+        ctx.level().setBlock(p, FuelLogistics.FUEL_TANK.get().defaultBlockState(), 3);
+        return (mods.eln.oil.logistics.FuelTankEntity) ctx.level().getBlockEntity(p);
+    }
+
+    static IFluidHandler cap(TestContext ctx, BlockPos p) {
+        return ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, p, Direction.NORTH);
+    }
+
+    /**
+     * Three stacked tanks are one 192-bucket tank: 150 B poured in at the top fill it from the bottom (64, 64, 22); 10 B
+     * drawn at the bottom come off the top; the frame joins (block state); water won't go into a crude column.
+     */
+    static final class TankColumn implements TestCase {
+        public String id() {
+            return "fuel_tank_column";
+        }
+
+        public int ticks() {
+            return 5;
+        }
+
+        public void build(TestContext ctx) {
+        }
+
+        public void measure(TestContext ctx) {
+            var a = tank(ctx, ctx.at(2, 1, 1));
+            var b = tank(ctx, ctx.at(2, 2, 1));
+            var c = tank(ctx, ctx.at(2, 3, 1));
+            var top = cap(ctx, ctx.at(2, 3, 1));
+            var bottom = cap(ctx, ctx.at(2, 1, 1));
+            ctx.check("fuel tank: three stacked are one tank of 192 B", top.getTankCapacity(0) == 192000 && bottom.getTankCapacity(0) == 192000,
+                top.getTankCapacity(0) + " mB");
+            int in = top.fill(new FluidStack(Oil.CRUDE.get(), 150000), IFluidHandler.FluidAction.EXECUTE);
+            ctx.check("fuel tank: 150 B go in, from the bottom up", in == 150000 && a.tank.getFluidAmount() == 64000
+                && b.tank.getFluidAmount() == 64000 && c.tank.getFluidAmount() == 22000,
+                in + ": " + a.tank.getFluidAmount() + ", " + b.tank.getFluidAmount() + ", " + c.tank.getFluidAmount());
+            var out = bottom.drain(10000, IFluidHandler.FluidAction.EXECUTE);
+            ctx.check("fuel tank: drawn at the bottom, it comes off the top", out.getAmount() == 10000 && c.tank.getFluidAmount() == 12000
+                && a.tank.getFluidAmount() == 64000, out.getAmount() + ", top " + c.tank.getFluidAmount());
+            ctx.check("fuel tank: no water into a crude column", bottom.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "");
+            var mid = ctx.level().getBlockState(ctx.at(2, 2, 1));
+            ctx.check("fuel tank: the middle block's frame joins both ways",
+                mid.getValue(mods.eln.oil.logistics.FuelTankBlock.UP) && mid.getValue(mods.eln.oil.logistics.FuelTankBlock.DOWN), "" + mid);
+        }
+    }
+
+    /** A full tank set on an empty one lets its liquid down into it. */
+    static final class TankSettles implements TestCase {
+        mods.eln.oil.logistics.FuelTankEntity lower, upper;
+
+        public String id() {
+            return "fuel_tank_settles";
+        }
+
+        public int ticks() {
+            return 120;
+        }
+
+        public void build(TestContext ctx) {
+            lower = tank(ctx, ctx.at(2, 1, 1));
+            upper = tank(ctx, ctx.at(2, 2, 1));
+            upper.tank.fill(new FluidStack(Fluids.WATER, 40000), IFluidHandler.FluidAction.EXECUTE);
+        }
+
+        public void measure(TestContext ctx) {
+            ctx.check("fuel tank: the liquid settled into the tank below", lower.tank.getFluidAmount() == 40000 && upper.tank.isEmpty(),
+                lower.tank.getFluidAmount() + " below, " + upper.tank.getFluidAmount() + " above");
         }
     }
 }

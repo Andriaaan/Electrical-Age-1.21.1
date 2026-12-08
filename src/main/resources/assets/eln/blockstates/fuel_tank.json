@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "down=false,up=false": {
+      "model": "eln:block/fuel_tank"
+    },
+    "down=true,up=false": {
+      "model": "eln:block/fuel_tank_down"
+    },
+    "down=false,up=true": {
+      "model": "eln:block/fuel_tank_up"
+    },
+    "down=true,up=true": {
+      "model": "eln:block/fuel_tank_updown"
+    }
+  }
+}

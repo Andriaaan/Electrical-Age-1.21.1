@@ -48,6 +48,9 @@ public final class ElnClient {
             e.registerBlockEntityRenderer(ElnRegistry.TRANSPARENT_NODE_ENTITY.get(), ctx -> new TransparentNodeRender());
             // voxel nodes: parts baked in the chunk mesh by VoxelModel; six-node elements hosted there drawn as in six-node blocks
             e.registerBlockEntityRenderer(ElnRegistry.VOXEL_NODE_ENTITY.get(), ctx -> new SixNodeRender<>());
+            // fuel barrels and tanks: the liquid's level (sight gauge, glass)
+            e.registerBlockEntityRenderer(mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL_ENTITY.get(), ctx -> new mods.eln.client.render.FluidStoreRender<>());
+            e.registerBlockEntityRenderer(mods.eln.oil.logistics.FuelLogistics.FUEL_TANK_ENTITY.get(), ctx -> new mods.eln.client.render.FluidStoreRender<>());
             // every entity type needs a renderer: the client crashes on one without (thunderstorm replicators)
             e.registerEntityRenderer(ElnRegistry.REPLICATOR.get(), mods.eln.client.entity.ReplicatorRenderer::new);
         });

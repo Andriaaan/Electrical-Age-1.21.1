@@ -7,6 +7,7 @@
     "eln:deepslate_lead_ore",
     "eln:well_casing",
     "eln:fuel_pipe",
-    "eln:fuel_barrel"
+    "eln:fuel_barrel",
+    "eln:fuel_tank"
   ]
 }

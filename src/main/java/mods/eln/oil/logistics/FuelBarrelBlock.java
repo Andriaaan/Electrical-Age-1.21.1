@@ -2,14 +2,11 @@ package mods.eln.oil.logistics;
 
 import mods.eln.i18n.I18N;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -20,13 +17,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-
-import java.util.List;
 
 /**
  * The fuel barrel: 32 buckets of one liquid (crude, a cut, water...). Buckets fill and empty it; pipes of any kind
- * reach it through the fluid capability on every side. It keeps its contents when broken.
+ * reach it through the fluid capability on every side. It keeps its contents when broken; a gauge on each side shows
+ * the level (client: FluidStoreRender).
  */
 public class FuelBarrelBlock extends Block implements EntityBlock {
     static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 16, 15);
@@ -38,6 +33,14 @@ public class FuelBarrelBlock extends Block implements EntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new FuelBarrelEntity(pos, state);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                                                     net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        if (level.isClientSide() || type != FuelLogistics.FUEL_BARREL_ENTITY.get()) return null;
+        return (l, p, s, be) -> ((FuelBarrelEntity) be).serverTick();
     }
 
     @Override
@@ -73,21 +76,5 @@ public class FuelBarrelBlock extends Block implements EntityBlock {
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof FuelBarrelEntity be ? be.signal() : 0;
-    }
-
-    /** The barrel's item: its contents in the tooltip. */
-    public static class Item extends BlockItem {
-        public Item(Block block, Properties p) {
-            super(block, p);
-        }
-
-        @Override
-        public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-            super.appendHoverText(stack, ctx, lines, flag);
-            lines.add(Component.literal(I18N.tr("Holds %1$ buckets of one liquid; keeps it when broken", FuelBarrelEntity.CAPACITY / 1000)));
-            var f = stack.getOrDefault(FuelLogistics.FLUID.get(), SimpleFluidContent.EMPTY).copy();
-            if (!f.isEmpty())
-                lines.add(Component.literal(I18N.tr("Contains %1$ mB of %2$", f.getAmount(), f.getHoverName().getString())));
-        }
     }
 }

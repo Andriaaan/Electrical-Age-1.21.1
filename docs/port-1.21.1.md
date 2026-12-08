@@ -80,7 +80,7 @@ follow the client's language.
   only by bucket or the capability (other mods' pipes): the fluid core carries water, steam and air. The column base,
   its segments and the flare stack have no ports either. GameTest `oil_pump_pipe_to_boiler`.
 
-## Fuel pipes and fuel barrels (new in this branch)
+## Fuel pipes, barrels and tanks (new in this branch)
 
 EA's own pipes are fluid-core pipes: they carry water, steam and air only, so crude and its cuts had no way between
 machines but buckets. `oil/logistics/` adds two plain blocks (not EA nodes) that work through the fluid capability:
@@ -92,10 +92,18 @@ machines but buckets. `oil/logistics/` adds two plain blocks (not EA nodes) that
   block state (`north`..`down`: none, connected, extract, disabled), refreshed by the server on neighbour changes and
   every 2 s (an EA machine's node may come up after the pipe).
 - Fuel barrel (`eln:fuel_barrel`, iron and a bucket): 32 buckets of one liquid; buckets fill and empty it, the
-  comparator reads it, and it keeps its contents when broken (data component `eln:fluid`, loot `copy_components`).
+  comparator reads it, and it keeps its contents when broken (data component `eln:fluid`, loot `copy_components`). A
+  sight gauge on each side shows the level.
+- Fuel tank (`eln:fuel_tank`, iron and glass): 64 buckets a block, the liquid seen through the glass. Stacked tanks are
+  one column tank (`FuelTankColumn`, up to 32 blocks: every block's capability is the column's, filled from the bottom,
+  drained from the top; its liquid is the lowest one in it). Each block lets its liquid down into the block below, so a
+  column fills from the bottom; each keeps its own share when broken. The frame joins up (block state `up`, `down`).
+- Barrels and tanks send their tank to clients (at most every 4 ticks) for `client/render/FluidStoreRender`, which
+  draws the liquid's still texture and tint. Fuel pipes don't pump a tank column into itself.
 
 Models, blockstates and loot are hand-written in `src/main/resources`; textures by `tools/textures/fuel_logistics.py`.
-GameTests `FuelLogisticsCases`: barrel to barrel, pump to column base, a side turned off, a broken barrel's drop.
+GameTests `FuelLogisticsCases`: barrel to barrel, pump to column base, a side turned off, a broken barrel's drop, a
+tank column, tanks settling.
 The creative tab now also lists the oil items (tar sand, well casing, the buckets), which were in no tab, and well
 casing is in `mineable/pickaxe` (it needs the right tool, so it dropped nothing).
 
