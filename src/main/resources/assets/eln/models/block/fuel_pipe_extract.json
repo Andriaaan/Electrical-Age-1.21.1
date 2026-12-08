@@ -23,7 +23,8 @@
             3.5,
             12.5,
             12.5
-          ]
+          ],
+          "cullface": "north"
         },
         "south": {
           "texture": "#flange",

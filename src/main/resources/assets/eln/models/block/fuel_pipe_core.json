@@ -2,73 +2,75 @@
   "parent": "minecraft:block/block",
   "textures": {
     "pipe": "eln:block/fuel_pipe",
+    "coupling": "eln:block/fuel_pipe_coupling",
+    "band": "eln:block/fuel_pipe_band",
     "particle": "eln:block/fuel_pipe"
   },
   "elements": [
     {
       "from": [
-        5,
-        5,
-        5
+        4.75,
+        4.75,
+        4.75
       ],
       "to": [
-        11,
-        11,
-        11
+        11.25,
+        11.25,
+        11.25
       ],
       "faces": {
         "north": {
-          "texture": "#pipe",
+          "texture": "#band",
           "uv": [
-            5,
-            5,
-            11,
-            11
+            4.75,
+            4.75,
+            11.25,
+            11.25
           ]
         },
         "south": {
-          "texture": "#pipe",
+          "texture": "#band",
           "uv": [
-            5,
-            5,
-            11,
-            11
+            4.75,
+            4.75,
+            11.25,
+            11.25
           ]
         },
         "east": {
-          "texture": "#pipe",
+          "texture": "#band",
           "uv": [
-            5,
-            5,
-            11,
-            11
+            4.75,
+            4.75,
+            11.25,
+            11.25
           ]
         },
         "west": {
-          "texture": "#pipe",
+          "texture": "#band",
           "uv": [
-            5,
-            5,
-            11,
-            11
+            4.75,
+            4.75,
+            11.25,
+            11.25
           ]
         },
         "up": {
-          "texture": "#pipe",
+          "texture": "#band",
           "uv": [
-            5,
-            5,
-            11,
-            11
+            4.75,
+            4.75,
+            11.25,
+            11.25
           ]
         },
         "down": {
-          "texture": "#pipe",
+          "texture": "#band",
           "uv": [
-            5,
-            5,
-            11,
-            11
+            4.75,
+            4.75,
+            11.25,
+            11.25
           ]
         }
       }

@@ -101,6 +101,7 @@ final class VisualCheck {
                     shots.add(new Shot(5.0, -58.6, -16.5, 45f, 18f, "eln-fuel-tanks", -1));
                     shots.add(new Shot(4.0, -59.4, -14.6, 0f, 28f, "eln-fuel-barrel-gauge", -1));
                     shots.add(new Shot(-3.6, -60.0, -11.0, -90f, 8f, "eln-fuel-tank-gauge", -1));
+                    shots.add(new Shot(-6.2, -59.0, -12.0, -20f, 30f, "eln-fuel-pipe-close", -1));
                     // the wiki: the index, a machine's page, the fuel barrel's page
                     var macerator = Eln.transparentNodeItem.all().get(mods.eln.gametest.LabCommands.transparentId("50V Macerator")).newItemStack();
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-wiki-index", -1, true, () -> mc.setScreen(new WikiScreen(null, null))));

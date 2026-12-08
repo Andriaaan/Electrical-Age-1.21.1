@@ -1,4 +1,4 @@
-"""Textures of the fuel pipe (16x16), the fuel barrel and the storage tank (32x32), into src/main/resources/assets/eln/textures/block.
+"""Textures of the fuel pipe (64x64: body with its marking ring, fitting, coupling, extract flange), the fuel barrel and the storage tank (32x32), into src/main/resources/assets/eln/textures/block.
 
 Run from the repository root: python3 tools/textures/fuel_logistics.py
 """
@@ -28,40 +28,134 @@ def noise(img, amount, seed):
             px[x, y] = clamp((r + d, g + d, b + d)) + (a,)
 
 
-def pipe():
-    """Steel with an amber band: the pipe's faces all use it (the band runs round the middle)."""
-    steel = (112, 116, 120)
-    img = Image.new("RGBA", (16, 16))
+RES = 4   # texels per model pixel of the pipe's 64x64 textures
+
+
+def brushed(img, seed, amount=5, streak=0.6):
+    """Brushed metal: a random offset per row, held along it, plus a little grain."""
+    rnd = random.Random(seed)
     px = img.load()
-    for y in range(16):
-        for x in range(16):
-            # rounded look across the bore (rows 5..10 are the pipe's width on the arm faces)
-            d = abs(y - 7.5) / 8
-            px[x, y] = shade(steel, 1.15 - 0.45 * d * d) + (255,)
-    for x in range(16):
-        for y in (7, 8):
-            px[x, y] = (214, 160, 52, 255)
-        px[x, 6] = (150, 110, 40, 255)
-        px[x, 9] = (150, 110, 40, 255)
-    for y in range(16):   # seams at the ends of an arm
-        px[0, y] = shade(px[0, y], 0.7)
-        px[15, y] = shade(px[15, y], 0.7)
-    noise(img, 6, 1)
+    for y in range(img.height):
+        row = rnd.uniform(-amount, amount) * streak
+        for x in range(img.width):
+            r, g, b, a = px[x, y]
+            d = row + rnd.uniform(-amount, amount) * (1 - streak)
+            px[x, y] = clamp((r + d, g + d, b + d)) + (a,)
+
+
+def bore_shade(v):
+    """Light across a round pipe of bore 5..11 (model pixels): bright a little above the middle, dark at the sides."""
+    t = (v - 7.2) / 3.4
+    return 1.22 - 0.55 * t * t
+
+
+def pipe():
+    """The pipe body, 64x64: u runs along the pipe, v across it (bore 5..11); galvanised steel with a round shading."""
+    steel = (124, 129, 134)
+    n = 16 * RES
+    img = Image.new("RGBA", (n, n))
+    px = img.load()
+    for y in range(n):
+        k = bore_shade((y + 0.5) / RES)
+        for x in range(n):
+            px[x, y] = shade(steel, k) + (255,)
+    brushed(img, 11)
+    yellow = (222, 168, 40)
+    for x in range(n):   # the fuel line's marking ring, yellow with a black middle line, near the fitting
+        u = (x + 0.5) / RES
+        if 2.2 <= u <= 3.6:
+            for y in range(n):
+                k = bore_shade((y + 0.5) / RES)
+                c = (34, 32, 30) if abs(u - 2.9) < 0.2 else yellow
+                px[x, y] = shade(c, k) + (255,)
+    for y in range(n):   # a faint weld seam along the top
+        if abs((y + 0.5) / RES - 6.0) < 0.13:
+            for x in range(n):
+                px[x, y] = shade(px[x, y], 0.86)
+    return img
+
+
+def band():
+    """The fitting at the middle of each block (faces 4.75..11.25): cast steel, darker than the pipe, with a bevelled rim."""
+    steel = (104, 106, 110)
+    n = 16 * RES
+    img = Image.new("RGBA", (n, n))
+    px = img.load()
+    for y in range(n):
+        for x in range(n):
+            u, v = (x + 0.5) / RES, (y + 0.5) / RES
+            edge = min(u - 4.75, 11.25 - u, v - 4.75, 11.25 - v)
+            k = 1.06 - 0.04 * ((u - 7.6) ** 2 + (v - 7.4) ** 2) / 10
+            if 0 <= edge < 0.3:
+                k = 0.74 if (u - 8) + (v - 8) > 0 else 1.2   # the rim: lit above-left, shadowed below-right
+            px[x, y] = shade(steel, k) + (255,)
+    noise(img, 7, 13)
+    return img
+
+
+def bolt(px, cx, cy, r=0.42):
+    """A hex bolt head at (cx, cy) in model pixels."""
+    for y in range(int((cy - r - 0.2) * RES), int((cy + r + 0.2) * RES) + 1):
+        for x in range(int((cx - r - 0.2) * RES), int((cx + r + 0.2) * RES) + 1):
+            u, v = (x + 0.5) / RES - cx, (y + 0.5) / RES - cy
+            d = max(abs(u), abs(u) * 0.5 + abs(v) * 0.866)
+            if d < r:
+                px[x, y] = shade((196, 198, 196), 1.1 - 0.35 * (u + v) / r) + (255,)
+            elif d < r + 0.2:
+                px[x, y] = shade(px[x, y][:3], 0.6) + (255,)
+
+
+def coupling():
+    """The coupling at each block's edge (box 4.5..11.5, 1 deep): dark steel, a groove, bolts.
+    Side faces use u 0..1, v 4.5..11.5; the end faces u, v 4.5..11.5."""
+    steel = (96, 100, 105)
+    n = 16 * RES
+    img = Image.new("RGBA", (n, n))
+    px = img.load()
+    for y in range(n):
+        for x in range(n):
+            u, v = (x + 0.5) / RES, (y + 0.5) / RES
+            k = bore_shade(v * 6 / 7 + 8 / 7) if u < 1 else 1.0
+            if u >= 1:   # end faces: a bevelled square ring round the bore
+                edge = min(u - 4.5, 11.5 - u, v - 4.5, 11.5 - v)
+                k = 0.8 if edge < 0.25 else 1.05 - 0.08 * max(0, edge - 0.25)
+            px[x, y] = shade(steel, k) + (255,)
+    brushed(img, 14, 4)
+    for y in range(n):   # the groove round the coupling's middle
+        for x in range(0, RES):
+            if x in (RES // 2 - 1, RES // 2):
+                px[x, y] = shade(px[x, y][:3], 0.65) + (255,)
+    for cv in (5.3, 10.7):   # bolt heads on the sides
+        bolt(px, 0.5, cv, 0.38)
+    for cu, cv in ((5.25, 5.25), (10.75, 5.25), (5.25, 10.75), (10.75, 10.75)):
+        bolt(px, cu, cv)
     return img
 
 
 def flange():
-    """The extract flange: red with bolts."""
-    red = (168, 58, 42)
-    img = Image.new("RGBA", (16, 16), red + (255,))
+    """The extract flange (box 3.5..12.5, 2 deep): red with a bevel, six bolts; the side faces use u 0..2 and 14..16."""
+    red = (172, 56, 40)
+    n = 16 * RES
+    img = Image.new("RGBA", (n, n))
     px = img.load()
-    for y in range(16):
-        for x in range(16):
-            if x in (3, 12) or y in (3, 12):
-                px[x, y] = shade(red, 0.75) + (255,)
-    for bx, by in ((5, 5), (10, 5), (5, 10), (10, 10)):
-        px[bx, by] = (205, 205, 200, 255)
-    noise(img, 7, 2)
+    for y in range(n):
+        for x in range(n):
+            u, v = (x + 0.5) / RES, (y + 0.5) / RES
+            if 3.5 <= u <= 12.5 and 3.5 <= v <= 12.5:
+                edge = min(u - 3.5, 12.5 - u, v - 3.5, 12.5 - v)
+                k = 0.72 if edge < 0.3 else (1.12 - 0.03 * (u - 8) - 0.03 * (v - 8))
+            else:   # side faces: across the flange's 2 px depth
+                k = 1.0 - 0.25 * abs(((u if u < 3.5 or u > 12.5 else v) % 2) - 1)
+            px[x, y] = shade(red, k) + (255,)
+    noise(img, 6, 2)
+    for cu, cv in ((4.6, 4.6), (11.4, 4.6), (4.6, 11.4), (11.4, 11.4), (8, 4.4), (8, 11.6)):
+        bolt(px, cu, cv, 0.45)
+    # white arrow: the way it pulls (into the pipe)
+    for y in range(n):
+        for x in range(n):
+            u, v = (x + 0.5) / RES, (y + 0.5) / RES
+            if abs(u - 8) < 0.35 and 6.2 < v < 9.2 or (9.2 <= v < 10.4 and abs(u - 8) < (10.4 - v) * 0.9):
+                px[x, y] = (232, 228, 218, 255)
     return img
 
 
@@ -258,6 +352,8 @@ def tank_hatch():
 def main():
     os.makedirs(OUT, exist_ok=True)
     pipe().save(os.path.join(OUT, "fuel_pipe.png"))
+    band().save(os.path.join(OUT, "fuel_pipe_band.png"))
+    coupling().save(os.path.join(OUT, "fuel_pipe_coupling.png"))
     flange().save(os.path.join(OUT, "fuel_pipe_extract.png"))
     for name, img in (("barrel_shell", barrel_shell()), ("barrel_lid", barrel_disc(True)), ("barrel_bottom", barrel_disc(False)),
                       ("barrel_hoop", hoop()), ("barrel_bung", bung()), ("fluid_gauge", gauge()),

@@ -1,65 +1,131 @@
 {
   "textures": {
     "pipe": "eln:block/fuel_pipe",
+    "coupling": "eln:block/fuel_pipe_coupling",
+    "band": "eln:block/fuel_pipe_band",
     "particle": "eln:block/fuel_pipe"
   },
   "elements": [
     {
       "from": [
-        5,
-        5,
+        4.5,
+        4.5,
         0
+      ],
+      "to": [
+        11.5,
+        11.5,
+        1
+      ],
+      "faces": {
+        "east": {
+          "texture": "#coupling",
+          "uv": [
+            0,
+            4.5,
+            1,
+            11.5
+          ]
+        },
+        "west": {
+          "texture": "#coupling",
+          "uv": [
+            0,
+            4.5,
+            1,
+            11.5
+          ]
+        },
+        "up": {
+          "texture": "#coupling",
+          "uv": [
+            0,
+            4.5,
+            1,
+            11.5
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#coupling",
+          "uv": [
+            0,
+            4.5,
+            1,
+            11.5
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#coupling",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#coupling",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        1
       ],
       "to": [
         11,
         11,
-        5
+        4.75
       ],
       "faces": {
         "east": {
           "texture": "#pipe",
           "uv": [
-            0,
+            1,
             5,
-            5,
+            4.75,
             11
           ]
         },
         "west": {
           "texture": "#pipe",
           "uv": [
-            11,
+            1,
             5,
-            16,
+            4.75,
             11
           ]
         },
         "up": {
           "texture": "#pipe",
           "uv": [
+            1,
             5,
-            0,
-            11,
-            5
-          ]
+            4.75,
+            11
+          ],
+          "rotation": 90
         },
         "down": {
           "texture": "#pipe",
           "uv": [
+            1,
             5,
-            11,
-            11,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#pipe",
-          "uv": [
-            5,
-            5,
-            11,
+            4.75,
             11
-          ]
+          ],
+          "rotation": 90
         }
       }
     }

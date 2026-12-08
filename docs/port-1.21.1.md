@@ -90,7 +90,10 @@ machines but buckets. `oil/logistics/` adds two plain blocks (not EA nodes) that
   tick from its block and hands it round the network's connected blocks in turn (`FuelPipeEntity`), so liquids never
   mix. An empty hand on a side cycles it: connected, extract, off (between two pipes: connected, off). The sides are
   block state (`north`..`down`: none, connected, extract, disabled), refreshed by the server on neighbour changes and
-  every 2 s (an EA machine's node may come up after the pipe).
+  every 2 s (an EA machine's node may come up after the pipe). Model (`tools/models/fuelpipe.py`, textures 64x64 in
+  `tools/textures/fuel_logistics.py`): steel pipe of bore 6 px with round shading, a bolted coupling at each block edge,
+  a cast fitting in the middle of the block, a yellow marking ring near it, and a red flange with an arrow on an
+  extracting side.
 - Fuel barrel (`eln:fuel_barrel`, iron and a bucket): a 256 L steel drum (1 L = 1000 mB, so a bucket is 1 L; a real drum is 208 L, 256 is
   rounder for the game) of one liquid, set down facing the player. Buckets fill and empty it, the comparator reads it,
   and it keeps its contents when broken (data component `eln:liquid`, loot `copy_components`). A sight gauge on the
