@@ -85,7 +85,7 @@ open class LogicGateDescriptor(name: String, obj: Obj3D?, functionName: String, 
     override fun addInformation(itemStack: ItemStack?, entityPlayer: Player?, list: MutableList<String>?, par4: Boolean) {
         super.addInformation(itemStack, entityPlayer, list, par4)
         if (list != null) {
-            function.infos.split("\n").forEach { list.add(it) }
+            I18N.tr(function.infos).split("\n").forEach { list.add(it) }
         }
     }
 
@@ -101,7 +101,7 @@ open class LogicGateDescriptor(name: String, obj: Obj3D?, functionName: String, 
         if (function.inputCount >= 3) g.text(I18N.tr("Input 3: the far side."))
         g.text(I18N.tr("Unused inputs can stay unconnected."))
             .works()
-        function.infos.split("\n").joinToString(" ").let { g.text(it) }
+        I18N.tr(function.infos).split("\n").joinToString(" ").let { g.text(it) }
     }
 }
 

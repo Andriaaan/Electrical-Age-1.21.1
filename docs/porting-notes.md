@@ -82,6 +82,9 @@ In the port:
 - MNA: a cable Line ending at ground crashed the step; a removed Monopole left its pin.
 - Turret shots asked for light 25 and crashed the light block (now clamped; `TurretCases`).
 - Item capabilities (hoppers, pipes) never worked in any EA version; now they do.
+- Logic and analog chips described their function in English whatever the language: `LogicFunction.infos` and
+  `AnalogFunction.infos` are translated once, when the chips register, before the game's language is loaded. Their
+  tooltips and wiki guides now translate the text when they show it. No test: GameTests always run in English.
 
 ## Deferred
 
