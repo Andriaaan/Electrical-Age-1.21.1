@@ -18,7 +18,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import java.util.List;
 
-/** Fuel pipes and fuel barrels: liquids EA's fluid core does not carry (crude, its cuts) between tanks and machines. */
+/** Fuel pipes, fuel barrels and storage tanks: liquids EA's fluid core does not carry (crude, its cuts) between tanks and machines. */
 public final class FuelLogisticsCases {
     private FuelLogisticsCases() {
     }
@@ -27,9 +27,10 @@ public final class FuelLogisticsCases {
         cases.add(new BarrelToBarrel());
         cases.add(new PumpToColumn());
         cases.add(new BarrelKeepsContents());
+        cases.add(new OldTankLoads());
         cases.add(new OffSide());
-        cases.add(new TankColumn());
-        cases.add(new TankSettles());
+        cases.add(new StorageTank());
+        cases.add(new StorageTankBreaks());
     }
 
     static FuelBarrelEntity barrel(TestContext ctx, BlockPos p, FluidStack fill) {
@@ -50,8 +51,8 @@ public final class FuelLogisticsCases {
     }
 
     /**
-     * Barrel (10 B of crude), three fuel pipes, barrel: the first pipe extracts; in 5 s it moves 100 mB a tick, all of
-     * it into the far barrel, nothing lost.
+     * Barrel (200 L of crude), three fuel pipes, barrel: the first pipe extracts; it all goes into the far barrel,
+     * nothing lost.
      */
     static final class BarrelToBarrel implements TestCase {
         FuelBarrelEntity a, b;
@@ -65,7 +66,7 @@ public final class FuelLogisticsCases {
         }
 
         public void build(TestContext ctx) {
-            a = barrel(ctx, ctx.at(1, 1, 1), new FluidStack(Oil.CRUDE.get(), 10000));
+            a = barrel(ctx, ctx.at(1, 1, 1), new FluidStack(Oil.CRUDE.get(), 200));
             pipe(ctx, ctx.at(2, 1, 1), ctx.at(1, 1, 1));
             pipe(ctx, ctx.at(3, 1, 1), null);
             pipe(ctx, ctx.at(4, 1, 1), null);
@@ -75,8 +76,8 @@ public final class FuelLogisticsCases {
         public void measure(TestContext ctx) {
             int na = a.tank.getFluidAmount(), nb = b.tank.getFluidAmount();
             ctx.line("fuel pipe: barrel " + na + " mB -> barrel " + nb + " mB, pipe " + ctx.level().getBlockState(ctx.at(2, 1, 1)));
-            ctx.check("fuel pipe: crude went from barrel to barrel", nb >= 5000 && b.tank.getFluid().is(Oil.CRUDE.get()), nb + " mB");
-            ctx.check("fuel pipe: nothing lost on the way", na + nb == 10000, (na + nb) + " mB");
+            ctx.check("fuel pipe: crude went from barrel to barrel", nb == 200 && b.tank.getFluid().is(Oil.CRUDE.get()), nb + " mB");
+            ctx.check("fuel pipe: nothing lost on the way", na + nb == 200, (na + nb) + " mB");
         }
     }
 
@@ -113,7 +114,7 @@ public final class FuelLogisticsCases {
         }
     }
 
-    /** A barrel of 5 B of water broken drops itself with the water in it (loot table copy_components). */
+    /** A barrel of 150 L of water broken drops itself with the water in it (loot table copy_components). */
     static final class BarrelKeepsContents implements TestCase {
         int dropped = -1;
 
@@ -127,7 +128,7 @@ public final class FuelLogisticsCases {
 
         public void build(TestContext ctx) {
             BlockPos p = ctx.at(2, 1, 1);
-            barrel(ctx, p, new FluidStack(Fluids.WATER, 5000));
+            barrel(ctx, p, new FluidStack(Fluids.WATER, 150));
             ctx.level().destroyBlock(p, true);
             for (ItemEntity e : ctx.level().getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(2))) {
                 if (!e.getItem().is(FuelLogistics.FUEL_BARREL_ITEM.get())) continue;
@@ -138,7 +139,39 @@ public final class FuelLogisticsCases {
         }
 
         public void measure(TestContext ctx) {
-            ctx.check("fuel barrel: broken, it drops with its water", dropped == 5000, dropped + " mB");
+            ctx.check("fuel barrel: broken, it drops with its water", dropped == 150, dropped + " L");
+        }
+    }
+
+    /** A stackable fuel tank of the first version (eln:fuel_tank, 64000 L in it) loads as a barrel holding 256 L. */
+    static final class OldTankLoads implements TestCase {
+        boolean alias;
+        int held = -1;
+
+        public String id() {
+            return "fuel_tank_loads_as_barrel";
+        }
+
+        public int ticks() {
+            return 2;
+        }
+
+        public void build(TestContext ctx) {
+            var old = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("eln", "fuel_tank");
+            alias = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(old) == FuelLogistics.FUEL_BARREL.get()
+                && net.minecraft.core.registries.BuiltInRegistries.ITEM.get(old) == FuelLogistics.FUEL_BARREL_ITEM.get();
+            var be = barrel(ctx, ctx.at(2, 1, 1), FluidStack.EMPTY);
+            var tag = new net.minecraft.nbt.CompoundTag();
+            var old64 = new net.neoforged.neoforge.fluids.capability.templates.FluidTank(64000);
+            old64.fill(new FluidStack(Fluids.WATER, 64000), IFluidHandler.FluidAction.EXECUTE);
+            tag.put("tank", old64.writeToNBT(ctx.level().registryAccess(), new net.minecraft.nbt.CompoundTag()));
+            be.loadWithComponents(tag, ctx.level().registryAccess());
+            held = be.tank.getFluidAmount();
+        }
+
+        public void measure(TestContext ctx) {
+            ctx.check("old fuel tank: its id is the barrel's", alias, "");
+            ctx.check("old fuel tank: 64000 L load as a full barrel", held == 256, held + " L");
         }
     }
 
@@ -155,7 +188,7 @@ public final class FuelLogisticsCases {
         }
 
         public void build(TestContext ctx) {
-            barrel(ctx, ctx.at(1, 1, 1), new FluidStack(Oil.CRUDE.get(), 4000));
+            barrel(ctx, ctx.at(1, 1, 1), new FluidStack(Oil.CRUDE.get(), 200));
             pipe(ctx, ctx.at(2, 1, 1), ctx.at(1, 1, 1));
             ctx.level().setBlock(ctx.at(3, 1, 1), FuelLogistics.FUEL_PIPE.get().defaultBlockState()
                 .setValue(FuelPipeBlock.prop(Direction.fromDelta(-1, 0, 0)), FuelPipeBlock.Side.DISABLED), 3);
@@ -167,22 +200,17 @@ public final class FuelLogisticsCases {
         }
     }
 
-    static mods.eln.oil.logistics.FuelTankEntity tank(TestContext ctx, BlockPos p) {
-        ctx.level().setBlock(p, FuelLogistics.FUEL_TANK.get().defaultBlockState(), 3);
-        return (mods.eln.oil.logistics.FuelTankEntity) ctx.level().getBlockEntity(p);
-    }
-
     static IFluidHandler cap(TestContext ctx, BlockPos p) {
         return ctx.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, p, Direction.NORTH);
     }
 
     /**
-     * Three stacked tanks are one 192-bucket tank: 150 B poured in at the top fill it from the bottom (64, 64, 22); 10 B
-     * drawn at the bottom come off the top; the frame joins (block state); water won't go into a crude column.
+     * The storage tank, built facing east from (1, 1, 1): 12 blocks, 3 east, 2 south, 2 up; every block is the one 5000 L
+     * tank; it takes no water once it holds crude.
      */
-    static final class TankColumn implements TestCase {
+    static final class StorageTank implements TestCase {
         public String id() {
-            return "fuel_tank_column";
+            return "storage_tank_built";
         }
 
         public int ticks() {
@@ -193,48 +221,58 @@ public final class FuelLogisticsCases {
         }
 
         public void measure(TestContext ctx) {
-            var a = tank(ctx, ctx.at(2, 1, 1));
-            var b = tank(ctx, ctx.at(2, 2, 1));
-            var c = tank(ctx, ctx.at(2, 3, 1));
-            var top = cap(ctx, ctx.at(2, 3, 1));
-            var bottom = cap(ctx, ctx.at(2, 1, 1));
-            ctx.check("fuel tank: three stacked are one tank of 192 B", top.getTankCapacity(0) == 192000 && bottom.getTankCapacity(0) == 192000,
-                top.getTankCapacity(0) + " mB");
-            int in = top.fill(new FluidStack(Oil.CRUDE.get(), 150000), IFluidHandler.FluidAction.EXECUTE);
-            ctx.check("fuel tank: 150 B go in, from the bottom up", in == 150000 && a.tank.getFluidAmount() == 64000
-                && b.tank.getFluidAmount() == 64000 && c.tank.getFluidAmount() == 22000,
-                in + ": " + a.tank.getFluidAmount() + ", " + b.tank.getFluidAmount() + ", " + c.tank.getFluidAmount());
-            var out = bottom.drain(10000, IFluidHandler.FluidAction.EXECUTE);
-            ctx.check("fuel tank: drawn at the bottom, it comes off the top", out.getAmount() == 10000 && c.tank.getFluidAmount() == 12000
-                && a.tank.getFluidAmount() == 64000, out.getAmount() + ", top " + c.tank.getFluidAmount());
-            ctx.check("fuel tank: no water into a crude column", bottom.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "");
-            var mid = ctx.level().getBlockState(ctx.at(2, 2, 1));
-            ctx.check("fuel tank: the middle block's frame joins both ways",
-                mid.getValue(mods.eln.oil.logistics.FuelTankBlock.UP) && mid.getValue(mods.eln.oil.logistics.FuelTankBlock.DOWN), "" + mid);
+            var block = FuelLogistics.STORAGE_TANK.get();
+            BlockPos o = ctx.at(1, 1, 1);
+            boolean built = block.build(ctx.level(), o, Direction.EAST);
+            int n = 0;
+            for (int x = 0; x < 3; x++)
+                for (int z = 0; z < 2; z++)
+                    for (int y = 0; y < 2; y++) if (ctx.level().getBlockState(o.offset(x, y, z)).is(block)) n++;
+            ctx.check("storage tank: built, 3 x 2 x 2 blocks", built && n == 12, built + ", " + n + " blocks");
+            var far = cap(ctx, o.offset(2, 1, 1));
+            var near = cap(ctx, o);
+            ctx.check("storage tank: every block is the one 5000 L tank", far != null && far == near && far.getTankCapacity(0) == 5000,
+                far == null ? "none" : far.getTankCapacity(0) + " L");
+            int in = far.fill(new FluidStack(Oil.CRUDE.get(), 6000), IFluidHandler.FluidAction.EXECUTE);
+            ctx.check("storage tank: 5000 L of crude go in", in == 5000 && near.getFluidInTank(0).getAmount() == 5000, in + " L");
+            ctx.check("storage tank: no water into crude", near.fill(new FluidStack(Fluids.WATER, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "");
+            ctx.check("storage tank: no room for a second one in the same place", !block.build(ctx.level(), o.offset(1, 0, 0), Direction.EAST), "");
         }
     }
 
-    /** A full tank set on an empty one lets its liquid down into it. */
-    static final class TankSettles implements TestCase {
-        mods.eln.oil.logistics.FuelTankEntity lower, upper;
+    /** A storage tank with 3000 L of water: breaking one of its blocks takes the whole tank, which drops with the water. */
+    static final class StorageTankBreaks implements TestCase {
+        int left = -1, dropped = -1;
 
         public String id() {
-            return "fuel_tank_settles";
+            return "storage_tank_breaks_whole";
         }
 
         public int ticks() {
-            return 120;
+            return 5;
         }
 
         public void build(TestContext ctx) {
-            lower = tank(ctx, ctx.at(2, 1, 1));
-            upper = tank(ctx, ctx.at(2, 2, 1));
-            upper.tank.fill(new FluidStack(Fluids.WATER, 40000), IFluidHandler.FluidAction.EXECUTE);
+            var block = FuelLogistics.STORAGE_TANK.get();
+            BlockPos o = ctx.at(1, 1, 1);
+            block.build(ctx.level(), o, Direction.EAST);
+            cap(ctx, o).fill(new FluidStack(Fluids.WATER, 3000), IFluidHandler.FluidAction.EXECUTE);
+            ctx.level().destroyBlock(o.offset(2, 1, 1), true);
+            left = 0;
+            for (int x = 0; x < 3; x++)
+                for (int z = 0; z < 2; z++)
+                    for (int y = 0; y < 2; y++) if (ctx.level().getBlockState(o.offset(x, y, z)).is(block)) left++;
+            for (ItemEntity e : ctx.level().getEntitiesOfClass(ItemEntity.class, new AABB(o).inflate(4))) {
+                if (!e.getItem().is(FuelLogistics.STORAGE_TANK_ITEM.get())) continue;
+                var f = e.getItem().getOrDefault(FuelLogistics.FLUID.get(), SimpleFluidContent.EMPTY);
+                dropped = dropped < 0 ? f.getAmount() : -2;   // (-2: dropped twice)
+                e.discard();
+            }
         }
 
         public void measure(TestContext ctx) {
-            ctx.check("fuel tank: the liquid settled into the tank below", lower.tank.getFluidAmount() == 40000 && upper.tank.isEmpty(),
-                lower.tank.getFluidAmount() + " below, " + upper.tank.getFluidAmount() + " above");
+            ctx.check("storage tank: one block broken takes the whole tank", left == 0, left + " blocks left");
+            ctx.check("storage tank: it drops once, with its 3000 L", dropped == 3000, dropped + " L");
         }
     }
 }

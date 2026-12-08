@@ -1,0 +1,148 @@
+{
+  "variants": {
+    "facing=north,height=0,length=0,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=1,length=0,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=0,length=0,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=1,length=0,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=0,length=1,width=0": {
+      "model": "eln:block/storage_tank_north"
+    },
+    "facing=north,height=1,length=1,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=0,length=1,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=1,length=1,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=0,length=2,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=1,length=2,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=0,length=2,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=north,height=1,length=2,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=0,length=0,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=1,length=0,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=0,length=0,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=1,length=0,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=0,length=1,width=0": {
+      "model": "eln:block/storage_tank_east"
+    },
+    "facing=east,height=1,length=1,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=0,length=1,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=1,length=1,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=0,length=2,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=1,length=2,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=0,length=2,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=east,height=1,length=2,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=0,length=0,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=1,length=0,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=0,length=0,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=1,length=0,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=0,length=1,width=0": {
+      "model": "eln:block/storage_tank_south"
+    },
+    "facing=south,height=1,length=1,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=0,length=1,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=1,length=1,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=0,length=2,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=1,length=2,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=0,length=2,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=south,height=1,length=2,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=0,length=0,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=1,length=0,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=0,length=0,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=1,length=0,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=0,length=1,width=0": {
+      "model": "eln:block/storage_tank_west"
+    },
+    "facing=west,height=1,length=1,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=0,length=1,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=1,length=1,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=0,length=2,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=1,length=2,width=0": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=0,length=2,width=1": {
+      "model": "eln:block/storage_tank_part"
+    },
+    "facing=west,height=1,length=2,width=1": {
+      "model": "eln:block/storage_tank_part"
+    }
+  }
+}

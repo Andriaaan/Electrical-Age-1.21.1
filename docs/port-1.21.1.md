@@ -91,19 +91,27 @@ machines but buckets. `oil/logistics/` adds two plain blocks (not EA nodes) that
   mix. An empty hand on a side cycles it: connected, extract, off (between two pipes: connected, off). The sides are
   block state (`north`..`down`: none, connected, extract, disabled), refreshed by the server on neighbour changes and
   every 2 s (an EA machine's node may come up after the pipe).
-- Fuel barrel (`eln:fuel_barrel`, iron and a bucket): 32 buckets of one liquid; buckets fill and empty it, the
-  comparator reads it, and it keeps its contents when broken (data component `eln:fluid`, loot `copy_components`). A
-  sight gauge on each side shows the level.
-- Fuel tank (`eln:fuel_tank`, iron and glass): 64 buckets a block, the liquid seen through the glass. Stacked tanks are
-  one column tank (`FuelTankColumn`, up to 32 blocks: every block's capability is the column's, filled from the bottom,
-  drained from the top; its liquid is the lowest one in it). Each block lets its liquid down into the block below, so a
-  column fills from the bottom; each keeps its own share when broken. The frame joins up (block state `up`, `down`).
-- Barrels and tanks send their tank to clients (at most every 4 ticks) for `client/render/FluidStoreRender`, which
-  draws the liquid's still texture and tint. Fuel pipes don't pump a tank column into itself.
+- Fuel barrel (`eln:fuel_barrel`, iron and a bucket): a 256 L steel drum (1 mB = 1 L; a real drum is 208 L, 256 is
+  rounder for the game) of one liquid, set down facing the player. Buckets fill and empty it, the comparator reads it,
+  and it keeps its contents when broken (data component `eln:fluid`, loot `copy_components`). A sight gauge on the
+  front shows the level.
+- Storage tank (`eln:storage_tank`, 6 iron blocks and 3 barrels): a 5000 L (5 m³) horizontal tank, 3 blocks long, 2
+  wide and 2 high (a real one of 5 m³ is 2.8 m long, 1.6 m across), on two saddles, with dished heads, a manhole and a
+  gauge on the front head. The item places all 12 blocks (`StorageTankBlock`: `facing`, `length`, `width`, `height`)
+  ahead of and to the right of the player, or nothing if they don't all fit. The controller block (length 1, the
+  others' corner) holds the liquid and draws the whole tank; every block is its fluid capability and comparator.
+  Breaking any block takes the whole tank and drops one item with the liquid in it (none in creative).
+- The stackable 1x1 fuel tank of the first version is gone: `eln:fuel_tank` is an alias of `eln:fuel_barrel`, so placed
+  ones load as barrels (with their liquid, cut to 256 L) and items become barrels.
+- Barrels and the tank are round: their models are built in code (geometry loader `eln:fluid_store`,
+  `client/render/StoreModel`, shapes in `StoreShapes`, smooth normals). They send their tank to clients (at most every
+  4 ticks) for `client/render/FluidStoreRender`, which draws the liquid's still texture and tint on the gauge glass.
+  Fuel pipes don't pump a tank into itself.
 
-Models, blockstates and loot are hand-written in `src/main/resources`; textures by `tools/textures/fuel_logistics.py`.
+Blockstates, models (JSON pointing at the loader) and loot are hand-written in `src/main/resources`; 32x32 textures by
+`tools/textures/fuel_logistics.py`.
 GameTests `FuelLogisticsCases`: barrel to barrel, pump to column base, a side turned off, a broken barrel's drop, a
-tank column, tanks settling.
+storage tank built (capability, capacity, no room twice), a storage tank broken whole.
 The creative tab now also lists the oil items (tar sand, well casing, the buckets), which were in no tab, and well
 casing is in `mineable/pickaxe` (it needs the right tool, so it dropped nothing).
 

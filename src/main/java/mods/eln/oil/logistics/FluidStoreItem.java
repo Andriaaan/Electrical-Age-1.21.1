@@ -10,7 +10,7 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 import java.util.List;
 
-/** A fuel barrel's or fuel tank's item: what it holds, and its contents, in the tooltip. */
+/** A fuel barrel's or storage tank's item: what it holds, and its contents, in the tooltip. */
 public class FluidStoreItem extends BlockItem {
     final List<String> lines;
 
@@ -25,6 +25,6 @@ public class FluidStoreItem extends BlockItem {
         super.appendHoverText(stack, ctx, out, flag);
         for (String l : lines) out.add(Component.literal(I18N.tr(l)));
         var f = stack.getOrDefault(FuelLogistics.FLUID.get(), SimpleFluidContent.EMPTY).copy();
-        if (!f.isEmpty()) out.add(Component.literal(I18N.tr("Contains %1$ mB of %2$", f.getAmount(), f.getHoverName().getString())));
+        if (!f.isEmpty()) out.add(Component.literal(I18N.tr("Contains %1$ L of %2$", f.getAmount(), f.getHoverName().getString())));
     }
 }

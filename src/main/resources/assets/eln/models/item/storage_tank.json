@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "eln:fluid_store",
+  "shape": "tank",
+  "facing": "north",
+  "item": true,
+  "textures": {
+    "shell": "eln:block/tank_shell",
+    "head": "eln:block/tank_head",
+    "band": "eln:block/tank_band",
+    "saddle": "eln:block/tank_saddle",
+    "hatch": "eln:block/tank_hatch",
+    "gauge": "eln:block/fluid_gauge",
+    "particle": "eln:block/tank_shell"
+  }
+}

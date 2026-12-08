@@ -99,7 +99,7 @@ public class FuelPipeEntity extends BlockEntity {
                 Target t = targets.get((turn + i) % n);
                 if (t.pos.equals(sp)) continue;   // (not back into the tank it came from)
                 IFluidHandler dst = level.getCapability(Capabilities.FluidHandler.BLOCK, t.pos, t.face);
-                if (dst == null || dst.equals(src)) continue;   // (nor into the same tank column)
+                if (dst == null || dst.equals(src)) continue;   // (nor into the same tank, met by another pipe)
                 FluidStack want = offer.copyWithAmount(budget);
                 int fits = dst.fill(want, IFluidHandler.FluidAction.SIMULATE);
                 if (fits <= 0) continue;

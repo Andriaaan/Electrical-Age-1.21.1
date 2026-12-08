@@ -48,14 +48,17 @@ public final class ElnClient {
             e.registerBlockEntityRenderer(ElnRegistry.TRANSPARENT_NODE_ENTITY.get(), ctx -> new TransparentNodeRender());
             // voxel nodes: parts baked in the chunk mesh by VoxelModel; six-node elements hosted there drawn as in six-node blocks
             e.registerBlockEntityRenderer(ElnRegistry.VOXEL_NODE_ENTITY.get(), ctx -> new SixNodeRender<>());
-            // fuel barrels and tanks: the liquid's level (sight gauge, glass)
+            // fuel barrels and storage tanks: the liquid's level in their sight gauges
             e.registerBlockEntityRenderer(mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL_ENTITY.get(), ctx -> new mods.eln.client.render.FluidStoreRender<>());
-            e.registerBlockEntityRenderer(mods.eln.oil.logistics.FuelLogistics.FUEL_TANK_ENTITY.get(), ctx -> new mods.eln.client.render.FluidStoreRender<>());
+            e.registerBlockEntityRenderer(mods.eln.oil.logistics.FuelLogistics.STORAGE_TANK_ENTITY.get(), ctx -> new mods.eln.client.render.FluidStoreRender<>());
             // every entity type needs a renderer: the client crashes on one without (thunderstorm replicators)
             e.registerEntityRenderer(ElnRegistry.REPLICATOR.get(), mods.eln.client.entity.ReplicatorRenderer::new);
         });
         modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterGeometryLoaders.class,
-            e -> e.register(mods.eln.client.render.VoxelModel.ID, mods.eln.client.render.VoxelModel.LOADER));
+            e -> {
+                e.register(mods.eln.client.render.VoxelModel.ID, mods.eln.client.render.VoxelModel.LOADER);
+                e.register(mods.eln.client.render.StoreModel.ID, mods.eln.client.render.StoreModel.LOADER);   // barrel, storage tank
+            });
         // flashlights: the "on" icon (item model override on eln:lit)
         modBus.addListener(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent.class, e -> e.enqueueWork(mods.eln.client.render.LitProperty::register));
         modBus.addListener(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent.class,

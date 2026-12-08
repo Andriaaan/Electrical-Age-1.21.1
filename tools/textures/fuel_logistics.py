@@ -1,4 +1,4 @@
-"""Textures of the fuel pipe, the fuel barrel and the fuel tank (16x16), into src/main/resources/assets/eln/textures/block.
+"""Textures of the fuel pipe (16x16), the fuel barrel and the storage tank (32x32), into src/main/resources/assets/eln/textures/block.
 
 Run from the repository root: python3 tools/textures/fuel_logistics.py
 """
@@ -65,97 +65,193 @@ def flange():
     return img
 
 
-def barrel_side():
-    """A red steel drum: shaded round, two rolled hoops, a yellow band."""
-    red = (150, 38, 30)
-    img = Image.new("RGBA", (16, 16))
+def painted(size, base, amount, seed, streaks=0.0):
+    """A painted steel sheet: speckle, plus faint vertical runs of darker paint."""
+    rnd = random.Random(seed)
+    img = Image.new("RGBA", (size, size), base + (255,))
     px = img.load()
-    for y in range(16):
-        for x in range(16):
-            d = abs(x - 7.5) / 8
-            px[x, y] = shade(red, 1.2 - 0.6 * d * d) + (255,)
-    for y in (0, 15):
-        for x in range(16):
-            px[x, y] = shade(px[x, y], 0.6)
-    for y in (4, 11):
-        for x in range(16):
-            px[x, y] = shade((190, 190, 185), 1.1 - 0.5 * (abs(x - 7.5) / 8) ** 2) + (255,)
-            px[x, y + 1] = shade(px[x, y + 1], 0.7)
-    for y in (7, 8):
-        for x in range(16):
-            px[x, y] = shade((222, 180, 50), 1.15 - 0.5 * (abs(x - 7.5) / 8) ** 2) + (255,)
-    noise(img, 6, 3)
-    # the sight gauge (FluidStoreRender draws the liquid over pixels x 7-8, rows 2-12): dark glass in a steel frame
-    for y in range(1, 14):
-        for x in (6, 9):
-            px[x, y] = (178, 178, 172, 255)
-    for x in range(6, 10):
-        px[x, 1] = (178, 178, 172, 255)
-        px[x, 13] = (178, 178, 172, 255)
-    for y in range(2, 13):
-        for x in (7, 8):
-            px[x, y] = (34, 36, 40, 255) if x == 7 else (52, 56, 62, 255)
+    cols = [1.0 + rnd.uniform(-streaks, streaks) for _ in range(size)]
+    for y in range(size):
+        for x in range(size):
+            px[x, y] = shade(base, cols[x]) + (255,)
+    noise(img, amount, seed)
     return img
 
 
-def tank_side(top, bottom):
-    """The tank's glass in a steel frame; no rail where it joins the tank above (top=False) or below (bottom=False)."""
-    frame = (120, 124, 128)
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+def scuffs(img, count, colour, seed):
+    """Worn spots where the bare steel shows."""
+    rnd = random.Random(seed)
     px = img.load()
-    for y in range(16):
-        for x in (0, 1, 14, 15):
-            px[x, y] = shade(frame, 0.8 if x in (0, 15) else 1.05) + (255,)
-    for x in range(16):
-        if top:
-            px[x, 0] = shade(frame, 0.8) + (255,)
-            px[x, 1] = shade(frame, 1.05) + (255,)
-        if bottom:
-            px[x, 15] = shade(frame, 0.8) + (255,)
-            px[x, 14] = shade(frame, 1.05) + (255,)
-    for i in range(3):   # a glint on the glass
-        px[4 + i, 5 - i] = (235, 240, 245, 255)
-    px[4, 7] = (235, 240, 245, 255)
-    px[5, 6] = (235, 240, 245, 255)
-    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
-        if (y == 1 and top) or (y == 14 and bottom):
-            px[x, y] = (200, 200, 195, 255)   # bolts
+    for _ in range(count):
+        x, y = rnd.randrange(img.width), rnd.randrange(img.height)
+        for dx in range(rnd.randint(1, 3)):
+            px[(x + dx) % img.width, y] = colour + (255,)
+
+
+def barrel_shell():
+    """The drum's side (wraps 3 times round it): red paint, a pressed swage, a yellow hazard band and scuffs."""
+    red = (156, 40, 32)
+    img = painted(32, red, 5, 11, 0.06)
+    px = img.load()
+    for x in range(32):
+        for y in (9, 22):              # swages pressed into the sheet
+            px[x, y] = shade(px[x, y], 0.72)
+            px[x, y + 1] = shade(px[x, y + 1], 1.18)
+        for y in range(14, 18):        # the band
+            px[x, y] = shade((222, 182, 52), 1.0 + (0.08 if y == 14 else -0.1 if y == 17 else 0)) + (255,)
+    for x in range(4, 9):              # a stencil mark on the band
+        px[x, 15] = (40, 34, 30, 255)
+        px[x, 16] = (40, 34, 30, 255)
+    scuffs(img, 9, (150, 146, 140), 12)
     return img
 
 
-def tank_end():
-    """Top and bottom: the frame round a glass lid."""
-    frame = (120, 124, 128)
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+def barrel_disc(lid):
+    """The lid (pressed rings) or the bottom (plain, darker)."""
+    red = (146, 38, 30) if lid else (104, 30, 24)
+    img = painted(32, red, 5, 20 + lid)
     px = img.load()
-    for y in range(16):
-        for x in range(16):
-            if x in (0, 1, 14, 15) or y in (0, 1, 14, 15):
-                px[x, y] = shade(frame, 0.8 if x in (0, 15) or y in (0, 15) else 1.05) + (255,)
-    for i in range(4):
-        px[4 + i, 7 - i] = (235, 240, 245, 255)
+    for y in range(32):
+        for x in range(32):
+            r = ((x - 15.5) ** 2 + (y - 15.5) ** 2) ** 0.5
+            if lid and (9.5 < r < 10.6 or 4.5 < r < 5.4):
+                px[x, y] = shade(px[x, y], 0.75 if r < 10.6 and r > 10 or r > 5 else 1.2)
+            if r > 14.5:
+                px[x, y] = shade(px[x, y], 0.7)
+    if lid:
+        scuffs(img, 6, (160, 156, 150), 22)
     return img
 
 
-def barrel_end(bung):
-    red = (140, 36, 28)
-    img = Image.new("RGBA", (16, 16))
+def hoop():
+    """Rolled steel of the chimes and hoops: bare, greyed red at the edge."""
+    img = painted(32, (160, 158, 152), 7, 30, 0.04)
     px = img.load()
-    for y in range(16):
-        for x in range(16):
-            r = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
-            c = red
-            if r > 6.2:
-                c = (170, 170, 165)   # the rim
-            elif r > 5.4:
-                c = shade(red, 0.7)
-            px[x, y] = c + (255,)
-    if bung:
-        for y in range(3, 6):
-            for x in range(9, 12):
-                px[x, y] = (200, 200, 195, 255)
-        px[10, 4] = (90, 90, 90, 255)
-    noise(img, 5, 4 + bung)
+    for x in range(32):
+        for y in range(32):
+            if y % 16 in (0, 15):
+                px[x, y] = shade(px[x, y], 0.8)
+    scuffs(img, 10, (110, 60, 50), 31)
+    return img
+
+
+def bung():
+    """A threaded bung cap: brass-ish steel with a hex slot."""
+    img = painted(32, (176, 168, 140), 6, 40)
+    px = img.load()
+    for y in range(32):
+        for x in range(32):
+            r = ((x - 15.5) ** 2 + (y - 15.5) ** 2) ** 0.5
+            if r < 6:
+                px[x, y] = (70, 66, 58, 255)
+            elif r < 8:
+                px[x, y] = shade(px[x, y], 0.8)
+    for y in range(32):                # the thread lines on the side
+        if y % 4 == 0:
+            for x in range(32):
+                px[x, y] = shade(px[x, y], 0.85)
+    return img
+
+
+def gauge():
+    """The sight gauge: a steel frame 8 px wide at the sides and 2 px at the ends round dark glass, ticks on the frame."""
+    frame = (182, 182, 176)
+    img = painted(32, frame, 5, 50)
+    px = img.load()
+    for y in range(2, 30):
+        for x in range(8, 24):
+            px[x, y] = (30, 34, 40, 255) if x < 16 else (42, 47, 54, 255)
+        px[7, y] = (110, 110, 106, 255)
+        px[24, y] = (215, 215, 210, 255)
+    for y in range(4, 29, 3):          # level ticks
+        for x in (3, 4, 5) if y % 6 == 1 else (4, 5):
+            px[x, y] = (60, 60, 58, 255)
+    for i in range(5):                 # a glint
+        px[10 + i // 2, 6 + i] = (120, 130, 140, 255)
+    for bx, by in ((2, 1), (29, 1), (2, 30), (29, 30)):
+        px[bx, by] = (230, 230, 225, 255)
+    return img
+
+
+def tank_shell():
+    """The tank's shell (wraps 4 times round, v along its length): off-white paint, weld seams, grime at the bottom."""
+    white = (214, 214, 206)
+    img = painted(32, white, 4, 60, 0.02)
+    px = img.load()
+    for x in range(32):
+        px[x, 0] = shade(px[x, 0], 0.8)          # the circumferential seam at each section's end
+        px[x, 31] = shade(px[x, 31], 0.85)
+    for y in range(32):
+        px[20, y] = shade(px[20, y], 0.82)        # a longitudinal seam
+        px[21, y] = shade(px[21, y], 1.06)
+    rnd = random.Random(61)
+    for _ in range(14):                            # rust weeping from the seam
+        x, y = 20 + rnd.randint(-1, 2), rnd.randrange(32)
+        px[x, y] = (150, 104, 70, 255)
+    return img
+
+
+def tank_head():
+    """A dished head seen flat: the knuckle darker at the rim, a name plate."""
+    img = painted(32, (210, 210, 202), 4, 70)
+    px = img.load()
+    for y in range(32):
+        for x in range(32):
+            r = ((x - 15.5) ** 2 + (y - 15.5) ** 2) ** 0.5
+            if r > 13.5:
+                px[x, y] = shade(px[x, y], 0.86)
+            if 13 < r < 13.8:
+                px[x, y] = shade(px[x, y], 0.78)
+    for y in range(18, 23):                        # the name plate, beside the gauge
+        for x in range(5, 13):
+            px[x, y] = (168, 168, 160, 255) if y in (18, 22) or x in (5, 12) else (120, 122, 118, 255)
+    for x in range(7, 11, 2):
+        px[x, 20] = (210, 210, 200, 255)
+    return img
+
+
+def tank_band():
+    """The straps: red-oxide painted flat bar with bolt heads."""
+    img = painted(32, (150, 52, 38), 6, 80, 0.05)
+    px = img.load()
+    for x in range(32):
+        px[x, 0] = shade(px[x, 0], 0.7)
+        px[x, 31] = shade(px[x, 31], 0.7)
+    for y in (8, 24):
+        px[15, y] = (200, 196, 186, 255)
+        px[16, y] = (150, 146, 140, 255)
+    return img
+
+
+def tank_saddle():
+    """Saddles, plates and the nozzle: dark grey structural steel."""
+    img = painted(32, (78, 80, 84), 6, 90, 0.04)
+    px = img.load()
+    for i in range(32):
+        for j in (0, 31):
+            px[i, j] = shade(px[i, j], 1.25)
+            px[j, i] = shade(px[j, i], 1.25)
+    scuffs(img, 8, (130, 84, 56), 91)
+    return img
+
+
+def tank_hatch():
+    """The manhole cover: steel with a ring of bolts."""
+    img = painted(32, (150, 152, 150), 5, 100)
+    px = img.load()
+    import math
+    for k in range(12):
+        a = 2 * math.pi * k / 12
+        x, y = int(round(15.5 + 12 * math.cos(a))), int(round(15.5 + 12 * math.sin(a)))
+        px[x, y] = (220, 220, 214, 255)
+        px[min(31, x + 1), y] = (90, 90, 88, 255)
+    for y in range(32):
+        for x in range(32):
+            r = ((x - 15.5) ** 2 + (y - 15.5) ** 2) ** 0.5
+            if 8 < r < 9:
+                px[x, y] = shade(px[x, y], 0.75)
+    for x in range(12, 20):                        # the handle
+        px[x, 15] = (60, 60, 60, 255)
     return img
 
 
@@ -163,12 +259,11 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     pipe().save(os.path.join(OUT, "fuel_pipe.png"))
     flange().save(os.path.join(OUT, "fuel_pipe_extract.png"))
-    barrel_side().save(os.path.join(OUT, "fuel_barrel_side.png"))
-    barrel_end(True).save(os.path.join(OUT, "fuel_barrel_top.png"))
-    barrel_end(False).save(os.path.join(OUT, "fuel_barrel_bottom.png"))
-    for name, top, bottom in (("", True, True), ("_up", False, True), ("_down", True, False), ("_updown", False, False)):
-        tank_side(top, bottom).save(os.path.join(OUT, "fuel_tank_side" + name + ".png"))
-    tank_end().save(os.path.join(OUT, "fuel_tank_end.png"))
+    for name, img in (("barrel_shell", barrel_shell()), ("barrel_lid", barrel_disc(True)), ("barrel_bottom", barrel_disc(False)),
+                      ("barrel_hoop", hoop()), ("barrel_bung", bung()), ("fluid_gauge", gauge()),
+                      ("tank_shell", tank_shell()), ("tank_head", tank_head()), ("tank_band", tank_band()),
+                      ("tank_saddle", tank_saddle()), ("tank_hatch", tank_hatch())):
+        img.save(os.path.join(OUT, name + ".png"))
 
 
 if __name__ == "__main__":

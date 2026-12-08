@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
-      "model": "eln:block/fuel_barrel"
+    "facing=north": {
+      "model": "eln:block/fuel_barrel_north"
+    },
+    "facing=east": {
+      "model": "eln:block/fuel_barrel_east"
+    },
+    "facing=south": {
+      "model": "eln:block/fuel_barrel_south"
+    },
+    "facing=west": {
+      "model": "eln:block/fuel_barrel_west"
     }
   }
 }

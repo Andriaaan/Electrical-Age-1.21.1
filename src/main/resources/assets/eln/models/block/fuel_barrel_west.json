@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "eln:fluid_store",
+  "shape": "barrel",
+  "facing": "west",
+  "textures": {
+    "shell": "eln:block/barrel_shell",
+    "lid": "eln:block/barrel_lid",
+    "bottom": "eln:block/barrel_bottom",
+    "hoop": "eln:block/barrel_hoop",
+    "bung": "eln:block/barrel_bung",
+    "gauge": "eln:block/fluid_gauge",
+    "particle": "eln:block/barrel_shell"
+  }
+}

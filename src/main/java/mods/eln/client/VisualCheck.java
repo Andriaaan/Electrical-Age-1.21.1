@@ -98,8 +98,9 @@ final class VisualCheck {
                     fuelScene(level);
                     shots.add(new Shot(-5.5, -58.0, -16.0, 0f, 22f, "eln-fuel-logistics", -1));
                     shots.add(new Shot(-7.5, -59.2, -12.2, 0f, 25f, "eln-fuel-jade", -1, true, null));
-                    shots.add(new Shot(-0.5, -58.6, -14.5, 0f, 18f, "eln-fuel-tanks", -1));
-                    shots.add(new Shot(1.5, -59.3, -11.9, 0f, 25f, "eln-fuel-barrel-gauge", -1));
+                    shots.add(new Shot(5.0, -58.6, -16.5, 45f, 18f, "eln-fuel-tanks", -1));
+                    shots.add(new Shot(4.0, -59.4, -14.6, 0f, 28f, "eln-fuel-barrel-gauge", -1));
+                    shots.add(new Shot(-3.6, -60.0, -11.0, -90f, 8f, "eln-fuel-tank-gauge", -1));
                     // a device's screen (a battery's), opened for the player as a click would
                     shots.add(new Shot(0.5, -60, -2.5, 0f, 10f, "eln-gui-battery", -1, true, null));
                     shots.add(new Shot(0, 0, 0, 0, 0, "eln-hand-transparent", 0));
@@ -111,6 +112,8 @@ final class VisualCheck {
                     var big = Eln.transparentNodeItem.all().values().stream().skip(10).findFirst().orElseThrow();
                     sp.getInventory().setItem(0, big.newItemStack());
                     sp.getInventory().setItem(1, six.newItemStack());
+                    sp.getInventory().setItem(2, mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL_ITEM.get().getDefaultInstance());
+                    sp.getInventory().setItem(3, mods.eln.oil.logistics.FuelLogistics.STORAGE_TANK_ITEM.get().getDefaultInstance());
                     step = 2;
                 });
             }
@@ -127,7 +130,14 @@ final class VisualCheck {
         }
     }
 
-    /** Two fuel barrels joined by fuel pipes (the first pipe extracts), with a riser and a side turned off. */
+    /** Exactly amount of the liquid in the fluid store at pos (the world is kept between runs). */
+    private static void setLiquid(net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.world.level.material.Fluid fluid, int amount) {
+        if (!(level.getBlockEntity(pos) instanceof mods.eln.oil.logistics.FluidStoreEntity be)) return;
+        be.tank.drain(Integer.MAX_VALUE, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        be.tank.fill(new net.neoforged.neoforge.fluids.FluidStack(fluid, amount), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+    }
+
+    /** Two fuel barrels joined by fuel pipes (the first pipe extracts), with a riser; a storage tank and two barrels. */
     static void fuelScene(net.minecraft.server.level.ServerLevel level) {
         var pipe = mods.eln.oil.logistics.FuelLogistics.FUEL_PIPE.get().defaultBlockState();
         var barrel = mods.eln.oil.logistics.FuelLogistics.FUEL_BARREL.get().defaultBlockState();
@@ -139,19 +149,18 @@ final class VisualCheck {
         level.setBlock(new BlockPos(-5, y + 2, z), pipe, 3);
         level.setBlock(new BlockPos(-3, y, z), barrel, 3);
         level.setBlock(new BlockPos(-5, y + 3, z), barrel, 3);
-        // a column of three tanks, half full of gasoline; a barrel of water beside it (the gauge)
-        var tank = mods.eln.oil.logistics.FuelLogistics.FUEL_TANK.get().defaultBlockState();
-        for (int i = 0; i < 3; i++) level.setBlock(new BlockPos(-1, y + i, z), tank, 3);
-        var col = new mods.eln.oil.logistics.FuelTankColumn(level, new BlockPos(-1, y, z));
-        col.fill(new net.neoforged.neoforge.fluids.FluidStack(mods.eln.oil.Oil.Cut.GASOLINE.source.get(), 100000),
-            net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-        level.setBlock(new BlockPos(1, y, z), barrel, 3);
-        if (level.getBlockEntity(new BlockPos(1, y, z)) instanceof mods.eln.oil.logistics.FuelBarrelEntity w)
-            w.tank.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 20000),
-                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-        if (level.getBlockEntity(new BlockPos(-8, y, z)) instanceof mods.eln.oil.logistics.FuelBarrelEntity be)
-            be.tank.fill(new net.neoforged.neoforge.fluids.FluidStack(mods.eln.oil.Oil.CRUDE.get(), 32000),
-                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        // a storage tank (along +x from x = -1) 60 % full of gasoline, and barrels of water and crude in front of it
+        var st = mods.eln.oil.logistics.FuelLogistics.STORAGE_TANK.get();
+        st.build(level, new BlockPos(1, y, z - 1), net.minecraft.core.Direction.WEST);
+        setLiquid(level, new BlockPos(0, y, z - 1), mods.eln.oil.Oil.Cut.GASOLINE.source.get(), 3000);
+        var south = barrel.setValue(mods.eln.oil.logistics.FuelBarrelBlock.FACING, net.minecraft.core.Direction.NORTH);
+        level.setBlock(new BlockPos(3, y, z - 3), south, 3);
+        level.setBlock(new BlockPos(4, y, z - 3), south, 3);
+        setLiquid(level, new BlockPos(3, y, z - 3), net.minecraft.world.level.material.Fluids.WATER, 160);
+        setLiquid(level, new BlockPos(4, y, z - 3), mods.eln.oil.Oil.CRUDE.get(), 80);
+        setLiquid(level, new BlockPos(-8, y, z), mods.eln.oil.Oil.CRUDE.get(), 256);
+        setLiquid(level, new BlockPos(-3, y, z), mods.eln.oil.Oil.CRUDE.get(), 0);
+        setLiquid(level, new BlockPos(-5, y + 3, z), mods.eln.oil.Oil.CRUDE.get(), 0);
     }
 
     private static void next(Minecraft mc) {
