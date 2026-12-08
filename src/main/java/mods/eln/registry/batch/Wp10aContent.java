@@ -76,6 +76,8 @@ public class Wp10aContent implements ElnContent {
             LVU, 1000, lowVoltageCableDescriptor, "steamturbine50v"));
         transparentNodeItem.addDescriptor(16 + (id << 6), new mods.eln.oil.SteamGeneratorDescriptor(TR_NAME(Type.NONE, "200V Steam Turbine"),
             MVU, 4000, meduimVoltageCableDescriptor, "steamturbine200v"));
+        // the early-game boiler: iron, with its own safety valve at 5 bar (enough for the 50 V turbine), bursts at 10
+        transparentNodeItem.addDescriptor(20 + (id << 6), new mods.eln.oil.BoilerDescriptor(TR_NAME(Type.NONE, "Low Pressure Boiler"), "boiler", 10e5, 5e5));
     }
 
     /** 26.x oil: the pump (on well casing; oil lakes and water). Model: tools/models/oilpump.py. */

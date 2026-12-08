@@ -24,7 +24,9 @@ SIGNAL = _r('#4a1210', '#7a1d18', '#a32a22', '#c8392d', '#e0604f', '#f08a78')
 DRUM = _r('#24262b', '#3a3d44', '#555962', '#6f747d', '#8d929a', '#adb1b7')
 
 
-def boiler():
+def boiler(drum=None, valve=False):
+    """The boiler; DRUM recolours the drum (the iron low-pressure boiler), VALVE adds its red safety valve."""
+    DRUM_ = drum or DRUM
     cv = Canvas(16)
     # firebox: cast iron box with the fire glowing through its door
     box(cv, 1, 10, 11, 4, 3, RUBBER_BLACK, bevel=False)
@@ -35,21 +37,23 @@ def boiler():
     for x in (3, 9):
         cv.vline(x, 9, 9, SIGNAL[2]); cv.vline(x + 1, 9, 9, SIGNAL[1])
     # the drum, lying, with seam bands and rivets
-    cylinder(cv, 1, 2, 14, 8, DRUM)
+    cylinder(cv, 1, 2, 14, 8, DRUM_)
     for x in (4, 11):
         for yy in range(3, 9):
             c = cv.get(x, yy)
             if c and c[3]:
-                cv.set(x, yy, DRUM[1] if yy > 5 else DRUM[2])
+                cv.set(x, yy, DRUM_[1] if yy > 5 else DRUM_[2])
     # rivets along the seams
     for x in (4, 11):
         for yy in (4, 6):
-            cv.set(x, yy, DRUM[4])
+            cv.set(x, yy, DRUM_[4])
     # steam dome standing on the drum, outlet flange on it
-    cylinder(cv, 6, 0, 4, 4, DRUM, axis='y', round_ends=False)
+    cylinder(cv, 6, 0, 4, 4, DRUM_, axis='y', round_ends=False)
     cv.hline(5, 10, 0, STEEL[1])
     # gauge glass on the front head, water level
     cv.vline(2, 4, 7, GLASS[1]); cv.set(2, 6, GLASS[3]); cv.set(2, 7, GLASS[3])
+    if valve:   # the lever safety valve on the drum, signal red
+        cv.vline(12, 0, 2, SIGNAL[3]); cv.hline(11, 14, 0, SIGNAL[2]); cv.set(14, 1, SIGNAL[1])
     return cv
 
 
@@ -128,3 +132,9 @@ def flare_stack():
     pal = {'o': LIT[1], 'y': LIT[3], 'Y': LIT[5]}
     cv.overlay(flame, pal, 5, 0)
     return cv
+
+
+def low_pressure_boiler():
+    """The iron low-pressure boiler: the boiler with a plain iron drum and its own red safety valve."""
+    from kit import IRON
+    return boiler(IRON, valve=True)

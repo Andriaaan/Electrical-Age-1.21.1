@@ -1971,9 +1971,10 @@ public final class ElnRecipes extends ElnRecipesBase {
             'I', stack(Items.IRON_INGOT),
             'm', findItemStack("Electrical Motor"));
         addRecipe(findItemStack("200V Steam Turbine", 1),
-            "ImI",
+            "SmS",
             "IMI",
-            "IEI",
+            "SES",
+            'S', stack(mods.eln.metallurgy.Metallurgy.STEEL_INGOT.get()),
             'I', "itemRubber",
             'M', findItemStack("Advanced Machine Block"),
             'E', findItemStack("Medium Voltage Cable"),
@@ -2000,7 +2001,17 @@ public final class ElnRecipes extends ElnRecipesBase {
             'F', stack(Items.FLINT_AND_STEEL),
             'B', stack(Items.BUCKET),
             'I', stack(Items.IRON_INGOT));
+        // steam takes steel: the high-pressure boiler is steel plate; the iron boiler is the low-pressure one, which
+        // with the 50 V turbine (iron) makes steam power before steel
         addRecipe(findItemStack("Boiler", 1),
+            "IBI",
+            "ICI",
+            "ItI",
+            'B', stack(Items.BUCKET),
+            'C', stack(Items.CAULDRON),
+            't', findItemStack("Copper Thermal Cable"),
+            'I', stack(mods.eln.metallurgy.Metallurgy.STEEL_PLATE.get()));
+        addRecipe(findItemStack("Low Pressure Boiler", 1),
             "IBI",
             "ICI",
             "ItI",

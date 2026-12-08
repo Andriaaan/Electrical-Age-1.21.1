@@ -6943,5 +6943,27 @@
   "shares_texture_with": [],
   "notes": "Metallurgy machine, drawn in families/metallurgy.py.",
   "redraw": true
+ },
+ {
+  "item_id": "low_pressure_boiler",
+  "display_name": "Low Pressure Boiler",
+  "family": "oil",
+  "placeable": true,
+  "node_kind": "transparent_node",
+  "tier": null,
+  "vanilla_size": 16,
+  "schematic_scope": false,
+  "tier_cue": null,
+  "model": "boiler/boiler.obj",
+  "parts": [
+   "main"
+  ],
+  "model_texture_notes": "tools/models (procedural atlas).",
+  "appearance": "The boiler with a plain iron drum and a red lever safety valve on top.",
+  "function": "Early iron boiler with a built-in safety valve at 5 bar.",
+  "current_texture": null,
+  "shares_texture_with": [],
+  "notes": "Drawn in families/oil.py.",
+  "redraw": true
  }
 ]

@@ -18,10 +18,19 @@ import java.util.List;
  */
 public class BoilerDescriptor extends TransparentNodeDescriptor implements mods.eln.wiki.WikiInfo {
     public static final double J_PER_MB_WATER = 175, STEAM_PER_WATER = 67.5, BOIL_C = 100;
+    /** Bursts above burstPa; a built-in safety valve opens above valvePa (0: none). */
+    public final double burstPa, valvePa;
     final Obj3D obj;
 
+    /** The steel boiler: BoilerElement.BURST_PA, no valve of its own. */
     public BoilerDescriptor(String name, String model) {
+        this(name, model, BoilerElement.BURST_PA, 0);
+    }
+
+    public BoilerDescriptor(String name, String model, double burstPa, double valvePa) {
         super(name, BoilerElement.class, BoilerRender.class);
+        this.burstPa = burstPa;
+        this.valvePa = valvePa;
         obj = Eln.obj.getObj(model);
     }
 
@@ -45,15 +54,19 @@ public class BoilerDescriptor extends TransparentNodeDescriptor implements mods.
         super.addInformation(stack, player, list, adv);
         list.add(mods.eln.i18n.I18N.tr("Water in by pipe, heat in from a heater or furnace on a side, steam out by pipe"));
         list.add(mods.eln.i18n.I18N.tr("1 bucket of water + 175 kJ: 67.5 buckets of steam"));
+        if (valvePa > 0) list.add(mods.eln.i18n.I18N.tr("Safety valve at %1$ bar, bursts at %2$ bar", String.format("%.0f", valvePa / 1e5), String.format("%.0f", burstPa / 1e5)));
     }
 
     /** The mini-guide: ratings from BoilerElement, ports, how to keep it safe. */
     @Override
     public void wikiLines(List<String> lines) {
-        new Guide(lines).data()
+        Guide g = new Guide(lines).data()
             .row(tr("Boils at"), Guide.celsius(BOIL_C))
-            .row(tr("Working temperature"), tr("%1$ to %2$ (steam at 1 to 15 bar)", Guide.celsius(BOIL_C), Guide.celsius(200)))
-            .row(tr("Bursts and explodes above"), tr("%1$ bar", String.format("%.0f", BoilerElement.BURST_PA / 1e5)))
+            .row(tr("Working temperature"), valvePa > 0 ? tr("%1$ to %2$ (steam at 1 to 5 bar)", Guide.celsius(BOIL_C), Guide.celsius(150))
+                : tr("%1$ to %2$ (steam at 1 to 15 bar)", Guide.celsius(BOIL_C), Guide.celsius(200)))
+            .row(tr("Bursts and explodes above"), tr("%1$ bar", String.format("%.0f", burstPa / 1e5)));
+        if (valvePa > 0) g.row(tr("Safety valve opens at"), tr("%1$ bar", String.format("%.0f", valvePa / 1e5)));
+        g
             .row(tr("Shell breaks above"), Guide.tc(400))
             .row(tr("Steam"), tr("%1$ mB per mB of water, %2$ J per mB of water", String.format("%.1f", STEAM_PER_WATER), String.format("%.0f", J_PER_MB_WATER)))
             .connection()
@@ -62,7 +75,8 @@ public class BoilerDescriptor extends TransparentNodeDescriptor implements mods.
             .text(tr("Steam: by pipe from a port, or straight down into a steam turbine placed under it."))
             .works()
             .text(tr("Above 100 °C the heat turns water into steam. If the steam has nowhere to go, the pressure rises."))
-            .text(tr("It has no safety valve: fit a pipe safety valve on the steam line. An iron pipe works to 10 bar and bursts at 40."))
+            .text(valvePa > 0 ? tr("An iron boiler for the early game: its safety valve blows off steam above %1$ bar, enough for the 50 V steam turbine. The steel boiler works at higher pressure.", String.format("%.0f", valvePa / 1e5))
+                : tr("It has no safety valve: fit a pipe safety valve on the steam line. An iron pipe works to 10 bar and bursts at 40."))
             .text(tr("Never let it boil dry while it is being heated."));
     }
 }

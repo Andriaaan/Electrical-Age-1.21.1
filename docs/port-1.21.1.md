@@ -127,9 +127,11 @@ The boiler, the fractionating column base and segment and the flare stack have t
 
 Steel from ore: a coke oven (coal to coke) and a blast furnace (ore, coke and flux to pig iron and slag), both built
 by the player from refractory bricks around their controller, then an electric arc furnace on 200 V (pig iron to
-steel, wearing a graphite electrode). Details, numbers and NBT keys: docs/content.md, "Metallurgy".
+steel, wearing a graphite electrode). Steam machines take steel: the boiler (steel plate) and the 200 V steam
+turbine; an iron low-pressure boiler with its own safety valve keeps the 50 V steam turbine an early-game machine. The
+200 V machines keep the alloy and cables stay copper. Details, numbers and NBT keys: docs/content.md, "Metallurgy".
 GameTests `MetallurgyCases` (materials, coke oven with and without its shell, blast furnace smelting and its blower on
-50 V, arc furnace and a used-up electrode).
+50 V, arc furnace and a used-up electrode) and `oil_low_pressure_boiler_valve`.
 
 ## In-game wiki (new in this branch)
 

@@ -90,6 +90,12 @@ it once a second and stop while it is broken (GUI and Jade show how many blocks 
   turns a pig iron into a steel ingot for 100 kJ (20 s), wearing the graphite electrode by one of its 64 uses. Pig iron
   and electrodes in from the top and sides, steel out of the bottom (`ArcFurnaceElement`; NBT `progress`).
 
+Steam takes steel (decided for this branch: the original alloy stays for the 200 V machines, cables stay copper): the boiler is made of
+steel plate and the 200 V steam turbine has steel in it. The iron recipe that made the boiler now makes the low
+pressure boiler (`eln:low_pressure_boiler`, 5268: `BoilerDescriptor(name, model, burstPa, valvePa)`), the boiler with
+a built-in safety valve at 5 bar (a vent on the vessel's top, opened as `SafetyValvePart` opens) that bursts at 10 bar;
+with the 50 V steam turbine (still iron) it gives steam power before steel. The 1.12 big turbines are unchanged
+(their steel variants come in by themselves now that `c:ingots/steel` has an item).
 
 ## Entities
 

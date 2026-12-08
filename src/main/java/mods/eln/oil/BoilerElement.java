@@ -32,8 +32,10 @@ import java.util.Map;
  * BoilerDescriptor: a vessel (a fluid-core node, notes/pipes/DESIGN.md phase 2) heated through its shell, a thermal load
  * on its sides. Water comes in by pipe (the fluid capability); steam leaves by pipe, or through the dome port under it
  * straight into a turbine below (the dome pipe draws at the top of the vessel and comes down the outside), or through
- * its top port. No safety valve of its own (Baughn: pressure is real; fit a safety valve part on the line); it is
- * rated BURST_PA, above any pipe, so a sealed plant bursts a pipe first, and a boiler with nowhere to go bursts.
+ * its top port. The steel boiler has no safety valve of its own (Baughn: pressure is real; fit a safety valve part on the
+ * line); it is rated BURST_PA, above any pipe, so a sealed plant bursts a pipe first, and a boiler with nowhere to go
+ * bursts. The iron low-pressure boiler is rated far lower (desc.burstPa) and has a built-in safety valve, a vent at
+ * the top of the vessel that opens over desc.valvePa as SafetyValvePart's does.
  */
 public class BoilerElement extends TransparentNodeElement implements FluidDevice {
     final BoilerDescriptor desc;
@@ -41,6 +43,8 @@ public class BoilerElement extends TransparentNodeElement implements FluidDevice
     public final BoilerTanks tanks = new BoilerTanks();
     public static final double VOLUME = 0.008, SHELL_C = 700, SHELL_TO_WATER_K_PER_W = 0.005;
     public static final double BURST_PA = 350e5, PORT_K = 6e-11;
+    /** The built-in safety valve wide open: an iron pipe's bore, as SafetyValvePart. */
+    public static final double VALVE_K = 2e-11;
     /** The vessel (built in initialize, where the block's height is known). */
     public FluidNode vessel;
     private double[] loaded;
@@ -85,6 +89,7 @@ public class BoilerElement extends TransparentNodeElement implements FluidDevice
     @Override
     public void beforeFluidStep(double dt) {
         syncTanks();
+        for (Vent v : vents) v.open = Math.max(0, Math.min(1, (vessel.P() / desc.valvePa - 1) / 0.05));
         // the shell heats the water (EA thermal temperatures are relative to the ambient, Tref)
         double shellK = thermal.Tc + mods.eln.sim.PhysicalConstant.Tref;
         double q = (shellK - vessel.T()) / SHELL_TO_WATER_K_PER_W;
@@ -106,7 +111,7 @@ public class BoilerElement extends TransparentNodeElement implements FluidDevice
         }
         showTanks();
         // over its rating the vessel bursts: what's in it flashes (explosion strength by that energy)
-        if (vessel.P() > BURST_PA) {
+        if (vessel.P() > desc.burstPa) {
             var v = vessel;
             new mods.eln.sim.process.destruct.Failure(this).pressureVessel(
                 () -> Math.max(0, v.energy - v.mWater * Water.uLiquid(Water.TB) - v.mAir * Water.uAir(Water.T_AMBIENT)))
@@ -180,6 +185,8 @@ public class BoilerElement extends TransparentNodeElement implements FluidDevice
         } else fromTanks(tanks.water(), tanks.steam());
         showTanks();
         long pos = c.pos().asLong();
+        vents.clear();
+        if (desc.valvePa > 0) vents.add(new Vent(vessel, 1.0, VALVE_K));
         ports = List.of(new FluidPort(vessel, pos, 0, 0.97, PORT_K),    // the dome pipe's flange, underneath
             new FluidPort(vessel, pos, 1, 1.0, PORT_K));                  // the top port
         connect();

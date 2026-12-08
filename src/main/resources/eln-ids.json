@@ -1978,5 +1978,11 @@
   "display": "Electric Arc Furnace",
   "kind": "transparent_node",
   "name": "electric_arc_furnace"
+ },
+ "eln:transparent_node@5268": {
+  "descriptor": "BoilerDescriptor",
+  "display": "Low Pressure Boiler",
+  "kind": "transparent_node",
+  "name": "low_pressure_boiler"
  }
 }

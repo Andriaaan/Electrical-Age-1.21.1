@@ -33,6 +33,7 @@ public final class OilCases {
         cases.add(new Pump(true));
         cases.add(new PumpToBoiler());
         cases.add(new Boiler());
+        cases.add(new LowPressureBoilerValve());
         cases.add(new SteamTurbine());
         cases.add(new TurbineLoadDrop());
         cases.add(new TurbineRunaway());
@@ -1016,6 +1017,46 @@ public final class OilCases {
             ctx.check("oil: after the sweep, at the record's level", level(ctx, 1, 2, 0) == 2 && level(ctx, 7, 2, 2) == 2,
                 level(ctx, 1, 2, 0) + " / " + level(ctx, 7, 2, 2));
             cleanup(ctx, r);
+        }
+    }
+
+    /**
+     * The iron low-pressure boiler, sealed (nothing piped off) and heated hard (3 kW) from 155 °C: its own safety valve
+     * blows off over 5 bar, so the pressure stays well under its 10 bar burst and the boiler stands; the water it loses
+     * left through the valve.
+     */
+    static final class LowPressureBoilerValve implements TestCase {
+        mods.eln.oil.BoilerElement boiler;
+        mods.eln.sim.IProcess fire;
+        double water0, peak;
+
+        public String id() {
+            return "oil_low_pressure_boiler_valve";
+        }
+
+        public int ticks() {
+            return 800;
+        }
+
+        public void build(TestContext ctx) {
+            Wp10aCases.Layout l = new Wp10aCases.Layout(ctx, width());
+            boiler = (mods.eln.oil.BoilerElement) l.device(20 + (82 << 6), 4, 1);
+            boiler.thermal.Tc = 155 - (mods.eln.sim.PhysicalConstant.Tref - mods.eln.sim.PhysicalConstant.TCelsius);
+            boiler.fromTanks(6000, 0);
+            boiler.showTanks();
+            water0 = boiler.vessel.mWater;
+            mods.eln.Eln.simulator.addSlowProcess(fire = t -> {
+                boiler.thermal.moveEnergyTo(3000 * t);
+                peak = Math.max(peak, boiler.vessel.P());
+            });
+        }
+
+        public void measure(TestContext ctx) {
+            mods.eln.Eln.simulator.removeSlowProcess(fire);
+            ctx.line("oil: low-pressure boiler " + boiler.getWaila() + ", peak " + String.format("%.2f bar", peak / 1e5));
+            ctx.check("oil: the low-pressure boiler's valve holds it near 5 bar", peak < 6.5e5 && peak > 4.5e5, String.format("%.2f bar", peak / 1e5));
+            ctx.check("oil: the low-pressure boiler stands (no burst)", ctx.level().getBlockEntity(boiler.node.coordonate.pos()) != null && boiler.node.isAdded(), "");
+            ctx.check("oil: the valve let steam out", boiler.vessel.mWater < water0 * 0.995, boiler.vessel.mWater + " of " + water0 + " kg");
         }
     }
 }

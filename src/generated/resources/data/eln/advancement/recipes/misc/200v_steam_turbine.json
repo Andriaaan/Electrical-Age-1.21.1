@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:rubbers"
+            "items": "eln:steel_ingot"
           }
         ]
       },

@@ -1876,5 +1876,11 @@
   "current_texture": null,
   "current_size": 16,
   "model_kind": "flat+3d"
+ },
+ {
+  "item_id": "low_pressure_boiler",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat+3d"
  }
 ]
