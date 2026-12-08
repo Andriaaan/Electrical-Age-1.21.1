@@ -58,6 +58,17 @@ The pump's water also leaves by EA pipe (an outlet with ports on its sides and t
 cuts and the flare stack's input go by bucket or the fluid capability: fuel pipes, fuel barrels (256 L) and
 5000 L storage tanks (`oil/logistics/`, see docs/port-1.21.1.md) move and store them. Tests: `gametest/cases/OilCases`. The tar sand separator's list is `Eln.separatorRecipes`.
 
+## Metallurgy (`src/main/java/mods/eln/metallurgy/`)
+
+Steel for the steam machines. `Metallurgy.java` registers plain items and one block (not EA descriptors): fire clay,
+refractory brick and the refractory bricks block (the furnace shells), coke (burns 3200 ticks, twice coal; tag
+`c:coal_coke`), pig iron, slag, steel ingot and plate (`c:ingots/steel`, `c:plates/steel`) and the graphite electrode
+(64 uses in the arc furnace). Recipes (`ElnRecipes.recipeMetallurgy`): 2 clay balls, sand and gravel make 4 fire clay,
+which smelts into a refractory brick; 2x2 bricks make the block; 3 coke make an electrode; pig iron smelts into iron;
+the plate machine presses steel ingots into steel plate. Models, the blockstate and loot are hand-written in
+`src/main/resources`; icons in `tools/icons/vanilla/families/metallurgy.py`, the block texture by
+`tools/textures/refractory_bricks.py`. Tests: `gametest/cases/MetallurgyCases`.
+
 ## Entities
 
 `entity/ReplicatorEntity` (`ElnRegistry.REPLICATOR`, spawn egg `REPLICATOR_SPAWN_EGG`), plus its AI classes in

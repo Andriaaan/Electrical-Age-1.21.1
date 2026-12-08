@@ -1505,5 +1505,14 @@
   "the left or right side (its pin)": "лівий або правий бік (його контакт)",
   "the near side": "ближній бік",
   "thermal cable in on the left, out on the right": "тепловий кабель: вхід ліворуч, вихід праворуч",
-  "unlimited (creative)": "необмежена (творчий режим)"
+  "unlimited (creative)": "необмежена (творчий режим)",
+  "Refractory Bricks": "Вогнетривка цегляна кладка",
+  "Fire Clay": "Вогнетривка глина",
+  "Refractory Brick": "Вогнетривка цеглина",
+  "Coke": "Кокс",
+  "Pig Iron": "Чавун",
+  "Steel Ingot": "Сталевий зливок",
+  "Steel Plate": "Сталева пластина",
+  "Slag": "Шлак",
+  "Graphite Electrode": "Графітовий електрод"
 }

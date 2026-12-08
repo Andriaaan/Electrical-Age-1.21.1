@@ -99,6 +99,27 @@ public final class ElnRecipes extends ElnRecipesBase {
         run("recipeFuelBurnerItem", ElnRecipes::recipeFuelBurnerItem);
         run("recipeECoal", ElnRecipes::recipeECoal);
         run("recipeGridDevices", ElnRecipes::recipeGridDevices);
+        run("recipeMetallurgy", ElnRecipes::recipeMetallurgy);
+    }
+
+    /**
+     * Metallurgy materials: fire clay smelts into refractory bricks for the furnace shells, coke (from the coke oven)
+     * presses into graphite electrodes, and pig iron (from the blast furnace) remelts into iron.
+     */
+    public static void recipeMetallurgy() {
+        addShapelessRecipe(stack(mods.eln.metallurgy.Metallurgy.FIRE_CLAY.get(), 4),
+            stack(Items.CLAY_BALL), stack(Items.CLAY_BALL), stack(Blocks.SAND), stack(Blocks.GRAVEL));
+        addSmelting(mods.eln.metallurgy.Metallurgy.FIRE_CLAY.get(), 0, stack(mods.eln.metallurgy.Metallurgy.REFRACTORY_BRICK.get()));
+        addRecipe(stack(mods.eln.metallurgy.Metallurgy.REFRACTORY_BRICKS_ITEM.get()),
+            "BB",
+            "BB",
+            'B', stack(mods.eln.metallurgy.Metallurgy.REFRACTORY_BRICK.get()));
+        addRecipe(stack(mods.eln.metallurgy.Metallurgy.GRAPHITE_ELECTRODE.get()),
+            "C",
+            "C",
+            "C",
+            'C', stack(mods.eln.metallurgy.Metallurgy.COKE.get()));
+        addSmelting(mods.eln.metallurgy.Metallurgy.PIG_IRON.get(), 0, stack(Items.IRON_INGOT));
     }
 
     // ------------------------------------------------------------------ recipes (1.7.10)

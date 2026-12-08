@@ -51,5 +51,17 @@ public class ElnItemTags extends ItemTagsProvider {
                 tag(parent).addTag(tag);
             }
         }
+        // metallurgy: plain items, not EA descriptors
+        metal("ingots", "steel", mods.eln.metallurgy.Metallurgy.STEEL_INGOT.get());
+        metal("plates", "steel", mods.eln.metallurgy.Metallurgy.STEEL_PLATE.get());
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "coal_coke")))
+            .add(ResourceKey.create(Registries.ITEM, BuiltInRegistries.ITEM.getKey(mods.eln.metallurgy.Metallurgy.COKE.get())));
+    }
+
+    /** Puts {@code item} into c:{@code kind}/{@code material} and that tag into c:{@code kind}. */
+    private void metal(String kind, String material, Item item) {
+        TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", kind + "/" + material));
+        tag(tag).add(ResourceKey.create(Registries.ITEM, BuiltInRegistries.ITEM.getKey(item)));
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", kind))).addTag(tag);
     }
 }

@@ -48,6 +48,7 @@ public final class ElnGameTests {
         mods.eln.gametest.cases.OilCases.addTo(l);
         mods.eln.gametest.cases.PipeCases.addTo(l);
         mods.eln.gametest.cases.FuelLogisticsCases.addTo(l);
+        mods.eln.gametest.cases.MetallurgyCases.addTo(l);
         mods.eln.gametest.cases.CableCases.addTo(l);
         mods.eln.gametest.cases.Wp12Cases.addTo(l);
         mods.eln.gametest.cases.BurnChainCases.addTo(l);

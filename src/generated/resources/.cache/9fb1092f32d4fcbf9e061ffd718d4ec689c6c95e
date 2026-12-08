@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-07T20:59:18.75189664	Recipes
+// 1.21.1	2026-12-08T19:48:58.90286234	Recipes
 f7e7a229beb9033927a403118c24df0a08ec13aa data/eln/advancement/recipes/misc/10a_diode.json
 c0e0f374c8cf449ed8834a94f9779ca2e17b7c97 data/eln/advancement/recipes/misc/200v_active_thermal_dissipator.json
 dd78e98a84d67f1e79c9fcbe4d4e7c047fc89f9d data/eln/advancement/recipes/misc/200v_battery_charger.json
@@ -119,6 +119,7 @@ f5ed3d08a90e926020cc1aa2a0dadfe7b9f453a2 data/eln/advancement/recipes/misc/elect
 49048e537c3f98fe947247c1d349c0ddcc87f3fd data/eln/advancement/recipes/misc/energy_meter.json
 265a70060d39da25ab7045e0d1051e71f942824b data/eln/advancement/recipes/misc/experimental_transporter.json
 d9d3d2e228c162ab1b2f9abb255be71f8e1f9741 data/eln/advancement/recipes/misc/fast_electrical_drill.json
+ee4e0e96f364104edcba635c4282f51c9e6a4ac4 data/eln/advancement/recipes/misc/fire_clay.json
 0622b1628fa1495c16f22e0fb4930386b0198fa9 data/eln/advancement/recipes/misc/flare_stack.json
 fab57a39faec90b799c0152c3fe50f6e9794f78b data/eln/advancement/recipes/misc/flat_lamp_socket.json
 8f0181b3f3e4db656c0f580d29b74e1dff3460bc data/eln/advancement/recipes/misc/fluorescent_lamp_socket.json
@@ -132,6 +133,7 @@ e98a57898ad3e3f9f9e95ebc212ff2afd1988976 data/eln/advancement/recipes/misc/gas_t
 f3f23c61516b8065f01cfc1cc8d7d8c511458ea3 data/eln/advancement/recipes/misc/gas_turbine_4.json
 caff1e03915fabc7e63ac2cca7a8023fbd0da1fa data/eln/advancement/recipes/misc/generator.json
 0a3b0addefe3d77ea2f81d9e64dc4c43fe0a9e48 data/eln/advancement/recipes/misc/generator_2.json
+62e377e4a26f9b6c301cb089cd8daabbc7677005 data/eln/advancement/recipes/misc/graphite_electrode.json
 97f25862a758569ec0bf055fa71d0be2a21d0dda data/eln/advancement/recipes/misc/gray_brush.json
 6f8111f55e35758f4c3613c0e91e2d630fbcf456 data/eln/advancement/recipes/misc/green_brush.json
 1b0d25232e73702195b00d7e6dffaeba2f1b1651 data/eln/advancement/recipes/misc/ground_cable.json
@@ -213,6 +215,7 @@ e8aef9bc267af7b03d74b5cc8783ada6c32cf932 data/eln/advancement/recipes/misc/power
 136209e92541eade998046f3bb07199b341d40e6 data/eln/advancement/recipes/misc/purple_brush.json
 63b4e16db9fab6fe7041108943f37ce043b5704b data/eln/advancement/recipes/misc/red_brush.json
 e6ed64248deaa5fd5f830f66e9f5bd0c288d57c1 data/eln/advancement/recipes/misc/redstone_to_voltage_converter.json
+4f65d1565010f128e6f9209287c85c3b094d2ead data/eln/advancement/recipes/misc/refractory_bricks.json
 1db0148e2710fa7395d34ad9f25a8203f2c34aca data/eln/advancement/recipes/misc/rheostat.json
 97000d28552a2ca34817f30775a056107c27bc49 data/eln/advancement/recipes/misc/robust_lamp_socket.json
 a5c93cf861cefb123dad8c16af19cdc3a4bf3c6b data/eln/advancement/recipes/misc/sample_and_hold.json
@@ -252,10 +255,12 @@ c2c64fdf056e80c5657d6f25a6f89ce826f0db7a data/eln/advancement/recipes/misc/smelt
 5f7dfdee062152153be62bddf4533fffcaa8a9f1 data/eln/advancement/recipes/misc/smelting_cinnabar_dust.json
 451d34ca4656ce4d8606c224293a7b436b71de5f data/eln/advancement/recipes/misc/smelting_copper_dust.json
 c438ab3a312c851cab4ba1ef6495272f21eb214c data/eln/advancement/recipes/misc/smelting_deepslate_lead_ore.json
+2d0ed7f99ace2476ac078fa410e06720e75c2299 data/eln/advancement/recipes/misc/smelting_fire_clay_2.json
 822d5169d8e4d021030d057735939bb61c7eb309 data/eln/advancement/recipes/misc/smelting_gold_dust.json
 682d8a506e82036246cd707e0083a0242190abd9 data/eln/advancement/recipes/misc/smelting_iron_dust.json
 6a0960f55d6df66225b375e7b08c949638614659 data/eln/advancement/recipes/misc/smelting_lead_dust.json
 34e47a74eb19f582fdebc9b2d186439a140fa419 data/eln/advancement/recipes/misc/smelting_lead_ore.json
+04c59042c7619e8e3a0e3da6e57060186b3ef869 data/eln/advancement/recipes/misc/smelting_pig_iron.json
 c693f5d50900af6515b5168af2be9e44b89cd4db data/eln/advancement/recipes/misc/smelting_raw_lead.json
 49f06b2d17364f09a80fca062ba069c33e2114c6 data/eln/advancement/recipes/misc/smelting_raw_tungsten.json
 e52d77745f8842e6c540f1ee1f61f31f27d93b40 data/eln/advancement/recipes/misc/smelting_silicon_dust.json
@@ -445,6 +450,7 @@ ec889eb5f11cc72d58ad7ca3bb872e62d44f4621 data/eln/recipe/electrical_timer.json
 6283c5e846d325438b55ffdc344b0fe4df0e86aa data/eln/recipe/energy_meter.json
 e0734221968892c30e71c03c99048c4f991d7539 data/eln/recipe/experimental_transporter.json
 1396513aa834f5a00912a6020147c36c4679ddf4 data/eln/recipe/fast_electrical_drill.json
+ed9d0d5e90cdfcfea2618c75caadd0c491183b20 data/eln/recipe/fire_clay.json
 ef336598a702c9147054d7a65131c0b7c1d836c7 data/eln/recipe/flare_stack.json
 8c3d3529027180349401a76507d8611a3f9f8d39 data/eln/recipe/flat_lamp_socket.json
 860f358189dfb42403305821af3b3c34b0106005 data/eln/recipe/fluorescent_lamp_socket.json
@@ -458,6 +464,7 @@ c4e928905da883f05a53f4b99b192c2aab06cba9 data/eln/recipe/gas_turbine_3.json
 320c415162523e5f8401eaf839289948c592274c data/eln/recipe/gas_turbine_4.json
 03a6d2a58799cdbae45a8d2437e9f7a04ccf8ed7 data/eln/recipe/generator.json
 74e3cddbb8c4559ec6883993eae40c807ba00c6b data/eln/recipe/generator_2.json
+c6ffc60f3a78ce42978700e9a42ad0aee099d979 data/eln/recipe/graphite_electrode.json
 833a642d93a17cf240e6c9fccd2277093e1b9669 data/eln/recipe/gray_brush.json
 7f155c233a372cb34a482d7aaaa34ff65dbc14f2 data/eln/recipe/green_brush.json
 00f00773fe9ef958c65f9d59c133c4bb6d419499 data/eln/recipe/ground_cable.json
@@ -539,6 +546,7 @@ fbbbd6d8f53a740aab9c9b9723aeffe11125d5ac data/eln/recipe/power_resistor.json
 d35a51b108f30a99656c0b33a49686c148189c41 data/eln/recipe/purple_brush.json
 2c41ab26e29b898bec754a3e94aee9cbf7305222 data/eln/recipe/red_brush.json
 ba846f8dc02fc38c7e82df89d54c2801909c7ecd data/eln/recipe/redstone_to_voltage_converter.json
+3a96a853168274ef31e9ae6190bab41472365e46 data/eln/recipe/refractory_bricks.json
 c460e42e60c4df87898bc0da94d19ee9771e92ea data/eln/recipe/rheostat.json
 5272a1fd31d21086faaa5758af2c2d9c8b586f9c data/eln/recipe/robust_lamp_socket.json
 9c22bc8dac2562a92d0d28e4ba8b3bd0c2cc845b data/eln/recipe/sample_and_hold.json
@@ -578,10 +586,12 @@ be063ba25b116d6ff2d08a5e976cb81cf2dd794f data/eln/recipe/small_solar_panel.json
 91e507e7af38d3c44b03af8b4dd500c2781999ae data/eln/recipe/smelting_cinnabar_dust.json
 5c4b0a4f70c744b343383d3e355b0e110e695fbd data/eln/recipe/smelting_copper_dust.json
 f9e2bd69d449353bac8e26033f47c8c6a3f3b0ea data/eln/recipe/smelting_deepslate_lead_ore.json
+958a4bf712347414494e0b4030f9e3204dfa1d42 data/eln/recipe/smelting_fire_clay_2.json
 d077b6e3bddad1f0004654ace0cd63e06e1f8e31 data/eln/recipe/smelting_gold_dust.json
 cb36b6c9c4e9dc5322d0892e1cfdd78bf7b6d77e data/eln/recipe/smelting_iron_dust.json
 355bf1ab3536206f78acfaa1839ff97b3e3548d9 data/eln/recipe/smelting_lead_dust.json
 1d742a97e5d76b47abbf56eeadb3588521f3e60e data/eln/recipe/smelting_lead_ore.json
+0c2e4feb5b505972f0791a47570b55fe9595edf4 data/eln/recipe/smelting_pig_iron.json
 2df07903cdc3bdd6559145440d3fa91dec7c825b data/eln/recipe/smelting_raw_lead.json
 1282bad7898c082212280e70c018488a42b762c0 data/eln/recipe/smelting_raw_tungsten.json
 200d4bb42bed2ee55b87828e83f5eadf89b77613 data/eln/recipe/smelting_silicon_dust.json

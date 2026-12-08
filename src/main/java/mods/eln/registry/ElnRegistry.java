@@ -276,6 +276,7 @@ public final class ElnRegistry {
                 });
                 // the oil items (they were in no tab): tar sand, well casing, buckets, fuel pipes and barrels
                 mods.eln.oil.Oil.items().forEach(i -> out.accept(i.get()));
+                mods.eln.metallurgy.Metallurgy.items().forEach(i -> out.accept(i.get()));
             })
             .build());
         BLOCKS.register(modBus);

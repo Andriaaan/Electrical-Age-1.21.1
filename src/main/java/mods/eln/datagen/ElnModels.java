@@ -114,8 +114,9 @@ public class ElnModels implements DataProvider {
                 out.add(DataProvider.saveStable(cache, obj("variants", variants), assets.resolve("blockstates/" + name + ".json")));
                 continue;
             } else if (id.getPath().equals("crude_oil") || id.getPath().equals("reservoir_oil") || id.getPath().equals("tar_sand") || id.getPath().equals("well_casing")
-                || id.getPath().equals("fuel_pipe") || id.getPath().equals("fuel_barrel") || id.getPath().equals("storage_tank")) {
-                continue;   // oil: hand-written in src/main/resources (fluids, fuel pipe, barrel and tank)
+                || id.getPath().equals("fuel_pipe") || id.getPath().equals("fuel_barrel") || id.getPath().equals("storage_tank")
+                || id.getPath().equals("refractory_bricks")) {
+                continue;   // oil and metallurgy: hand-written in src/main/resources (fluids, fuel pipe, barrel, tank, bricks)
             } else if (b instanceof mods.eln.node.voxel.VoxelNodeBlock) {
                 // baked from its parts (client/render/VoxelModel: the eln:voxel_node geometry loader)
                 out.add(DataProvider.saveStable(cache, obj("variants", obj("", obj("model", "eln:block/voxel_node"))), assets.resolve("blockstates/" + name + ".json")));

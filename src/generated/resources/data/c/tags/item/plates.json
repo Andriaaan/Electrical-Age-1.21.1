@@ -6,6 +6,7 @@
     "#c:plates/lead",
     "#c:plates/silicon",
     "#c:plates/alloy",
-    "#c:plates/coal"
+    "#c:plates/coal",
+    "#c:plates/steel"
   ]
 }

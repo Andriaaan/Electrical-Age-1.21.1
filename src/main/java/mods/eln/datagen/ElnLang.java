@@ -124,6 +124,15 @@ public class ElnLang extends LanguageProvider {
         add("block.eln.fuel_pipe", "Fuel Pipe");
         add("block.eln.fuel_barrel", "Fuel Barrel");
         add("block.eln.storage_tank", "Storage Tank");
+        add("block.eln.refractory_bricks", "Refractory Bricks");
+        add("item.eln.fire_clay", "Fire Clay");
+        add("item.eln.refractory_brick", "Refractory Brick");
+        add("item.eln.coke", "Coke");
+        add("item.eln.pig_iron", "Pig Iron");
+        add("item.eln.steel_ingot", "Steel Ingot");
+        add("item.eln.steel_plate", "Steel Plate");
+        add("item.eln.slag", "Slag");
+        add("item.eln.graphite_electrode", "Graphite Electrode");
         add("fluid.eln.steam", "Steam");
         add("fluid_type.eln.steam", "Steam");
         for (var c : mods.eln.oil.Oil.Cut.values()) {

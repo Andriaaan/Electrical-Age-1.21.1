@@ -162,6 +162,8 @@ public final class ElnMachineRecipes {
             findItemStack("Alloy Plate"), 1.0 * f));
 
         add(plateMachineRecipes, new Recipe(new ItemStack(Items.IRON_INGOT, plateConversionRatio), findItemStack("Iron Plate"), 1.0 * f));
+        add(plateMachineRecipes, new Recipe(new ItemStack(mods.eln.metallurgy.Metallurgy.STEEL_INGOT.get(), plateConversionRatio),
+            new ItemStack(mods.eln.metallurgy.Metallurgy.STEEL_PLATE.get()), 1.5 * f));
 
         add(plateMachineRecipes, new Recipe(new ItemStack(Items.GOLD_INGOT, plateConversionRatio), findItemStack("Gold Plate"), 1.0 * f));
 

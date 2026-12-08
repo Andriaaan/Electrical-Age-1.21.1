@@ -1810,5 +1810,53 @@
   "current_texture": null,
   "current_size": 16,
   "model_kind": "flat+3d"
+ },
+ {
+  "item_id": "steel_ingot",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat"
+ },
+ {
+  "item_id": "steel_plate",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat"
+ },
+ {
+  "item_id": "pig_iron",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat"
+ },
+ {
+  "item_id": "slag",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat"
+ },
+ {
+  "item_id": "coke",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat"
+ },
+ {
+  "item_id": "fire_clay",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat"
+ },
+ {
+  "item_id": "refractory_brick",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat"
+ },
+ {
+  "item_id": "graphite_electrode",
+  "current_texture": null,
+  "current_size": 16,
+  "model_kind": "flat"
  }
 ]
