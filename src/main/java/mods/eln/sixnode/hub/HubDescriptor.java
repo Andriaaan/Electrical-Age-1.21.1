@@ -1,5 +1,6 @@
 package mods.eln.sixnode.hub;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 
@@ -19,7 +20,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class HubDescriptor extends SixNodeDescriptor {
+public class HubDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
     Obj3DPart main;
@@ -82,5 +83,15 @@ public class HubDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return LRDU.Up;
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Voltage"), tr("that of the cables in its slots"))
+            .connection()
+            .text(tr("Four sides, one cable slot each: put a cable in a side's slot to connect that side."))
+            .works()
+            .text(tr("In its window choose which sides are joined to each other: two lines can cross on one block without touching."));
     }
 }

@@ -1,5 +1,8 @@
 package mods.eln.sixnode.modbusrtu;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -13,7 +16,7 @@ import mods.eln.wiki.Data;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-public class ModbusRtuDescriptor extends SixNodeDescriptor {
+public class ModbusRtuDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
     Obj3DPart main, door, led_power, led_activity, led_error, display;
@@ -99,5 +102,15 @@ public class ModbusRtuDescriptor extends SixNodeDescriptor {
                 display.draw();
             }
         }
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .signal()
+            .connection()
+            .text(tr("Signal inputs and outputs on all four sides; set each side in its window."))
+            .works()
+            .text(tr("Lets an outside program read and drive signals over Modbus TCP. Enable Modbus in the config first."));
     }
 }

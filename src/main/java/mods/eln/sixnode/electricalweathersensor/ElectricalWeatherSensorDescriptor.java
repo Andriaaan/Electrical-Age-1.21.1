@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalweathersensor;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.UtilsClient;
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalWeatherSensorDescriptor extends SixNodeDescriptor {
+public class ElectricalWeatherSensorDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3DPart main;
     public float[] pinDistance;
@@ -78,5 +79,18 @@ public class ElectricalWeatherSensorDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).right();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Clear"), Utils.plotVolt(0))
+            .row(tr("Rain"), Utils.plotVolt(mods.eln.Eln.SVU / 2))
+            .row(tr("Storm"), Utils.plotVolt(mods.eln.Eln.SVU))
+            .connection()
+            .sides()
+            .row(tr("Signal output"), Guide.near())
+            .works()
+            .text(tr("Outputs the weather as a signal."));
     }
 }

@@ -1,6 +1,7 @@
 package mods.eln.sixnode.electricaldatalogger;
 
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalDataLoggerDescriptor extends SixNodeDescriptor {
+public class ElectricalDataLoggerDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
     Obj3DPart main, led, reflection;
@@ -149,5 +150,18 @@ public class ElectricalDataLoggerDescriptor extends SixNodeDescriptor {
         } else {
             return front;
         }
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .signal()
+            .row(tr("Memory"), tr("256 points"))
+            .connection()
+            .sides()
+            .row(tr("Signal input"), onFloor ? Guide.far() : Guide.near())
+            .works()
+            .text(tr("Plots the input signal over time on its screen. In its window set the sampling period and the scale (voltage, current, power, temperature or percent)."))
+            .text(tr("With paper in its slot it can print the plot."));
     }
 }

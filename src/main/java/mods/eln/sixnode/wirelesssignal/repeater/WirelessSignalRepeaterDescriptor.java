@@ -1,5 +1,8 @@
 package mods.eln.sixnode.wirelesssignal.repeater;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.UtilsClient;
@@ -15,7 +18,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-public class WirelessSignalRepeaterDescriptor extends SixNodeDescriptor {
+public class WirelessSignalRepeaterDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public int range;
     private Obj3D obj;
@@ -73,5 +76,15 @@ public class WirelessSignalRepeaterDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Range"), tr("%1$ blocks", range))
+            .connection()
+            .text(tr("No cables."))
+            .works()
+            .text(tr("Passes on the wireless signals it receives, so they reach further."));
     }
 }

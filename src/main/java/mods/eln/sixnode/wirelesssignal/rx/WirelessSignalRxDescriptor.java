@@ -1,5 +1,8 @@
 package mods.eln.sixnode.wirelesssignal.rx;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.UtilsClient;
@@ -12,7 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-public class WirelessSignalRxDescriptor extends SixNodeDescriptor {
+public class WirelessSignalRxDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     Obj3DPart main, led;
@@ -67,5 +70,16 @@ public class WirelessSignalRxDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal output"), Guide.near())
+            .works()
+            .text(tr("Outputs the signal of the transmitters on its channel; with several, its window chooses how they combine (largest, smallest or toggle)."));
     }
 }

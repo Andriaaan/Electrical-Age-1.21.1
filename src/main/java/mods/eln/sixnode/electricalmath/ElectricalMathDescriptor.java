@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.Collections;
 import java.util.List;
+import mods.eln.wiki.Guide;
 
 import static mods.eln.i18n.I18N.tr;
 
@@ -105,6 +106,16 @@ public class ElectricalMathDescriptor extends SixNodeDescriptor implements mods.
     /** The expression language, as the 1.12 wiki listed it. */
     @Override
     public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .signal()
+            .row(tr("Inputs"), "A, B, C")
+            .connection()
+            .sides()
+            .row(tr("Signal output"), Guide.far())
+            .text(tr("Inputs: B on the near side, A and C on the left and right (the letters on its face); unused inputs can be turned off in its window."))
+            .works()
+            .text(tr("Write an equation of A, B and C in its window; the output follows it. Complex equations need a redstone dust in its slot."));
+        lines.add(Guide.HEAD + tr("Equations"));
         lines.add(tr("Applicable mathematical operators:"));
         lines.add("  + - * / > <");
         lines.add(tr("Applicable boolean operators:"));

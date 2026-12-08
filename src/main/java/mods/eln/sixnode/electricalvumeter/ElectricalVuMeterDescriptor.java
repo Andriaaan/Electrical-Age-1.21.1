@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalvumeter;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -19,7 +20,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalVuMeterDescriptor extends SixNodeDescriptor {
+public class ElectricalVuMeterDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
 
@@ -115,5 +116,16 @@ public class ElectricalVuMeterDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal input"), Guide.near())
+            .works()
+            .text(onOffOnly ? tr("The LED lights while the signal is high.") : tr("The needle shows the signal level."));
     }
 }

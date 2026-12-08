@@ -29,7 +29,7 @@ import java.io.DataOutputStream
 import java.io.IOException
 
 class ElectricalFuseHolderDescriptor(name: String, obj: Obj3D) :
-    SixNodeDescriptor(name, ElectricalFuseHolderElement::class.java, null) {
+    SixNodeDescriptor(name, ElectricalFuseHolderElement::class.java, null), mods.eln.wiki.WikiInfo {
     private val case = obj.getPart("Case")
     private val fuse = obj.getPart("Fuse")
     private val fuseType = obj.getPart("FuseType")
@@ -81,6 +81,16 @@ class ElectricalFuseHolderDescriptor(name: String, obj: Obj3D) :
 
     override fun getFrontFromPlace(side: Direction, player: Player) =
         super.getFrontFromPlace(side, player).inverse()
+
+    override fun wikiLines(lines: MutableList<String>) {
+        mods.eln.wiki.Guide(lines).data()
+            .row(I18N.tr("Melts at"), I18N.tr("about 1.08 x the nominal current of the fuse's cable"))
+            .connection()
+            .sides()
+            .text(I18N.tr("Line in and out: the far and near sides. Put a fuse of the line's cable in it; it connects only with that cable."))
+            .works()
+            .text(I18N.tr("The fuse melts when the current stays too high, before the cable burns. Replace it with a new one; a breaker trips a little earlier and can be switched back on."))
+    }
 }
 
 class ElectricalFuseHolderElement(sixNode: SixNode, side: Direction, descriptor: SixNodeDescriptor) :

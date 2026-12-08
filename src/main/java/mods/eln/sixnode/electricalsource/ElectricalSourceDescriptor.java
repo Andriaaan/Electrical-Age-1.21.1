@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalsource;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalSourceDescriptor extends SixNodeDescriptor {
+public class ElectricalSourceDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     private Obj3DPart main;
@@ -96,5 +97,16 @@ public class ElectricalSourceDescriptor extends SixNodeDescriptor {
         } else {
             return super.getFrontFromPlace(side, player);
         }
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Internal resistance"), Utils.plotOhm(mods.eln.registry.ElnDeviceRegistry.lowVoltageCableDescriptor.electricalRs))
+            .row(tr("Power"), tr("unlimited (creative)"))
+            .connection()
+            .text(tr("Any side; the other pole is the ground."))
+            .works()
+            .text(tr("Set the voltage in its window. It holds that voltage whatever the load: use it to test circuits."));
     }
 }

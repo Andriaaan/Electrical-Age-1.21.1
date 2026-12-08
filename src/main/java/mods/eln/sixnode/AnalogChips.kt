@@ -36,7 +36,7 @@ import java.io.IOException
 open class AnalogChipDescriptor(name: String, obj: Obj3D?, functionName: String,
                                 functionClass: Class<out AnalogFunction>,
                                 elementClass: Class<out AnalogChipElement>, renderClass: Class<*>?) :
-    SixNodeDescriptor(name, elementClass, renderClass) {
+    SixNodeDescriptor(name, elementClass, renderClass), mods.eln.wiki.WikiInfo {
     private val case = obj?.getPart("Case")
     private val top = obj?.getPart(functionName)
     private val pins = arrayOfNulls<Obj3D.Obj3DPart>(4)
@@ -86,6 +86,21 @@ open class AnalogChipDescriptor(name: String, obj: Obj3D?, functionName: String,
     override fun addInformation(itemStack: ItemStack?, entityPlayer: Player?, list: MutableList<String>?, par4: Boolean) {
         super.addInformation(itemStack, entityPlayer, list, par4)
         if (list != null) function.infos.split("\n").forEach { list.add(it) }
+    }
+
+    override fun wikiLines(lines: MutableList<String>) {
+        val g = mods.eln.wiki.Guide(lines).data()
+            .signal()
+            .row(I18N.tr("Inputs"), function.inputCount.toString())
+            .connection()
+            .sides()
+            .text(I18N.tr("Output: the left or right side, where the output pin is."))
+        if (function.inputCount >= 1) g.text(I18N.tr("Input 1: the side opposite the output."))
+        if (function.inputCount >= 2) g.text(I18N.tr("Input 2: the near side."))
+        if (function.inputCount >= 3) g.text(I18N.tr("Input 3: the far side."))
+        g.text(I18N.tr("Unused inputs can stay unconnected."))
+            .works()
+        function.infos.split("\n").joinToString(" ").let { g.text(it) }
     }
 }
 

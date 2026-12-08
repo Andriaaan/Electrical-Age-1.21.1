@@ -1,5 +1,8 @@
 package mods.eln.sixnode.energymeter;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -14,7 +17,7 @@ import mods.eln.wiki.Data;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-public class EnergyMeterDescriptor extends SixNodeDescriptor {
+public class EnergyMeterDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     public Obj3DPart base, powerDisk, energySignWheel, timeUnitWheel, energyUnitWheel;
@@ -199,5 +202,17 @@ public class EnergyMeterDescriptor extends SixNodeDescriptor {
             }
         }
         // UtilsClient.enableCulling();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Voltage"), tr("any"))
+            .connection()
+            .sides()
+            .text(tr("Line in and out: the far and near sides; it counts energy flowing from its red side to its blue side."))
+            .works()
+            .text(tr("Counts energy and time on its wheels. In prepay mode set an amount of energy: the contact opens when it runs out."))
+            .text(tr("A password in its window keeps others from changing it."));
     }
 }

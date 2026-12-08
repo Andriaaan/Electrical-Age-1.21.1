@@ -150,14 +150,18 @@ side takes power, heat, signals, fluids) and "How it works". The values are read
 elements' constants, so they follow the balance. All 64 machine (transparent node) descriptors have one, as do the
 fuel pipe, barrel and storage tank, the lamps (bulbs and tubes), lamp sockets, lamp supplies, emergency lamps,
 relays and the electrical, signal, ground and thermal cables (cables: voltage, current, loss per block, the voltage and
-power they burn out at; relays: the gate's 0.7/0.3 x signal thresholds). Other six-node parts (sensors, chips, fuses...)
-do not have one yet. GameTest `wiki_machine_guides` checks each machine and each of those parts has a guide with data
-and connections and no placeholder left.
+power they burn out at; relays: the gate's 0.7/0.3 x signal thresholds), and every other six-node part: switches,
+breakers, fuse holders, diodes, resistors, capacitors, inductors, energy meters, hubs, sockets, chargers, sensors,
+logic and analog chips, the signal processor, timers, redstone converters, wireless parts, the scanner and the rest
+(signal parts: the 0..50 V signal range and the logic levels, low up to 0.2 x and high from 0.6 x the signal voltage).
+Six-node sides are named as the player places the part (far, near, left, right; on a wall far is the top), worked out
+from each descriptor's `getFrontFromPlace` and its element's connection sides. GameTest `wiki_machine_guides` checks
+each machine and each visible six-node part and lamp has a guide with data and connections and no placeholder left.
 
 Lamps showed a lifetime of 0 h: `serverNominalLife` was only set by config sharing, which this port never sends, and
 1.12 filled it with seconds under an "h" label. It now starts from the lamp's own life, in hours. Shots
 `eln-wiki-boiler`, `eln-wiki-boiler-guide`, `eln-wiki-pipe-guide`, `eln-wiki-cable-guide`, `eln-wiki-relay-guide`,
-`eln-wiki-lamp-guide`.
+`eln-wiki-lamp-guide`, `eln-wiki-chip-guide`, `eln-wiki-sensor-guide`.
 
 ## GameTests
 

@@ -1,5 +1,6 @@
 package mods.eln.sixnode.TreeResinCollector;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 
@@ -17,7 +18,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class TreeResinCollectorDescriptor extends SixNodeDescriptor {
+public class TreeResinCollectorDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     private Obj3DPart main, fill;
@@ -95,5 +96,17 @@ public class TreeResinCollectorDescriptor extends SixNodeDescriptor {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Power"), tr("none needed"))
+            .row(tr("Needs"), tr("a tree trunk with at least 4 leaf blocks around it"))
+            .connection()
+            .text(tr("Place it on the side of a tree trunk (wood logs). It has no cable connections."))
+            .works()
+            .text(tr("Resin builds up over time; right-click the collector to take it."))
+            .text(tr("A taller trunk gives more resin; several collectors on one tree share it."));
     }
 }

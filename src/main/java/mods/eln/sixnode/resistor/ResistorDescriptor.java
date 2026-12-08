@@ -1,5 +1,8 @@
 package mods.eln.sixnode.resistor;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -21,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Created by svein on 05/08/15.
  */
-public class ResistorDescriptor extends SixNodeDescriptor {
+public class ResistorDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public final boolean isRheostat;
     public double thermalCoolLimit = -100;
@@ -111,5 +114,20 @@ public class ResistorDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).left();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .row(tr("Resistance"), tr("set by the core in its slot"))
+            .overheats(thermalWarmLimit)
+            .connection()
+            .sides()
+            .text(tr("Line in and out: the far and near sides."));
+        if (isRheostat) g.row(tr("Control signal"), tr("the left or right side (its pin)"));
+        g.works()
+            .text(isRheostat ? tr("The control signal sets the resistance between zero and the core's value.")
+                : tempCoef != 0 ? tr("Its resistance changes with its temperature: use it as a thermistor.")
+                : tr("Limits the current and turns power into heat."));
     }
 }

@@ -1,6 +1,9 @@
 package mods.eln.sixnode.electricalwatch;
 
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.*;
@@ -12,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.Locale;
 
-public class ElectricalWatchDescriptor extends SixNodeDescriptor {
+public class ElectricalWatchDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3DPart base, cHour, cMin; //Analog
     private Obj3DPart digits[] = new Obj3DPart[4]; //Digital
@@ -122,5 +125,15 @@ public class ElectricalWatchDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).left();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Power"), tr("a battery in its slot"))
+            .connection()
+            .text(tr("No cables: it works on its own."))
+            .works()
+            .text(tr("Shows the time of day while its battery lasts."));
     }
 }

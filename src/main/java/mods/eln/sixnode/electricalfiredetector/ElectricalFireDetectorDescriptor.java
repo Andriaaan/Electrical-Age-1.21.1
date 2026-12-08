@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalfiredetector;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -17,7 +18,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalFireDetectorDescriptor extends SixNodeDescriptor {
+public class ElectricalFireDetectorDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3DPart detector;
     private Obj3DPart led;
@@ -94,5 +95,25 @@ public class ElectricalFireDetectorDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).right();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .row(tr("Range"), tr("%1$ blocks", (int) maxRange));
+        if (batteryPowered) {
+            g.row(tr("Power"), tr("a battery in its slot"))
+                .connection()
+                .text(tr("No cables: it works on its own."))
+                .works()
+                .text(tr("Buzzes when it sees fire in range."));
+        } else {
+            g.signal()
+                .connection()
+                .sides()
+                .row(tr("Signal output"), Guide.near())
+                .works()
+                .text(tr("The output goes high when it sees fire in range."));
+        }
     }
 }

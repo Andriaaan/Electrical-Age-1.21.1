@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricaltimeout;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalTimeoutDescriptor extends SixNodeDescriptor {
+public class ElectricalTimeoutDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     Obj3D obj;
     Obj3DPart main, rot, led;
@@ -90,5 +91,16 @@ public class ElectricalTimeoutDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).right();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .logicLevels()
+            .connection()
+            .sides()
+            .text(tr("Signal input and output: the left and right sides, opposite each other (the input pin and the output pin on the model)."))
+            .works()
+            .text(tr("A high input sets the output high for the time set in its window; a new pulse restarts the time."));
     }
 }

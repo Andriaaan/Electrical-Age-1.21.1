@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricallightsensor;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.Eln;
@@ -16,7 +17,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalLightSensorDescriptor extends SixNodeDescriptor {
+public class ElectricalLightSensorDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3DPart main;
     public boolean dayLightOnly;
@@ -77,5 +78,17 @@ public class ElectricalLightSensorDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).right();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal output"), Guide.near())
+            .works()
+            .text(dayLightOnly ? tr("Follows daylight only: 0 at night, full signal at noon in the open sky.")
+                : tr("Follows the light level at its block, from lamps and torches as well as daylight."));
     }
 }

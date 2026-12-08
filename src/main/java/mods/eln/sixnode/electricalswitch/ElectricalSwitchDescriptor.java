@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalswitch;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -24,7 +25,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalSwitchDescriptor extends SixNodeDescriptor {
+public class ElectricalSwitchDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public float speed = 1f;
     float alphaOn, alphaOff;
@@ -203,5 +204,19 @@ public class ElectricalSwitchDescriptor extends SixNodeDescriptor {
         } else {
             return super.getFrontFromPlace(side, player).inverse();
         }
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .voltage(nominalVoltage);
+        if (!signalSwitch) g.row(tr("Highest current"), Utils.plotAmpere(nominalPower / nominalVoltage));
+        g.burnsOut(nominalVoltage)
+            .connection()
+            .sides()
+            .text(tr("Line in and out: the far and near sides."))
+            .works()
+            .text(tr("Right-click to open or close the circuit."));
+        if (!signalSwitch) g.text(tr("Use a switch of the line's voltage: a low voltage switch on a higher voltage line burns out."));
     }
 }

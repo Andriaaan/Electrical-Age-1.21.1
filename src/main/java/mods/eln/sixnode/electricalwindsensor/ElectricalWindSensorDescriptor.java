@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalwindsensor;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.UtilsClient;
@@ -17,7 +18,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalWindSensorDescriptor extends SixNodeDescriptor {
+public class ElectricalWindSensorDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3DPart baseWall, baseGround, anemometer;
 
@@ -100,5 +101,17 @@ public class ElectricalWindSensorDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).right();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Full signal at"), tr("%1$ m/s of wind", Utils.plotValue(windMax).trim()))
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal output"), Guide.near())
+            .works()
+            .text(tr("Outputs the wind speed as a signal; wind is stronger high up."));
     }
 }

@@ -1,6 +1,7 @@
 package mods.eln.sixnode.electricalentitysensor;
 
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.item.EntitySensorFilterDescriptor;
@@ -17,7 +18,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalEntitySensorDescriptor extends SixNodeDescriptor {
+public class ElectricalEntitySensorDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     boolean useEntitySpeed = true;
     double speedFactor = 1 / 0.10;
@@ -83,5 +84,17 @@ public class ElectricalEntitySensorDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).right();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Range"), tr("%1$ blocks", (int) maxRange))
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal output"), Guide.near())
+            .works()
+            .text(tr("The output rises when entities move in range. A filter in its slot limits it to players, animals or monsters."));
     }
 }

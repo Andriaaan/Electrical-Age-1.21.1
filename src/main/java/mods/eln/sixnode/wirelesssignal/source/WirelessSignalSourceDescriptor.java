@@ -1,5 +1,8 @@
 package mods.eln.sixnode.wirelesssignal.source;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.gl.GL11;
 
 
@@ -11,7 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-public class WirelessSignalSourceDescriptor extends SixNodeDescriptor {
+public class WirelessSignalSourceDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     int range;
     public boolean autoReset;
@@ -52,5 +55,15 @@ public class WirelessSignalSourceDescriptor extends SixNodeDescriptor {
         GL11.glScalef(1.5f, 1.5f, 1.5f);
         draw(0f, 1f, null);
 
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Range"), tr("%1$ blocks", range))
+            .connection()
+            .text(tr("No cables."))
+            .works()
+            .text(autoReset ? tr("Press it to send a short high pulse on its channel.") : tr("Right-click to switch the signal on its channel on or off."));
     }
 }

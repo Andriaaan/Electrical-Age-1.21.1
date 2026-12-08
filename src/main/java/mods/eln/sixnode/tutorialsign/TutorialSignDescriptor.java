@@ -1,5 +1,8 @@
 package mods.eln.sixnode.tutorialsign;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -11,7 +14,7 @@ import mods.eln.misc.VoltageLevelColor;
 import mods.eln.node.six.SixNodeDescriptor;
 import net.minecraft.world.item.ItemStack;
 
-public class TutorialSignDescriptor extends SixNodeDescriptor {
+public class TutorialSignDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     private Obj3DPart main, light, halo;
@@ -73,5 +76,15 @@ public class TutorialSignDescriptor extends SixNodeDescriptor {
     public void drawItem(boolean entity) {
         draw(1f);
 
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Power"), tr("none needed"))
+            .connection()
+            .text(tr("No cables."))
+            .works()
+            .text(tr("Shows a text when a player comes close; set the text in its window."));
     }
 }

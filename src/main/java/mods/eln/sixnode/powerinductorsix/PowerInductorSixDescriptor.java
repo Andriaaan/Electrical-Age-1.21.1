@@ -1,5 +1,8 @@
 package mods.eln.sixnode.powerinductorsix;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.UtilsClient;
@@ -23,7 +26,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
-public class PowerInductorSixDescriptor extends SixNodeDescriptor {
+public class PowerInductorSixDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     Obj3DPart InductorBaseExtention, InductorCables, InductorCore, Base;
@@ -105,5 +108,16 @@ public class PowerInductorSixDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).left();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Inductance"), tr("set by the cable turns and the core in its slots"))
+            .connection()
+            .sides()
+            .text(tr("Line in and out: the far and near sides."))
+            .works()
+            .text(tr("Resists changes of current: use it to filter a line."));
     }
 }

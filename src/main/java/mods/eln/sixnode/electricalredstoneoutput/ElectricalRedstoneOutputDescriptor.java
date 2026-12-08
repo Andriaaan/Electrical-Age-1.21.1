@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalredstoneoutput;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -17,7 +18,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalRedstoneOutputDescriptor extends SixNodeDescriptor {
+public class ElectricalRedstoneOutputDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public float[] pinDistance;
 
@@ -76,5 +77,16 @@ public class ElectricalRedstoneOutputDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).right();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal input"), Guide.near())
+            .works()
+            .text(tr("Turns the input signal into redstone power (0-15) on its block: full signal gives 15."));
     }
 }

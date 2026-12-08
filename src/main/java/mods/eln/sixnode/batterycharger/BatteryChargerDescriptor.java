@@ -1,5 +1,6 @@
 package mods.eln.sixnode.batterycharger;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.UtilsClient;
 
 import mods.eln.gl.GL11;
@@ -20,7 +21,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class BatteryChargerDescriptor extends SixNodeDescriptor {
+public class BatteryChargerDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     Obj3DPart main;
@@ -118,5 +119,18 @@ public class BatteryChargerDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .voltage(nominalVoltage)
+            .power(nominalPower)
+            .burnsOut(nominalVoltage)
+            .connection()
+            .sides()
+            .row(tr("Power input"), Guide.near())
+            .works()
+            .text(tr("Put flashlights, X-ray scanners, portable batteries and other electrical items in its slots; it charges them from the line."));
     }
 }

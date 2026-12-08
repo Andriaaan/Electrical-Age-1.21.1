@@ -57,6 +57,30 @@ public final class Guide {
         return row(tr("Nominal power"), Utils.plotPower(p));
     }
 
+    /** A signal part's voltage range, 0 .. SVU. */
+    public Guide signal() {
+        return row(tr("Signal range"), "0 – " + Utils.plotVolt(mods.eln.Eln.SVU).trim());
+    }
+
+    /** The logic levels every signal input reads (LogicFunction: low at or below 0.2 SVU, high at or above 0.6 SVU). */
+    public Guide logicLevels() {
+        return row(tr("Logic levels"), tr("low up to %1$, high from %2$", Utils.plotVolt(mods.eln.Eln.SVU * 0.2).trim(),
+            Utils.plotVolt(mods.eln.Eln.SVU * 0.6).trim()));
+    }
+
+    /** How a six-node part's sides are named in its guide: as the player places it. */
+    public Guide sides() {
+        return text(tr("Sides are named as you place the part: far (away from you), near (towards you), left and right; on a wall, far is the top and near the bottom."));
+    }
+
+    public static String far() {
+        return tr("the far side");
+    }
+
+    public static String near() {
+        return tr("the near side");
+    }
+
     /** The watchdog's trip voltage for a nominal u. */
     public Guide burnsOut(double u) {
         return row(tr("Burns out above"), Utils.plotVolt(u * U_TRIP));

@@ -1,5 +1,8 @@
 package mods.eln.sixnode.wirelesssignal.tx;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.Direction;
@@ -13,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-public class WirelessSignalTxDescriptor extends SixNodeDescriptor {
+public class WirelessSignalTxDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     Obj3DPart main;
@@ -65,5 +68,17 @@ public class WirelessSignalTxDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Range"), tr("%1$ blocks", range))
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal input"), Guide.near())
+            .works()
+            .text(tr("Sends its input signal on the channel set in its window to the receivers in range."));
     }
 }

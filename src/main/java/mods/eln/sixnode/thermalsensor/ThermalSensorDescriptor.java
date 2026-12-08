@@ -1,5 +1,6 @@
 package mods.eln.sixnode.thermalsensor;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.Direction;
 import mods.eln.misc.LRDU;
 import mods.eln.misc.Obj3D;
@@ -15,7 +16,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ThermalSensorDescriptor extends SixNodeDescriptor {
+public class ThermalSensorDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public boolean temperatureOnly;
 
@@ -65,5 +66,23 @@ public class ThermalSensorDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal output"), Guide.near());
+        if (temperatureOnly) {
+            g.row(tr("Measured cable"), Guide.far())
+                .works()
+                .text(tr("Outputs the temperature of the cable, scaled to the signal range between the minimum and maximum set in its window."));
+        } else {
+            g.row(tr("Measured line"), tr("thermal cable in on the left, out on the right"))
+                .works()
+                .text(tr("Outputs the temperature or the heat flow of the thermal line, scaled to the signal range between the minimum and maximum set in its window."));
+        }
     }
 }

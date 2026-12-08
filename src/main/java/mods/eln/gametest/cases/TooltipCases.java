@@ -61,7 +61,7 @@ public final class TooltipCases {
             }
             ctx.check("wiki machine guides: " + n + " machines, each with data and connections", bad.isEmpty() && n > 40,
                 String.join("; ", bad));
-            // lamps, lamp sockets and supplies, relays and cables (six-node parts and the lamp items)
+            // every six-node part (cables, sensors, chips, switches, ...) and the lamp items
             List<Object> parts = new ArrayList<>();
             for (var e : mods.eln.Eln.sixNodeItem.all().entrySet())
                 if (!mods.eln.Eln.sixNodeItem.isHidden(e.getKey())) parts.add(e.getValue());
@@ -70,14 +70,7 @@ public final class TooltipCases {
             List<String> badParts = new ArrayList<>();
             int m = 0;
             for (Object d : parts) {
-                boolean wanted = d instanceof mods.eln.sixnode.electricalcable.ElectricalCableDescriptor
-                    || d instanceof mods.eln.sixnode.thermalcable.ThermalCableDescriptor
-                    || d instanceof mods.eln.sixnode.groundcable.GroundCableDescriptor
-                    || d instanceof mods.eln.sixnode.electricalrelay.ElectricalRelayDescriptor
-                    || d instanceof mods.eln.sixnode.lampsocket.LampSocketDescriptor
-                    || d instanceof mods.eln.sixnode.lampsupply.LampSupplyDescriptor
-                    || d instanceof mods.eln.sixnode.EmergencyLampDescriptor
-                    || d instanceof mods.eln.item.LampDescriptor;
+                boolean wanted = d instanceof mods.eln.node.six.SixNodeDescriptor || d instanceof mods.eln.item.LampDescriptor;
                 if (!wanted) continue;
                 String name = d instanceof mods.eln.generic.GenericItemBlockUsingDamageDescriptor g ? g.name
                     : ((mods.eln.generic.GenericItemUsingDamageDescriptor) d).name;
@@ -95,7 +88,7 @@ public final class TooltipCases {
                     if (l.startsWith("• Lifetime: 0 h")) badParts.add(name + ": no lifetime");   // (1.12: config sharing only)
                 }
             }
-            ctx.check("wiki part guides: " + m + " lamps, relays and cables, each with data and connections", badParts.isEmpty() && m > 20,
+            ctx.check("wiki part guides: " + m + " six-node parts and lamps, each with data and connections", badParts.isEmpty() && m > 100,
                 String.join("; ", badParts));
         }
     }

@@ -1,5 +1,6 @@
 package mods.eln.sixnode.diode;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.IFunction;
@@ -22,7 +23,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class DiodeDescriptor extends SixNodeDescriptor {
+public class DiodeDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3DPart base;
     private Obj3DPart diodeCables;
@@ -117,5 +118,19 @@ public class DiodeDescriptor extends SixNodeDescriptor {
         if (base != null) base.draw();
         if (diodeCables != null) diodeCables.draw();
         if (diodeCore != null) diodeCore.draw();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Rated current"), mods.eln.misc.Utils.plotAmpere(stdI))
+            .row(tr("Forward voltage drop"), mods.eln.misc.Utils.plotVolt(stdU))
+            .text(tr("Overheats when it carries more than its rated current for long."))
+            .connection()
+            .sides()
+            .row(tr("Anode (+)"), Guide.far())
+            .row(tr("Cathode (-)"), Guide.near())
+            .works()
+            .text(tr("Current flows only from the anode to the cathode; the other way the diode blocks it."));
     }
 }

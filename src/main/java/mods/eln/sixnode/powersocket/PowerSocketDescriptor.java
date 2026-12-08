@@ -1,5 +1,6 @@
 package mods.eln.sixnode.powersocket;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 import mods.eln.misc.Direction;
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class PowerSocketDescriptor extends SixNodeDescriptor {
+public class PowerSocketDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     private Obj3DPart base;
@@ -96,5 +97,16 @@ public class PowerSocketDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return LRDU.Down;
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Voltage"), tr("that of its line"))
+            .row(tr("Range"), tr("%1$ blocks", range))
+            .connection()
+            .text(tr("Wall only. Power cable: from below."))
+            .works()
+            .text(tr("Powers lamps and other devices plugged into it within range, without cables to each of them."));
     }
 }

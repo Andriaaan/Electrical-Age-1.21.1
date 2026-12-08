@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalbreaker;
 
+import mods.eln.wiki.Guide;
 import mods.eln.misc.Direction;
 import mods.eln.misc.LRDU;
 import mods.eln.misc.Obj3D;
@@ -16,7 +17,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalBreakerDescriptor extends SixNodeDescriptor {
+public class ElectricalBreakerDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
     private Obj3DPart main;
@@ -80,5 +81,18 @@ public class ElectricalBreakerDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Trips at"), tr("about 1.05 x the cable's nominal current, or outside the voltage limits you set"))
+            .connection()
+            .sides()
+            .text(tr("Put a cable in its slot first: the breaker takes that cable's ratings and connects only with it."))
+            .text(tr("Line in and out: the far and near sides."))
+            .works()
+            .text(tr("Set the minimum and maximum voltage in its window. It opens when the voltage leaves that range or the current is too high for the cable, before the cable or a fuse burns."))
+            .text(tr("Switch it back on in its window."));
     }
 }

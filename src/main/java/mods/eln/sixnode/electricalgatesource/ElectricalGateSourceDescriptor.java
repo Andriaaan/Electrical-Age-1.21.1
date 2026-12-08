@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalgatesource;
 
+import mods.eln.wiki.Guide;
 import mods.eln.gl.GL11;
 
 
@@ -18,7 +19,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalGateSourceDescriptor extends SixNodeDescriptor {
+public class ElectricalGateSourceDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public boolean onOffOnly;
 
@@ -79,5 +80,17 @@ public class ElectricalGateSourceDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal output"), Guide.near())
+            .works()
+            .text(onOffOnly ? tr("Right-click to switch the output between 0 and full signal.")
+                : tr("Turn the knob (right-click, or its window) to set the output anywhere in the signal range."));
     }
 }

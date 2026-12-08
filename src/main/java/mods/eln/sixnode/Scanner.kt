@@ -27,7 +27,7 @@ import java.io.DataOutputStream
 /**
  * A comparator-alike. It doesn't "compare" anything, though.
  */
-class ScannerDescriptor(name: String, obj: Obj3D) : SixNodeDescriptor(name, ScannerElement::class.java, null) {
+class ScannerDescriptor(name: String, obj: Obj3D) : SixNodeDescriptor(name, ScannerElement::class.java, null), mods.eln.wiki.WikiInfo {
 
     val main = obj.getPart("main")!!
     val leds = arrayOf("LED_0", "LED_1").map { obj.getPart(it) }.requireNoNulls()
@@ -49,6 +49,17 @@ class ScannerDescriptor(name: String, obj: Obj3D) : SixNodeDescriptor(name, Scan
         list.add(tr("- Inventories: how full, or the share of slots in use."))
         list.add(tr("- Other blocks: what a vanilla comparator would read."))
         list.add(tr("Right-click to switch the inventory mode."))
+    }
+
+    override fun wikiLines(lines: MutableList<String>) {
+        mods.eln.wiki.Guide(lines).data()
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Reads"), tr("the block on its far side"))
+            .row(tr("Signal output"), mods.eln.wiki.Guide.near())
+            .works()
+            .text(tr("Outputs how full the block is, like a comparator: tanks by their liquid, inventories by their items or (right-click) by the share of slots in use."))
     }
 }
 

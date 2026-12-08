@@ -1,5 +1,6 @@
 package mods.eln.sixnode.electricalsensor;
 
+import mods.eln.wiki.Guide;
 import mods.eln.Eln;
 import mods.eln.misc.Direction;
 import mods.eln.misc.LRDU;
@@ -15,7 +16,7 @@ import java.util.List;
 
 import static mods.eln.i18n.I18N.tr;
 
-public class ElectricalSensorDescriptor extends SixNodeDescriptor {
+public class ElectricalSensorDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     public boolean voltageOnly;
     Obj3DPart main;
@@ -71,5 +72,23 @@ public class ElectricalSensorDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).inverse();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        Guide g = new Guide(lines).data()
+            .signal()
+            .connection()
+            .sides()
+            .row(tr("Signal output"), Guide.near());
+        if (voltageOnly) {
+            g.row(tr("Measured line"), Guide.far())
+                .works()
+                .text(tr("Outputs the voltage of the line, scaled to the signal range between the minimum and maximum set in its window."));
+        } else {
+            g.row(tr("Measured line"), tr("in on the left, out on the right (the current flows through it)"))
+                .works()
+                .text(tr("Outputs the voltage, current or power of the line, scaled to the signal range between the minimum and maximum set in its window."));
+        }
     }
 }

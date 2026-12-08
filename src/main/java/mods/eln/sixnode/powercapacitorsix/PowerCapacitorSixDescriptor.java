@@ -1,5 +1,8 @@
 package mods.eln.sixnode.powercapacitorsix;
 
+import mods.eln.wiki.Guide;
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.gl.GL11;
 
 
@@ -18,7 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
-public class PowerCapacitorSixDescriptor extends SixNodeDescriptor {
+public class PowerCapacitorSixDescriptor extends SixNodeDescriptor implements mods.eln.wiki.WikiInfo {
 
     private Obj3D obj;
 
@@ -104,5 +107,18 @@ public class PowerCapacitorSixDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, Player player) {
         return super.getFrontFromPlace(side, player).left();
+    }
+
+    @Override
+    public void wikiLines(List<String> lines) {
+        new Guide(lines).data()
+            .row(tr("Capacitance"), tr("set by the plates in its slot"))
+            .row(tr("Voltage"), tr("set by the dielectric in its slot; it burns out above 1.3 x that voltage"))
+            .connection()
+            .sides()
+            .row(tr("Positive (+)"), Guide.far())
+            .row(tr("Negative (-)"), Guide.near())
+            .works()
+            .text(tr("Stores energy and smooths the voltage of a line. Taking out its parts empties it."));
     }
 }
